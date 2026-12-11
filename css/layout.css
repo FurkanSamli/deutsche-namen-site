@@ -1,0 +1,52 @@
+/* Page layout: masthead, scene with result, the desk with the controls, notes. */
+.masthead,
+.page,
+.notes {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: clamp(1rem, 4vw, 3rem);
+  padding-right: clamp(1rem, 4vw, 3rem);
+}
+
+.masthead {
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 32rem);
+  align-items: end;
+  gap: 0.5rem 2.5rem;
+}
+.masthead h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); letter-spacing: -0.01em; }
+.dek { margin: 0; color: var(--ink-soft); font-style: italic; }
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(18rem, 4fr);
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-top: 1rem;
+}
+
+.stage { margin: 0; }
+.scene { display: block; width: 100%; height: auto; overflow: visible; }
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  border-top: var(--line);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.notes h2 { font-size: 1.15rem; color: var(--ink); margin-bottom: 0.5rem; }
+.notes p, .notes ul { margin: 0 0 0.6rem; }
+.notes ul { padding-left: 1.1rem; }
+.notes li { margin-bottom: 0.35rem; }
+
+@media (max-width: 900px) {
+  .masthead { grid-template-columns: 1fr; }
+  .page { grid-template-columns: 1fr; }
+  .notes { grid-template-columns: 1fr; gap: 1rem; }
+}

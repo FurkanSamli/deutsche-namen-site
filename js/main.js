@@ -1,0 +1,47 @@
+// Entry point: first scene, model loading, form wiring.
+import { createStage } from "./scene/stage.js";
+import { NEUTRAL, sceneFor } from "./states/index.js";
+import { birthPeriod, loadModels, menuOptions, oneName, oneProfile, placeOrigin } from "./names.js";
+import { setupForms } from "./ui/forms.js";
+import { createResults } from "./ui/results.js";
+
+const stage = createStage(document.getElementById("scene"));
+const results = createResults();
+const status = document.getElementById("status");
+
+// ?land=Bayern opens a state scene directly (shareable, and used for screenshots).
+const land = new URLSearchParams(location.search).get("land");
+stage.show(land ? sceneFor(land) : NEUTRAL);
+
+// The word is written only after the scene, so the state is recognized first.
+async function present(compute) {
+  const result = compute();
+  results.announce(result);
+  results.clear();
+  const scene = sceneFor(result.state);
+  const drawn = await stage.show(scene);
+  if (drawn) results.write(result, scene.font);
+}
+
+function onRequest(kind, values) {
+  if (kind === "names") present(() => oneName(values.task, values.conditions, values.temperature));
+  if (kind === "profile") present(() => oneProfile(values.temperature));
+  if (kind === "where" || kind === "period") {
+    values.error.textContent = "";
+    try {
+      const result = kind === "where" ? placeOrigin(values.text) : birthPeriod(values.text);
+      present(() => result);
+    } catch (error) {
+      values.error.textContent = error.message; // German messages from api.js
+    }
+  }
+}
+
+try {
+  await loadModels();
+  setupForms(menuOptions(), onRequest);
+  status.textContent = "";
+  document.body.dataset.ready = "true";
+} catch (error) {
+  status.textContent = `Die Modelle konnten nicht geladen werden (${error.message}).`;
+}

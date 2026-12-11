@@ -1,0 +1,41 @@
+/* Self-hosted OFL fonts (licenses in fonts/), subset to Latin + the letters the models can write. */
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/alegreya-sans/AlegreyaSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/alegreya-sans/AlegreyaSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/alegreya-sans/AlegreyaSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya";
+  src: url("../fonts/alegreya/Alegreya-Variable.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* Pinned to the informal design (INFM 100) without bounce, which also halves the file. */
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("../fonts/shantell-sans/ShantellSans-Variable.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Grenze Gotisch";
+  src: url("../fonts/grenze-gotisch/GrenzeGotisch-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}

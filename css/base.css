@@ -1,0 +1,53 @@
+/* Colors, type and element defaults. */
+:root {
+  --paper: #F3EDE0;
+  --paper-deep: #E9E0CD;
+  --ink: #2B2620;
+  --ink-soft: #5E544A;
+  --accent: #B8432F;
+  --line: 1.5px solid var(--ink);
+  --font-body: "Alegreya Sans", Georgia, serif;
+  --font-display: "Alegreya", Georgia, serif;
+  --font-hand: "Shantell Sans", cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 1.125rem/1.5 var(--font-body);
+  font-kerning: normal;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
