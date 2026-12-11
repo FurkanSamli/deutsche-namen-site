@@ -130,38 +130,47 @@ export function dike(sk, { z = 190, height = 22, width = 26 }, pal) {
     { fill: pal.dike ?? pal.grass, wash: pal.dike ?? pal.grass, gap: 4, angle: 80, washOpacity: 0.5 })];
 }
 
-// Chalk cliffs rising from the back edge, white with vertical cracks and a green top.
-export function cliffs(sk, { height = 95, from = 0, to = 1 }, pal) {
-  const n = 7;
+// Chalk cliffs rising from the back edge: jagged white faces with cracks and a green top.
+export function cliffs(sk, { height = 80, from = 0.3, to = 1, n = 9 }, pal) {
+  const jag = [0.86, 1, 0.78, 0.94, 0.7, 0.98, 0.82, 0.9, 0.74, 0.88];
   const top = Array.from({ length: n + 1 }, (_, i) => {
     const [x, y] = backEdge(from + ((to - from) * i) / n);
-    return [x, y - height * (0.82 + 0.18 * Math.sin(i * 1.9))];
+    const edge = i === 0 || i === n ? 0.35 : 1;
+    return [x, y - height * jag[i % jag.length] * edge];
   });
-  const base = [backEdge(to), backEdge(from)];
-  const shapes = [sk.polygon([...top, ...base], { fill: pal.chalkShade, wash: pal.chalk, gap: 7, angle: 88, washOpacity: 0.9 })];
-  const cap = [...top, ...top.slice().reverse().map(([x, y]) => [x, y + 9])];
-  shapes.push(sk.polygon(cap, { fill: pal.tree, wash: pal.tree, gap: 3, angle: 30, width: 1.2 }));
-  for (let i = 1; i < n; i += 2) {
+  const shapes = [sk.polygon([...top, backEdge(to), backEdge(from)], { fill: pal.chalkShade, wash: pal.chalk, gap: 6, angle: 84, washOpacity: 0.9 })];
+  const cap = [...top, ...top.slice().reverse().map(([x, y]) => [x, y + 8])];
+  shapes.push(sk.polygon(cap, { fill: pal.tree, wash: pal.tree, gap: 2.6, angle: 30, width: 1.2 }));
+  for (let i = 1; i < n; i++) {
     const [x, y] = top[i];
-    shapes.push(sk.line([x + 4, y + 14], [x + 9, y + height * 0.55], { width: 1 }));
+    const [, by] = backEdge(from + ((to - from) * i) / n);
+    shapes.push(sk.line([x + 2, y + 12], [x + 6, y + (by - y) * (0.5 + 0.3 * (i % 2))], { width: 1.1 }));
+  }
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = top[1 + i * 2];
+    shapes.push(sk.circle(x - 4, y - 5, 16, { fill: pal.tree, wash: pal.tree, gap: 2.5, angle: 60, width: 1.1 }));
   }
   return shapes;
 }
 
-// Sandstone towers rising from the back edge; columns: [[t, height, width], ...].
+// Sandstone towers rising from the back edge, with uneven sides; columns: [[t, height, width], ...].
 export function rocks(sk, { columns }, pal) {
   const shapes = [];
-  for (const [t, h, w] of columns) {
+  columns.forEach(([t, h, w], i) => {
     const [x, y] = backEdge(t);
-    const r = w * 0.3;
-    const d = `M${x - w / 2} ${y} L${x - w / 2 + 3} ${y - h + r} Q${x - w / 2 + 4} ${y - h} ${x} ${y - h - 2} Q${x + w / 2 - 3} ${y - h} ${x + w / 2 - 2} ${y - h + r} L${x + w / 2} ${y} Z`;
-    shapes.push(sk.path(d, { fill: pal.sandstone, wash: pal.sandstone, gap: 4.5, angle: 82, washOpacity: 0.5 }));
-    for (let k = 1; k <= 3; k++) {
-      const yy = y - (h * k) / 4;
-      shapes.push(sk.line([x - w / 2 + 6, yy], [x + w / 2 - 8, yy + 2], { width: 1 }));
+    const k = i % 2 ? 1 : -1;
+    const outline = [
+      [x - w / 2, y], [x - w / 2 + 4, y - h * 0.32], [x - w / 2 + 1, y - h * 0.55], [x - w / 2 + 8, y - h * 0.8],
+      [x - w * 0.2, y - h], [x + w * 0.15 * k, y - h - 5], [x + w * 0.38, y - h * 0.9], [x + w / 2 - 6, y - h * 0.62],
+      [x + w / 2 - 1, y - h * 0.35], [x + w / 2, y],
+    ];
+    shapes.push(sk.path(`${smoothPath(outline)} Z`, { fill: pal.sandstoneShade ?? pal.sandstone, wash: pal.sandstone, gap: 4.5, angle: 82, washOpacity: 0.55 }));
+    for (let j = 1; j <= 3; j++) {
+      const yy = y - (h * j) / 4.2;
+      shapes.push(sk.line([x - w / 2 + 6, yy], [x + w / 2 - 9, yy + 3 * k], { width: 1 }));
     }
-    shapes.push(sk.ellipse(x - w * 0.15, y - h - 2, w * 0.45, 10, { fill: pal.fir, wash: pal.fir, gap: 2.5, angle: 60, width: 1.1 }));
-  }
+    shapes.push(sk.ellipse(x - w * 0.05, y - h - 4, w * 0.6, 12, { fill: pal.fir, wash: pal.fir, gap: 2.5, angle: 60, width: 1.1 }));
+  });
   return shapes;
 }
 

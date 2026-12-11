@@ -93,22 +93,25 @@ export function nutcracker(sk, { at: [x, z], size = 1 }, pal) {
   ];
 }
 
-// A grazing horse in side view, facing left.
+// A standing horse in side view, facing left.
 export function horse(sk, { at: [x, z], size = 1 }, pal) {
   const [bx, by] = G(x, z);
-  const u = (v) => v * size;
-  const coat = pal.horse;
-  const leg = { width: 3, stroke: pal.horseDark ?? pal.ink };
+  const p = (dx, dy) => [bx + dx * size, by + dy * size];
+  const coat = { fill: pal.horse, wash: pal.horse, gap: 3, angle: 50, washOpacity: 0.6 };
+  const dark = pal.horseDark ?? pal.ink;
+  const leg = { width: 3.4 * size, stroke: dark };
   return [
-    sk.line([bx - u(18), by - u(28)], [bx - u(20), by], leg),
-    sk.line([bx - u(10), by - u(28)], [bx - u(8), by], leg),
-    sk.line([bx + u(14), by - u(28)], [bx + u(12), by], leg),
-    sk.line([bx + u(22), by - u(28)], [bx + u(24), by], leg),
-    sk.curve([[bx + u(28), by - u(40)], [bx + u(36), by - u(30)], [bx + u(34), by - u(16)]], { width: 3, stroke: pal.horseDark ?? pal.ink }),
-    sk.ellipse(bx + u(2), by - u(36), u(60), u(24), { fill: coat, wash: coat, gap: 3, angle: 50, washOpacity: 0.6 }),
-    sk.polygon([[bx - u(16), by - u(44)], [bx - u(26), by - u(34)], [bx - u(42), by - u(16)], [bx - u(50), by - u(10)], [bx - u(54), by - u(16)], [bx - u(40), by - u(32)], [bx - u(30), by - u(48)]],
-      { fill: coat, wash: coat, gap: 3, angle: 50, washOpacity: 0.6 }),
-    sk.curve([[bx - u(30), by - u(48)], [bx - u(22), by - u(46)], [bx - u(14), by - u(44)]], { width: 2.4, stroke: pal.horseDark ?? pal.ink }),
+    sk.line(p(-17, -28), p(-19, 0), leg),
+    sk.line(p(-9, -28), p(-8, 0), leg),
+    sk.line(p(15, -28), p(13, 0), leg),
+    sk.line(p(22, -28), p(24, 0), leg),
+    sk.curve([p(26, -44), p(34, -34), p(31, -18)], { width: 3.2, stroke: dark }),
+    sk.ellipse(...p(3, -40), 54 * size, 28 * size, coat),
+    sk.polygon([p(-14, -50), p(-20, -64), p(-26, -74), p(-18, -78), p(-6, -56)], coat),
+    sk.polygon([p(-18, -78), p(-28, -76), p(-42, -62), p(-39, -56), p(-30, -60), p(-20, -66)], coat),
+    sk.polygon([p(-21, -77), p(-19, -86), p(-15, -77)], coat),
+    sk.curve([p(-6, -54), p(-12, -66), p(-17, -78)], { width: 3, stroke: dark }),
+    sk.circle(...p(-29, -68), 2.6 * size, { wash: dark, washOpacity: 1, width: 0.8 }),
   ];
 }
 

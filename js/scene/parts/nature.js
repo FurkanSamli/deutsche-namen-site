@@ -30,13 +30,17 @@ export function bush(sk, { at: [x, z], size = 1 }, pal) {
   return [sk.ellipse(bx, by - 8 * size, 34 * size, 18 * size, { fill: pal.tree, wash: pal.tree, gap: 3.5, angle: 60 })];
 }
 
-// Scots pine: tall bare trunk, flat crown.
+// Scots pine: bare reddish trunk, a crown of flat irregular clumps.
 export function pine(sk, { at: [x, z], size = 1 }, pal) {
   const [bx, by] = G(x, z);
   const s = size;
+  const crown = { fill: pal.fir, wash: pal.fir, gap: 2.8, angle: 15 };
   return [
-    sk.line([bx, by], [bx + 2 * s, by - 52 * s], { width: 2.2, stroke: pal.trunk ?? pal.wood }),
-    sk.ellipse(bx + 2 * s, by - 58 * s, 40 * s, 16 * s, { fill: pal.fir, wash: pal.fir, gap: 3, angle: 10 }),
+    sk.line([bx, by], [bx + 3 * s, by - 44 * s], { width: 2.6, stroke: pal.trunk ?? pal.wood }),
+    sk.line([bx + 2 * s, by - 34 * s], [bx - 9 * s, by - 44 * s], { width: 1.6, stroke: pal.trunk ?? pal.wood }),
+    sk.ellipse(bx - 9 * s, by - 46 * s, 26 * s, 13 * s, crown),
+    sk.ellipse(bx + 6 * s, by - 52 * s, 36 * s, 16 * s, crown),
+    sk.ellipse(bx + 1 * s, by - 60 * s, 24 * s, 11 * s, crown),
   ];
 }
 
