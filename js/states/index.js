@@ -4,12 +4,14 @@ import bayern from "./bayern.js";
 import badenWuerttemberg from "./baden-wuerttemberg.js";
 import hessen from "./hessen.js";
 import rheinlandPfalz from "./rheinland-pfalz.js";
+import saarland from "./saarland.js";
 
 const scenes = {
   Bayern: bayern,
   "Baden-Württemberg": badenWuerttemberg,
   Hessen: hessen,
   "Rheinland-Pfalz": rheinlandPfalz,
+  Saarland: saarland,
 };
 
 export const NEUTRAL = neutral;
