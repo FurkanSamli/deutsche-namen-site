@@ -1,4 +1,6 @@
 // Tabs and forms; menus come from api.js options().
+import { periodLabel } from "../i18n.js";
+
 const $ = (id) => document.getElementById(id);
 
 // WAI-ARIA tabs pattern (arrow keys move between tabs).
@@ -25,10 +27,15 @@ function setupTabs(onChange) {
   });
 }
 
-const fill = (select, values) => values.forEach((v) => select.add(new Option(v, v)));
+const fill = (select, values, label = (v) => v) => values.forEach((v) => select.add(new Option(label(v), v)));
+
+// Option values stay the model's labels; only the visible period text changes with the language.
+export function relabelPeriods() {
+  for (const option of $("namen-jahrzehnt").options) if (option.value !== "random") option.text = periodLabel(option.value);
+}
 
 export function setupForms(opts, onRequest) {
-  fill($("namen-jahrzehnt"), opts.periods);
+  fill($("namen-jahrzehnt"), opts.periods, periodLabel);
   fill($("namen-land"), opts.states);
   fill($("dorf-land"), opts.villageStates);
 

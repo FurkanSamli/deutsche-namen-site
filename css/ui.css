@@ -16,7 +16,6 @@
 .result-detail { margin: 0.35rem 0 0; color: var(--ink-soft); }
 .result-note { margin: 0.35rem 0 0; font-style: italic; color: var(--accent); }
 .result-note:empty, .result-detail:empty { display: none; }
-.rows { margin: 0.75rem 0 0; padding: 0; list-style: none; columns: 2; column-gap: 2rem; font-size: 0.95rem; }
 
 .status { margin: 0 0 0.75rem; font-style: italic; color: var(--ink-soft); }
 .status:empty { display: none; }
@@ -83,4 +82,31 @@ select { cursor: pointer; }
 .history ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-soft); }
 .history li { padding: 0.3rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 35%, transparent); color: var(--ink-soft); }
 .history-word { color: var(--ink); font-weight: 700; }
-.history ol:empty::after { content: "Noch nichts erzeugt."; display: block; padding: 0.3rem 0; color: var(--ink-soft); font-style: italic; }
+.history ol:empty::after { content: attr(data-empty); display: block; padding: 0.3rem 0; color: var(--ink-soft); font-style: italic; }
+
+.lang { grid-column: 1 / -1; justify-self: end; display: flex; gap: 0; margin-bottom: -0.5rem; }
+.lang button {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  background: transparent;
+  border: var(--line);
+  border-radius: 0;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+}
+.lang button + button { border-left: none; }
+.lang [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.bars-wrap:empty { display: none; }
+.bars-title { margin: 1rem 0 0.4rem; font-size: 0.9rem; font-weight: 700; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; max-width: 38rem; }
+.bars li { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr 7.5rem; gap: 0.6rem; align-items: center; font-size: 0.92rem; }
+.bar { width: 100%; height: 0.8rem; overflow: visible; }
+.bar-value { font-variant-numeric: tabular-nums lining-nums; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+.is-typical .bar-label { font-weight: 700; }
+@media (max-width: 600px) {
+  .bars li { grid-template-columns: 7.5rem 1fr 6rem; font-size: 0.85rem; gap: 0.4rem; }
+}

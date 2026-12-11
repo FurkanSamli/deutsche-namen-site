@@ -1,6 +1,7 @@
-// The result under the scene, its probability rows and the "Bisher" list.
+// The result under the scene, its probability bars and the "Bisher" list.
 import { reducedMotion } from "../scene/pen.js";
-import { formatPercent, formatRatio } from "../names.js";
+import { t } from "../i18n.js";
+import { renderBars } from "./bars.js";
 
 const $ = (id) => document.getElementById(id);
 const WRITE_MS = 550;
@@ -10,42 +11,57 @@ export function createResults() {
   const word = $("word");
   const detail = $("detail");
   const note = $("note");
-  const rows = $("rows");
+  const bars = $("bars");
   const live = $("live");
   const history = $("history");
+  let current = null;
 
   // Screen readers get the result at once, not after the 3 s animation.
   function announce(result) {
-    live.textContent = [result.state, result.word].filter(Boolean).join(": ") + (result.detail ? `. ${result.detail}` : "");
+    const { detail: text } = result.describe();
+    live.textContent = [result.state, result.word].filter(Boolean).join(": ") + (text ? `. ${text}` : "");
   }
 
   function clear() {
+    current = null;
     for (const el of [word, detail, note]) el.textContent = "";
-    rows.replaceChildren();
+    bars.replaceChildren();
+  }
+
+  function fillTexts(result, animateBars) {
+    const d = result.describe();
+    detail.textContent = d.detail ?? "";
+    note.textContent = d.note ?? "";
+    if (d.bars) {
+      if (animateBars) renderBars(bars, d.bars, d.bars.highlight);
+      else {
+        renderBars(bars, d.bars, d.bars.highlight);
+        for (const a of bars.getAnimations({ subtree: true })) a.finish();
+      }
+    } else bars.replaceChildren();
   }
 
   function write(result, font) {
+    current = result;
     const stage = $("stage");
     if (font) stage.style.setProperty("--font-state", `"${font}"`);
     else stage.style.removeProperty("--font-state");
     word.textContent = result.word;
-    detail.textContent = result.detail ?? "";
-    note.textContent = result.note ?? "";
-    rows.replaceChildren(...(result.rows ?? []).map(rowItem));
+    fillTexts(result, true);
     if (!reducedMotion()) {
       word.animate([{ clipPath: "inset(-30% 100% -30% 0)" }, { clipPath: "inset(-30% 0% -30% 0)" }],
         { duration: WRITE_MS, easing: "ease-out" });
-      for (const el of [detail, note, rows]) {
+      for (const el of [detail, note]) {
         el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: WRITE_MS * 0.7, fill: "backwards" });
       }
     }
     addToHistory(result);
   }
 
-  function rowItem({ label, prob, ratio }) {
-    const li = document.createElement("li");
-    li.textContent = `${label}: ${formatPercent(prob)}${ratio === undefined ? "" : ` (${formatRatio(ratio)} typischer als im Durchschnitt)`}`;
-    return li;
+  // After a language switch: same result, texts in the new language.
+  function relabel() {
+    history.dataset.empty = t("history.empty");
+    if (current) fillTexts(current, false);
   }
 
   function addToHistory(result) {
@@ -59,5 +75,5 @@ export function createResults() {
     while (history.children.length > HISTORY_SIZE) history.lastElementChild.remove();
   }
 
-  return { announce, clear, write };
+  return { announce, clear, write, relabel };
 }

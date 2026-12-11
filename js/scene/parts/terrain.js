@@ -21,7 +21,7 @@ export function tile(sk, _params, pal) {
 }
 
 // Hills rise from the back edge, so the backdrop belongs to the tile instead of floating behind it.
-export function hills(sk, { heights = [60, 95, 70, 110, 80], color, from = 0, to = 1 }, pal) {
+export function hills(sk, { heights = [60, 95, 70, 110, 80], color, from = 0, to = 1, firs = 0, mast = null }, pal) {
   const n = heights.length;
   const ridge = heights.map((h, i) => {
     const [x, y] = backEdge(from + ((to - from) * (i + 0.5)) / n);
@@ -30,7 +30,23 @@ export function hills(sk, { heights = [60, 95, 70, 110, 80], color, from = 0, to
   const start = backEdge(from);
   const end = backEdge(to);
   const d = `${smoothPath([start, ...ridge, end])} L${end[0]} ${end[1]} Z`;
-  return [sk.path(d, { fill: color ?? pal.hills, wash: color ?? pal.hills, gap: 6, angle: -30, washOpacity: 0.4 })];
+  const shapes = [sk.path(d, { fill: color ?? pal.hills, wash: color ?? pal.hills, gap: 6, angle: -30, washOpacity: 0.4 })];
+  // Small fir silhouettes on the ridge read as forest without drawing every tree.
+  const points = [start, ...ridge, end];
+  for (let i = 0; i < firs; i++) {
+    const f = (i + 0.5) / firs;
+    const k = Math.min(points.length - 2, Math.floor(f * (points.length - 1)));
+    const u = f * (points.length - 1) - k;
+    const [x, y] = [points[k][0] + (points[k + 1][0] - points[k][0]) * u, points[k][1] + (points[k + 1][1] - points[k][1]) * u + 4];
+    const s = 0.8 + 0.4 * ((i * 7) % 5) / 5;
+    shapes.push(sk.polygon([[x - 7 * s, y], [x + 7 * s, y], [x, y - 22 * s]], { fill: pal.fir, wash: pal.fir, gap: 2.5, angle: 70, width: 1.1 }));
+  }
+  if (mast !== null) {
+    const [x, y] = ridge[mast];
+    shapes.push(sk.polygon([[x - 5, y + 4], [x + 5, y + 4], [x + 2, y - 34], [x - 2, y - 34]], { wash: pal.wall, washOpacity: 0.9, width: 1.3 }));
+    shapes.push(sk.line([x, y - 34], [x, y - 52], { width: 1.4 }));
+  }
+  return shapes;
 }
 
 export function fields(sk, { patches }) {
@@ -75,4 +91,88 @@ export function alps(sk, { peaks, color, snow, from = 0, to = 1 }, pal) {
     shapes.push(sk.line(p, [p[0] + 12, p[1] + (b[1] - p[1]) * 0.7], { width: 1.1 }));
   });
   return shapes;
+}
+
+// Any water area on the tile, given by ground points [[x, z], ...].
+export function water(sk, { points }, pal) {
+  const shapes = [sk.polygon(points.map(([x, z]) => G(x, z)), { fill: pal.water, wash: pal.water, gap: 4.5, angle: 0, washOpacity: 0.55 })];
+  return shapes;
+}
+
+export function river(sk, { points, width = 34 }, pal) {
+  const left = points.map(([x, z]) => G(x - width / 2, z));
+  const right = points.map(([x, z]) => G(x + width / 2, z)).reverse();
+  return [sk.polygon([...left, ...right], { fill: pal.water, wash: pal.water, gap: 4, angle: 0, washOpacity: 0.6 })];
+}
+
+// Sea over the back of the tile (z from z0 to the back edge), with a few wave marks.
+export function sea(sk, { z0 = 200, waves = 6 }, pal) {
+  const { x0, x1, depth } = TILE;
+  const shapes = [sk.polygon([G(x0, z0), G(x1, z0), G(x1, depth), G(x0, depth)], { fill: pal.water, wash: pal.water, gap: 5, angle: 0, washOpacity: 0.6 })];
+  for (let i = 0; i < waves; i++) {
+    const [wx, wy] = G(x0 + 40 + ((x1 - x0 - 80) * (i + 0.5)) / waves, z0 + ((i * 37) % (depth - z0 - 20)) + 12);
+    shapes.push(sk.curve([[wx - 9, wy], [wx - 4, wy - 3], [wx + 1, wy], [wx + 6, wy - 3], [wx + 10, wy]], { width: 1.2, stroke: pal.waterLine }));
+  }
+  return shapes;
+}
+
+// A grassy dike across the tile at depth z: only its front slope and crest are visible.
+export function dike(sk, { z = 190, height = 22, width = 26 }, pal) {
+  const { x0, x1 } = TILE;
+  return [sk.polygon([G(x0, z), G(x1, z), P(x1, height, z + width), P(x0, height, z + width)],
+    { fill: pal.dike ?? pal.grass, wash: pal.dike ?? pal.grass, gap: 4, angle: 80, washOpacity: 0.5 })];
+}
+
+// Chalk cliffs rising from the back edge, white with vertical cracks and a green top.
+export function cliffs(sk, { height = 95, from = 0, to = 1 }, pal) {
+  const n = 7;
+  const top = Array.from({ length: n + 1 }, (_, i) => {
+    const [x, y] = backEdge(from + ((to - from) * i) / n);
+    return [x, y - height * (0.82 + 0.18 * Math.sin(i * 1.9))];
+  });
+  const base = [backEdge(to), backEdge(from)];
+  const shapes = [sk.polygon([...top, ...base], { fill: pal.chalkShade, wash: pal.chalk, gap: 7, angle: 88, washOpacity: 0.9 })];
+  const cap = [...top, ...top.slice().reverse().map(([x, y]) => [x, y + 9])];
+  shapes.push(sk.polygon(cap, { fill: pal.tree, wash: pal.tree, gap: 3, angle: 30, width: 1.2 }));
+  for (let i = 1; i < n; i += 2) {
+    const [x, y] = top[i];
+    shapes.push(sk.line([x + 4, y + 14], [x + 9, y + height * 0.55], { width: 1 }));
+  }
+  return shapes;
+}
+
+// Sandstone towers rising from the back edge; columns: [[t, height, width], ...].
+export function rocks(sk, { columns }, pal) {
+  const shapes = [];
+  for (const [t, h, w] of columns) {
+    const [x, y] = backEdge(t);
+    const r = w * 0.3;
+    const d = `M${x - w / 2} ${y} L${x - w / 2 + 3} ${y - h + r} Q${x - w / 2 + 4} ${y - h} ${x} ${y - h - 2} Q${x + w / 2 - 3} ${y - h} ${x + w / 2 - 2} ${y - h + r} L${x + w / 2} ${y} Z`;
+    shapes.push(sk.path(d, { fill: pal.sandstone, wash: pal.sandstone, gap: 4.5, angle: 82, washOpacity: 0.5 }));
+    for (let k = 1; k <= 3; k++) {
+      const yy = y - (h * k) / 4;
+      shapes.push(sk.line([x - w / 2 + 6, yy], [x + w / 2 - 8, yy + 2], { width: 1 }));
+    }
+    shapes.push(sk.ellipse(x - w * 0.15, y - h - 2, w * 0.45, 10, { fill: pal.fir, wash: pal.fir, gap: 2.5, angle: 60, width: 1.1 }));
+  }
+  return shapes;
+}
+
+// Rows of vines on a ground patch.
+export function vineyard(sk, { x0, x1, z0, z1, rows = 7 }, pal) {
+  const shapes = [sk.polygon([G(x0, z0), G(x1, z0), G(x1, z1), G(x0, z1)], { wash: pal.vineGround, washOpacity: 0.6, width: 1.1 })];
+  for (let i = 0; i < rows; i++) {
+    const z = z0 + ((z1 - z0) * (i + 0.5)) / rows;
+    shapes.push(sk.line(G(x0 + 6, z), G(x1 - 6, z), { width: 2.6, stroke: pal.vine, rough: 1.4 }));
+  }
+  return shapes;
+}
+
+// A hill on the tile (for castles); its top is at height above the ground point at.
+export function mound(sk, { at: [x, z], w = 150, height = 50 }, pal) {
+  const [lx, ly] = G(x - w / 2, z);
+  const [rx, ry] = G(x + w / 2, z);
+  const [tx, ty] = P(x, height, z);
+  const d = `${smoothPath([[lx, ly], [lx + w * 0.18, ty + height * 0.45], [tx - w * 0.12, ty], [tx + w * 0.14, ty + 2], [rx - w * 0.16, ty + height * 0.5], [rx, ry]])} Z`;
+  return [sk.path(d, { fill: pal.moundGrass ?? pal.grass, wash: pal.grass, gap: 4.5, angle: 60, washOpacity: 0.55 })];
 }

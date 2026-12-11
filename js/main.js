@@ -2,12 +2,21 @@
 import { createStage } from "./scene/stage.js";
 import { NEUTRAL, sceneFor } from "./states/index.js";
 import { birthPeriod, loadModels, menuOptions, oneName, oneProfile, placeOrigin } from "./names.js";
-import { setupForms } from "./ui/forms.js";
+import { relabelPeriods, setupForms } from "./ui/forms.js";
+import { apply, errorText, onLangChange, setLang, t } from "./i18n.js";
 import { createResults } from "./ui/results.js";
 
 const stage = createStage(document.getElementById("scene"));
 const results = createResults();
 const status = document.getElementById("status");
+
+apply();
+results.relabel();
+for (const button of document.querySelectorAll("[data-lang]")) button.addEventListener("click", () => setLang(button.dataset.lang));
+onLangChange(() => {
+  relabelPeriods();
+  results.relabel();
+});
 
 // ?land=Bayern opens a state scene directly (shareable, and used for screenshots).
 const land = new URLSearchParams(location.search).get("land");
@@ -32,7 +41,7 @@ function onRequest(kind, values) {
       const result = kind === "where" ? placeOrigin(values.text) : birthPeriod(values.text);
       present(() => result);
     } catch (error) {
-      values.error.textContent = error.message; // German messages from api.js
+      values.error.textContent = errorText(error.message);
     }
   }
 }
@@ -40,8 +49,10 @@ function onRequest(kind, values) {
 try {
   await loadModels();
   setupForms(menuOptions(), onRequest);
+  status.removeAttribute("data-i18n");
   status.textContent = "";
   document.body.dataset.ready = "true";
 } catch (error) {
-  status.textContent = `Die Modelle konnten nicht geladen werden (${error.message}).`;
+  status.removeAttribute("data-i18n");
+  status.textContent = `${t("status.error")} (${error.message}).`;
 }

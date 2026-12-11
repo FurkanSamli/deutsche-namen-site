@@ -29,3 +29,30 @@ export function bush(sk, { at: [x, z], size = 1 }, pal) {
   const [bx, by] = G(x, z);
   return [sk.ellipse(bx, by - 8 * size, 34 * size, 18 * size, { fill: pal.tree, wash: pal.tree, gap: 3.5, angle: 60 })];
 }
+
+// Scots pine: tall bare trunk, flat crown.
+export function pine(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const s = size;
+  return [
+    sk.line([bx, by], [bx + 2 * s, by - 52 * s], { width: 2.2, stroke: pal.trunk ?? pal.wood }),
+    sk.ellipse(bx + 2 * s, by - 58 * s, 40 * s, 16 * s, { fill: pal.fir, wash: pal.fir, gap: 3, angle: 10 }),
+  ];
+}
+
+export function juniper(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const s = size;
+  return [sk.polygon([[bx - 7 * s, by], [bx + 7 * s, by], [bx + 4 * s, by - 26 * s], [bx, by - 38 * s], [bx - 4 * s, by - 26 * s]],
+    { fill: pal.fir, wash: pal.fir, gap: 2.6, angle: 80 })];
+}
+
+export function appleTree(sk, { at: [x, z], size = 1 }, pal) {
+  const shapes = tree(sk, { at: [x, z], size }, pal);
+  const [bx, by] = G(x, z);
+  const cy = by - 34 * size - 10 * size;
+  for (const [dx, dy] of [[-9, -4], [6, -9], [10, 3], [-3, 6], [-12, 6]]) {
+    shapes.push(sk.circle(bx + dx * size, cy + dy * size, 5 * size, { wash: pal.apple, washOpacity: 0.95, width: 1 }));
+  }
+  return shapes;
+}

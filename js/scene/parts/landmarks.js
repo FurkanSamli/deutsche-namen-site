@@ -1,0 +1,164 @@
+// State symbols drawn as oversized toys standing on the tile, so they read at a glance.
+import { G, smoothPath } from "../geo.js";
+
+const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+
+export function cuckooClock(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const s = size;
+  const top = by - 120 * s;
+  const shapes = [
+    sk.line([bx, by], [bx, top + 50 * s], { width: 2.4 }),
+    sk.polygon([[bx - 26 * s, top + 52 * s], [bx + 26 * s, top + 52 * s], [bx + 26 * s, top + 14 * s], [bx, top - 6 * s], [bx - 26 * s, top + 14 * s]],
+      { fill: pal.wood, wash: pal.wood, gap: 4, angle: 90, washOpacity: 0.5 }),
+    sk.polygon([[bx - 34 * s, top + 16 * s], [bx, top - 12 * s], [bx + 2 * s, top - 4 * s], [bx - 30 * s, top + 22 * s]], { fill: pal.roof, wash: pal.roof, gap: 2.5, angle: 40 }),
+    sk.polygon([[bx + 34 * s, top + 16 * s], [bx, top - 12 * s], [bx - 2 * s, top - 4 * s], [bx + 30 * s, top + 22 * s]], { fill: pal.roof, wash: pal.roof, gap: 2.5, angle: -40 }),
+    sk.circle(bx, top + 30 * s, 26 * s, { wash: pal.white, washOpacity: 0.95, width: 1.4 }),
+    sk.line([bx, top + 30 * s], [bx, top + 21 * s], { width: 1.5 }),
+    sk.line([bx, top + 30 * s], [bx + 7 * s, top + 33 * s], { width: 1.5 }),
+    sk.polygon(box(bx - 5 * s, top + 4 * s, bx + 5 * s, top + 13 * s), { wash: pal.balcony ?? pal.wood, washOpacity: 0.9, width: 1.1 }),
+    sk.circle(bx + 7 * s, top + 6 * s, 6 * s, { wash: pal.bird ?? pal.clock, washOpacity: 0.95, width: 1 }),
+  ];
+  for (const dx of [-10, 10]) {
+    const len = dx < 0 ? 44 : 30;
+    shapes.push(sk.line([bx + dx * s, top + 52 * s], [bx + dx * s, top + (52 + len) * s], { width: 1 }));
+    shapes.push(sk.ellipse(bx + dx * s, top + (58 + len) * s, 8 * s, 14 * s, { fill: pal.balcony ?? pal.wood, fillStyle: "cross-hatch", wash: pal.wood, gap: 2.5, angle: 45, width: 1.1 }));
+  }
+  return shapes;
+}
+
+// Hessian cider jug: grey stoneware with blue painting.
+export function bembel(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const s = size;
+  const h = 66 * s;
+  const body = `M${bx - 15 * s} ${by} C${bx - 34 * s} ${by - h * 0.25} ${bx - 30 * s} ${by - h * 0.7} ${bx - 12 * s} ${by - h * 0.88} L${bx - 12 * s} ${by - h} L${bx + 12 * s} ${by - h} L${bx + 12 * s} ${by - h * 0.88} C${bx + 30 * s} ${by - h * 0.7} ${bx + 34 * s} ${by - h * 0.25} ${bx + 15 * s} ${by} Z`;
+  return [
+    sk.curve([[bx + 12 * s, by - h * 0.86], [bx + 34 * s, by - h * 0.8], [bx + 36 * s, by - h * 0.5], [bx + 24 * s, by - h * 0.3]], { width: 3, stroke: pal.stoneware }),
+    sk.path(body, { wash: pal.stoneware, washOpacity: 0.85 }),
+    sk.polygon([[bx - 12 * s, by - h], [bx - 22 * s, by - h - 6 * s], [bx - 12 * s, by - h * 0.9]], { wash: pal.stoneware, washOpacity: 0.85, width: 1.2 }),
+    sk.polygon([[bx - 27 * s, by - h * 0.55], [bx + 27 * s, by - h * 0.55], [bx + 25 * s, by - h * 0.32], [bx - 25 * s, by - h * 0.32]],
+      { fill: pal.blue, fillStyle: "cross-hatch", gap: 6, angle: 45, weight: 1.3, outline: false, under: false }),
+    sk.curve([[bx - 27 * s, by - h * 0.56], [bx, by - h * 0.6], [bx + 27 * s, by - h * 0.56]], { width: 2, stroke: pal.blue }),
+    sk.curve([[bx - 25 * s, by - h * 0.31], [bx, by - h * 0.27], [bx + 25 * s, by - h * 0.31]], { width: 2, stroke: pal.blue }),
+  ];
+}
+
+// Wine tavern sign: a post with a bunch of grapes and a leaf.
+export function grapes(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const s = size;
+  const arm = by - 96 * s;
+  const cx = bx + 26 * s;
+  const shapes = [
+    sk.line([bx, by], [bx, arm - 6 * s], { width: 2.4 }),
+    sk.line([bx - 3 * s, arm], [bx + 40 * s, arm], { width: 2 }),
+    sk.line([cx, arm], [cx, arm + 8 * s], { width: 1.4 }),
+    sk.polygon([[cx, arm + 6 * s], [cx + 16 * s, arm + 2 * s], [cx + 22 * s, arm + 12 * s], [cx + 12 * s, arm + 16 * s], [cx + 4 * s, arm + 13 * s]],
+      { fill: pal.vine, wash: pal.vine, gap: 2.5, angle: 60, width: 1.1 }),
+  ];
+  const rows = [4, 3, 3, 2, 1];
+  rows.forEach((n, r) => {
+    for (let i = 0; i < n; i++) {
+      const gx = cx + (i - (n - 1) / 2) * 9 * s;
+      const gy = arm + (14 + r * 8) * s;
+      shapes.push(sk.circle(gx, gy, 9 * s, { fill: pal.grape, wash: pal.grape, gap: 2, angle: 45, washOpacity: 0.7, width: 1 }));
+    }
+  });
+  return shapes;
+}
+
+// Erzgebirge nutcracker figure.
+export function nutcracker(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const s = size;
+  const u = (v) => v * s;
+  return [
+    sk.ellipse(bx, by, u(46), u(12), { wash: pal.plinth ?? pal.fir, washOpacity: 0.8, width: 1.2 }),
+    sk.polygon(box(bx - u(11), by - u(36), bx - u(2), by - u(4)), { wash: pal.white, washOpacity: 0.9, width: 1.2 }),
+    sk.polygon(box(bx + u(2), by - u(36), bx + u(11), by - u(4)), { wash: pal.white, washOpacity: 0.9, width: 1.2 }),
+    sk.polygon(box(bx - u(13), by - u(12), bx - u(1), by - u(2)), { fill: pal.ink, wash: pal.ink, gap: 2, angle: 45, width: 1.1 }),
+    sk.polygon(box(bx + u(1), by - u(12), bx + u(13), by - u(2)), { fill: pal.ink, wash: pal.ink, gap: 2, angle: 45, width: 1.1 }),
+    sk.polygon(box(bx - u(15), by - u(78), bx + u(15), by - u(34)), { fill: pal.red, wash: pal.red, gap: 3.5, angle: 60, washOpacity: 0.6 }),
+    sk.polygon(box(bx - u(15), by - u(44), bx + u(15), by - u(38)), { wash: pal.ink, washOpacity: 0.85, width: 1.1 }),
+    sk.polygon(box(bx - u(22), by - u(76), bx - u(15), by - u(46)), { fill: pal.red, wash: pal.red, gap: 3, angle: 60, washOpacity: 0.6, width: 1.2 }),
+    sk.polygon(box(bx + u(15), by - u(76), bx + u(22), by - u(46)), { fill: pal.red, wash: pal.red, gap: 3, angle: 60, washOpacity: 0.6, width: 1.2 }),
+    sk.polygon(box(bx - u(12), by - u(100), bx + u(12), by - u(78)), { wash: pal.skin, washOpacity: 0.9 }),
+    sk.polygon([[bx - u(12), by - u(86)], [bx + u(12), by - u(86)], [bx + u(10), by - u(76)], [bx, by - u(70)], [bx - u(10), by - u(76)]], { wash: pal.white, washOpacity: 0.95, width: 1.2 }),
+    sk.line([bx - u(6), by - u(84)], [bx + u(6), by - u(84)], { width: 1.6 }),
+    sk.circle(bx - u(5), by - u(93), u(3), { wash: pal.ink, washOpacity: 1, width: 1 }),
+    sk.circle(bx + u(5), by - u(93), u(3), { wash: pal.ink, washOpacity: 1, width: 1 }),
+    sk.polygon(box(bx - u(13), by - u(124), bx + u(13), by - u(100)), { fill: pal.ink, wash: pal.ink, gap: 2.5, angle: 70, washOpacity: 0.7 }),
+    sk.polygon(box(bx - u(13), by - u(106), bx + u(13), by - u(101)), { wash: pal.gold, washOpacity: 0.95, width: 1.1 }),
+  ];
+}
+
+// A grazing horse in side view, facing left.
+export function horse(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const u = (v) => v * size;
+  const coat = pal.horse;
+  const leg = { width: 3, stroke: pal.horseDark ?? pal.ink };
+  return [
+    sk.line([bx - u(18), by - u(28)], [bx - u(20), by], leg),
+    sk.line([bx - u(10), by - u(28)], [bx - u(8), by], leg),
+    sk.line([bx + u(14), by - u(28)], [bx + u(12), by], leg),
+    sk.line([bx + u(22), by - u(28)], [bx + u(24), by], leg),
+    sk.curve([[bx + u(28), by - u(40)], [bx + u(36), by - u(30)], [bx + u(34), by - u(16)]], { width: 3, stroke: pal.horseDark ?? pal.ink }),
+    sk.ellipse(bx + u(2), by - u(36), u(60), u(24), { fill: coat, wash: coat, gap: 3, angle: 50, washOpacity: 0.6 }),
+    sk.polygon([[bx - u(16), by - u(44)], [bx - u(26), by - u(34)], [bx - u(42), by - u(16)], [bx - u(50), by - u(10)], [bx - u(54), by - u(16)], [bx - u(40), by - u(32)], [bx - u(30), by - u(48)]],
+      { fill: coat, wash: coat, gap: 3, angle: 50, washOpacity: 0.6 }),
+    sk.curve([[bx - u(30), by - u(48)], [bx - u(22), by - u(46)], [bx - u(14), by - u(44)]], { width: 2.4, stroke: pal.horseDark ?? pal.ink }),
+  ];
+}
+
+export function sheep(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const u = (v) => v * size;
+  const cy = by - u(14);
+  const fleece = Array.from({ length: 12 }, (_, i) => {
+    const a = (i / 12) * Math.PI * 2;
+    const r = i % 2 ? 0.86 : 1.05;
+    return [bx + Math.cos(a) * u(17) * r, cy + Math.sin(a) * u(10) * r];
+  });
+  return [
+    ...[-9, -4, 5, 10].map((dx) => sk.line([bx + u(dx), cy + u(6)], [bx + u(dx), by], { width: 2 })),
+    sk.path(smoothPath(fleece, true), { fill: pal.wool ?? "#D8D2C4", wash: pal.white, gap: 3.5, angle: 30, washOpacity: 0.95, width: 1.3 }),
+    sk.ellipse(bx - u(18), cy - u(2), u(10), u(8), { wash: pal.ink, washOpacity: 0.85, width: 1.1 }),
+  ];
+}
+
+// Spreewald punt: a long flat boat with a pole, on the canal.
+export function punt(sk, { at: [x, z], length = 96 }, pal) {
+  const [bx, by] = G(x, z);
+  const L = length;
+  return [
+    sk.line([bx + L * 0.28, by - 4], [bx + L * 0.42, by - 78], { width: 2 }),
+    sk.polygon([[bx - L / 2, by - 8], [bx + L / 2, by - 8], [bx + L / 2 - 8, by], [bx - L / 2 + 8, by]], { fill: pal.wood, wash: pal.wood, gap: 3, angle: 0, washOpacity: 0.7 }),
+    sk.polygon(box(bx - L * 0.2, by - 14, bx - L * 0.05, by - 8), { wash: pal.basket ?? pal.wood, washOpacity: 0.9, width: 1 }),
+    sk.circle(bx + L * 0.08, by - 12, 8, { wash: pal.cucumber ?? pal.fir, washOpacity: 0.9, width: 1 }),
+  ];
+}
+
+// The Bremen Town Musicians as a bronze statue: donkey, dog, cat, rooster.
+export function musicians(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const u = (v) => v * size;
+  const bronze = { fill: pal.bronze, wash: pal.bronzeLight, gap: 3, angle: 50, washOpacity: 0.75 };
+  const base = by - u(10);
+  return [
+    sk.polygon(box(bx - u(32), by - u(10), bx + u(32), by), { wash: pal.stone ?? pal.wallShade, washOpacity: 0.85, width: 1.3 }),
+    ...[-18, -10, 12, 20].map((dx) => sk.line([bx + u(dx), base - u(20)], [bx + u(dx), base], { width: 2.6, stroke: pal.bronze })),
+    sk.ellipse(bx, base - u(30), u(54), u(22), bronze),
+    sk.polygon([[bx - u(20), base - u(36)], [bx - u(34), base - u(56)], [bx - u(46), base - u(46)], [bx - u(40), base - u(40)], [bx - u(26), base - u(26)]], bronze),
+    sk.polygon([[bx - u(34), base - u(56)], [bx - u(36), base - u(74)], [bx - u(30), base - u(58)]], bronze),
+    sk.ellipse(bx + u(2), base - u(48), u(32), u(14), bronze),
+    sk.circle(bx - u(16), base - u(54), u(13), bronze),
+    sk.ellipse(bx + u(2), base - u(62), u(20), u(11), bronze),
+    sk.circle(bx - u(9), base - u(69), u(10), bronze),
+    sk.polygon([[bx - u(13), base - u(73)], [bx - u(12), base - u(80)], [bx - u(8), base - u(74)]], bronze),
+    sk.ellipse(bx + u(4), base - u(78), u(13), u(11), bronze),
+    sk.polygon([[bx + u(1), base - u(83)], [bx + u(3), base - u(90)], [bx + u(6), base - u(84)]], { wash: pal.red, washOpacity: 0.9, width: 1 }),
+    sk.curve([[bx + u(10), base - u(80)], [bx + u(17), base - u(88)], [bx + u(15), base - u(76)]], { width: 2, stroke: pal.bronze }),
+  ];
+}

@@ -16,141 +16,145 @@
 </head>
 <body>
   <header class="masthead">
+    <div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="Sprache">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <h1>Deutsche Namen</h1>
-    <p class="dek">Erfundene Vornamen, Nachnamen und Dörfer, gelernt aus echten Namenslisten – nach Bundesland, Jahrzehnt und Geschlecht.</p>
+    <p class="dek" data-i18n="dek">Erfundene Vornamen, Nachnamen und Dörfer, gelernt aus echten Namenslisten – nach Bundesland, Jahrzehnt und Geschlecht.</p>
   </header>
 
   <main class="page">
     <figure class="stage" id="stage">
-      <svg id="scene" class="scene" viewBox="170 50 660 500" role="img" aria-label="Gezeichnete Landschaft, passend zum Bundesland des Ergebnisses"></svg>
+      <svg id="scene" class="scene" viewBox="170 50 660 500" role="img" data-i18n-aria="scene.aria" aria-label="Gezeichnete Landschaft, passend zum Bundesland des Ergebnisses"></svg>
       <figcaption class="result" id="result">
         <p class="result-word" id="word" aria-hidden="true"></p>
         <p class="result-detail" id="detail"></p>
         <p class="result-note" id="note"></p>
-        <ol class="rows" id="rows"></ol>
+        <div class="bars-wrap" id="bars"></div>
       </figcaption>
     </figure>
 
     <section class="desk" aria-label="Generator">
-      <p class="status" id="status">Modelle werden geladen …</p>
+      <p class="status" id="status" data-i18n="status.loading">Modelle werden geladen …</p>
 
-      <div class="tabs" role="tablist" aria-label="Was soll erzeugt werden?">
-        <button type="button" role="tab" id="tab-namen" aria-controls="panel-namen" aria-selected="true">Namen</button>
-        <button type="button" role="tab" id="tab-dorf" aria-controls="panel-dorf" aria-selected="false" tabindex="-1">Dorf</button>
-        <button type="button" role="tab" id="tab-profil" aria-controls="panel-profil" aria-selected="false" tabindex="-1">Profil</button>
-        <button type="button" role="tab" id="tab-woher" aria-controls="panel-woher" aria-selected="false" tabindex="-1">Woher?</button>
-        <button type="button" role="tab" id="tab-wann" aria-controls="panel-wann" aria-selected="false" tabindex="-1">Wann?</button>
+      <div class="tabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Was soll erzeugt werden?">
+        <button type="button" role="tab" id="tab-namen" aria-controls="panel-namen" aria-selected="true" data-i18n="tab.namen">Namen</button>
+        <button type="button" role="tab" id="tab-dorf" aria-controls="panel-dorf" aria-selected="false" tabindex="-1" data-i18n="tab.dorf">Dorf</button>
+        <button type="button" role="tab" id="tab-profil" aria-controls="panel-profil" aria-selected="false" tabindex="-1" data-i18n="tab.profil">Profil</button>
+        <button type="button" role="tab" id="tab-woher" aria-controls="panel-woher" aria-selected="false" tabindex="-1" data-i18n="tab.woher">Woher?</button>
+        <button type="button" role="tab" id="tab-wann" aria-controls="panel-wann" aria-selected="false" tabindex="-1" data-i18n="tab.wann">Wann?</button>
       </div>
 
       <form class="panel" id="panel-namen" role="tabpanel" aria-labelledby="tab-namen">
         <div class="field">
-          <label for="namen-art">Art</label>
+          <label for="namen-art" data-i18n="art">Art</label>
           <select id="namen-art" name="task">
-            <option value="persons">Vor- und Nachname</option>
-            <option value="first_names">Vorname</option>
-            <option value="surnames">Nachname</option>
+            <option value="persons" data-i18n="art.persons">Vor- und Nachname</option>
+            <option value="first_names" data-i18n="art.first_names">Vorname</option>
+            <option value="surnames" data-i18n="art.surnames">Nachname</option>
           </select>
         </div>
         <div class="field" data-person>
-          <label for="namen-geschlecht">Geschlecht</label>
+          <label for="namen-geschlecht" data-i18n="gender">Geschlecht</label>
           <select id="namen-geschlecht" name="gender">
-            <option value="random">Zufällig</option>
-            <option value="f">weiblich</option>
-            <option value="m">männlich</option>
+            <option value="random" data-i18n="gender.random">Zufällig</option>
+            <option value="f" data-i18n="gender.f">weiblich</option>
+            <option value="m" data-i18n="gender.m">männlich</option>
           </select>
         </div>
         <div class="field" data-person>
-          <label for="namen-jahrzehnt">Jahrzehnt</label>
+          <label for="namen-jahrzehnt" data-i18n="period">Jahrzehnt</label>
           <select id="namen-jahrzehnt" name="period">
-            <option value="random">Zufällig (1900er–1990er)</option>
+            <option value="random" data-i18n="period.random">Zufällig (1900er–1990er)</option>
           </select>
         </div>
         <div class="field">
-          <label for="namen-land">Bundesland</label>
+          <label for="namen-land" data-i18n="state">Bundesland</label>
           <select id="namen-land" name="state">
-            <option value="random">Ganz Deutschland (zufällig)</option>
+            <option value="random" data-i18n="state.random">Ganz Deutschland (zufällig)</option>
           </select>
         </div>
-        <button class="go" type="submit" disabled>Namen generieren</button>
+        <button class="go" type="submit" disabled data-i18n="btn.names">Namen generieren</button>
       </form>
 
       <form class="panel" id="panel-dorf" role="tabpanel" aria-labelledby="tab-dorf" hidden>
         <div class="field">
-          <label for="dorf-land">Bundesland</label>
+          <label for="dorf-land" data-i18n="state">Bundesland</label>
           <select id="dorf-land" name="state">
-            <option value="random">Ganz Deutschland (zufällig)</option>
+            <option value="random" data-i18n="state.random">Ganz Deutschland (zufällig)</option>
           </select>
         </div>
-        <p class="hint">Berlin, Hamburg und Bremen fehlen hier: ihre Orte sind Stadtteile.</p>
-        <button class="go" type="submit" disabled>Dorf generieren</button>
+        <p class="hint" data-i18n="hint.dorf">Berlin, Hamburg und Bremen fehlen hier: ihre Orte sind Stadtteile.</p>
+        <button class="go" type="submit" disabled data-i18n="btn.village">Dorf generieren</button>
       </form>
 
       <form class="panel" id="panel-profil" role="tabpanel" aria-labelledby="tab-profil" hidden>
-        <p class="hint">Eine erfundene Person: Geschlecht, Jahrzehnt und Bundesland werden gezogen, dazu Vorname, Nachname, Geburtsjahr und ein Dorf aus demselben Bundesland.</p>
-        <button class="go" type="submit" disabled>Profil generieren</button>
+        <p class="hint" data-i18n="hint.profil">Eine erfundene Person: Geschlecht, Jahrzehnt und Bundesland werden gezogen, dazu Vorname, Nachname, Geburtsjahr und ein Dorf aus demselben Bundesland.</p>
+        <button class="go" type="submit" disabled data-i18n="btn.profile">Profil generieren</button>
       </form>
 
       <form class="panel" id="panel-woher" role="tabpanel" aria-labelledby="tab-woher" hidden>
         <div class="field">
-          <label for="woher-ort">Woher kommt dieser Ort?</label>
-          <input id="woher-ort" name="place" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. Kleinottweiler" required>
+          <label for="woher-ort" data-i18n="label.where">Woher kommt dieser Ort?</label>
+          <input id="woher-ort" name="place" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="placeholder.where" placeholder="z. B. Kleinottweiler" required>
         </div>
-        <p class="hint">Familiennamen sind in Deutschland weit verbreitet; keine verlässliche Regionsschätzung. Deshalb gibt es hier nur Ortsnamen.</p>
+        <p class="hint" data-i18n="hint.where">Familiennamen sind in Deutschland weit verbreitet; keine verlässliche Regionsschätzung. Deshalb gibt es hier nur Ortsnamen.</p>
         <p class="error" id="woher-error" role="alert"></p>
-        <button class="go" type="submit" disabled>Herkunft schätzen</button>
+        <button class="go" type="submit" disabled data-i18n="btn.where">Herkunft schätzen</button>
       </form>
 
       <form class="panel" id="panel-wann" role="tabpanel" aria-labelledby="tab-wann" hidden>
         <div class="field">
-          <label for="wann-vorname">Wann wurdest du geboren?</label>
-          <input id="wann-vorname" name="first" type="text" autocomplete="off" spellcheck="false" placeholder="Vorname, z. B. Gertrud" required>
+          <label for="wann-vorname" data-i18n="label.wann">Wann wurdest du geboren?</label>
+          <input id="wann-vorname" name="first" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="placeholder.wann" placeholder="Vorname, z. B. Gertrud" required>
         </div>
-        <p class="hint">Eine grobe Schätzung aus dem Vornamen: viele Namen waren über Jahrzehnte beliebt, und neuere Jahrzehnte kennt das Modell nur aus München, Köln und Bonn.</p>
+        <p class="hint" data-i18n="hint.wann">Eine grobe Schätzung aus dem Vornamen: viele Namen waren über Jahrzehnte beliebt, und neuere Jahrzehnte kennt das Modell nur aus München, Köln und Bonn.</p>
         <p class="error" id="wann-error" role="alert"></p>
-        <button class="go" type="submit" disabled>Jahrzehnt schätzen</button>
+        <button class="go" type="submit" disabled data-i18n="btn.period">Jahrzehnt schätzen</button>
       </form>
 
       <div class="field temperature" id="temperature-field">
-        <label for="temperature">Wie ausgefallen?</label>
+        <label for="temperature" data-i18n="temperature">Wie ausgefallen?</label>
         <div class="range">
-          <span>gewöhnlich</span>
+          <span data-i18n="temp.low">gewöhnlich</span>
           <input id="temperature" type="range" min="0.5" max="1.2" step="0.1" value="1">
-          <span>ausgefallen</span>
+          <span data-i18n="temp.high">ausgefallen</span>
         </div>
       </div>
 
       <section class="history" aria-labelledby="history-title">
-        <h2 id="history-title">Bisher</h2>
-        <ol id="history"></ol>
+        <h2 id="history-title" data-i18n="history">Bisher</h2>
+        <ol id="history" data-empty="Noch nichts erzeugt."></ol>
       </section>
     </section>
   </main>
 
   <footer class="notes">
     <section>
-      <h2>Was das ist</h2>
-      <p>Kleine neuronale Netze, die Buchstabe für Buchstabe neue Namen schreiben. Sie laufen vollständig in deinem Browser; nichts wird gesendet.</p>
-      <p>Die Modelle geben die Verteilung der Namen in den Daten wieder; sie sagen nichts darüber, wer deutsch ist oder woher ein Name ursprünglich stammt.</p>
-      <p>Generierte Namen sind fiktiv; manche gibt es trotzdem wirklich.</p>
+      <h2 data-i18n="about.title">Was das ist</h2>
+      <p data-i18n="about.p1">Kleine neuronale Netze, die Buchstabe für Buchstabe neue Namen schreiben. Sie laufen vollständig in deinem Browser; nichts wird gesendet.</p>
+      <p data-i18n="about.p2">Die Modelle geben die Verteilung der Namen in den Daten wieder; sie sagen nichts darüber, wer deutsch ist oder woher ein Name ursprünglich stammt.</p>
+      <p data-i18n="about.p3">Generierte Namen sind fiktiv; manche gibt es trotzdem wirklich.</p>
     </section>
     <section>
-      <h2>Grenzen der Daten</h2>
+      <h2 data-i18n="limits.title">Grenzen der Daten</h2>
       <ul>
-        <li>Ältere Vornamen stammen aus Wikidata: vor allem bekannte Personen, überwiegend Männer.</li>
-        <li>Vornamen der 2010er und 2020er Jahre stammen nur aus den Geburtsstatistiken von München, Köln und Bonn.</li>
-        <li>Ortsnamen aus GeoNames: Dörfer, Weiler, Kleinstädte und einige Stadtteile. Stadtstaaten (Berlin, Hamburg, Bremen) sind bei den Ortsnamen nicht enthalten: ihre Orte sind Stadtteile.</li>
-        <li>Für ein Bundesland aus Vor- oder Nachnamen gibt es keine verlässliche Schätzung; deshalb bietet die Seite sie nicht an.</li>
+        <li data-i18n="limits.1">Ältere Vornamen stammen aus Wikidata: vor allem bekannte Personen, überwiegend Männer.</li>
+        <li data-i18n="limits.2">Vornamen der 2010er und 2020er Jahre stammen nur aus den Geburtsstatistiken von München, Köln und Bonn.</li>
+        <li data-i18n="limits.3">Ortsnamen aus GeoNames: Dörfer, Weiler, Kleinstädte und einige Stadtteile. Stadtstaaten (Berlin, Hamburg, Bremen) sind bei den Ortsnamen nicht enthalten: ihre Orte sind Stadtteile.</li>
+        <li data-i18n="limits.4">Für ein Bundesland aus Vor- oder Nachnamen gibt es keine verlässliche Schätzung; deshalb bietet die Seite sie nicht an.</li>
       </ul>
     </section>
     <section>
-      <h2>Quellen und Lizenzen</h2>
+      <h2 data-i18n="sources.title">Quellen und Lizenzen</h2>
       <ul>
-        <li>Ortsnamen: GeoNames (<a href="https://www.geonames.org">www.geonames.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; gefiltert auf bewohnte Orte, bereinigt, je Bundesland dedupliziert.</li>
-        <li>Vornamen München: Statistisches Amt München, Vornamen von Neugeborenen, <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>.</li>
-        <li>Bevölkerung der Bundesländer: © Statistisches Bundesamt (Destatis), 2025 (Stand 31.12.2024, Basis Zensus 2022).</li>
-        <li>Außerdem: Wikidata (CC0), Stadt Köln (dl-de/zero-2-0), Bundesstadt Bonn (CC0).</li>
-        <li>Schriften: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch (SIL Open Font License). Zeichnungen mit Rough.js (MIT).</li>
-        <li>Code und Modelle: © 2026 Furkan Fatih Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.</li>
+        <li data-i18n-html="sources.1">Ortsnamen: GeoNames (<a href="https://www.geonames.org">www.geonames.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; gefiltert auf bewohnte Orte, bereinigt, je Bundesland dedupliziert.</li>
+        <li data-i18n-html="sources.2">Vornamen München: Statistisches Amt München, Vornamen von Neugeborenen, <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>.</li>
+        <li data-i18n="sources.3">Bevölkerung der Bundesländer: © Statistisches Bundesamt (Destatis), 2025 (Stand 31.12.2024, Basis Zensus 2022).</li>
+        <li data-i18n="sources.4">Außerdem: Wikidata (CC0), Stadt Köln (dl-de/zero-2-0), Bundesstadt Bonn (CC0).</li>
+        <li data-i18n="sources.5">Schriften: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch (SIL Open Font License). Zeichnungen mit Rough.js (MIT).</li>
+        <li data-i18n-html="sources.6">Code und Modelle: © 2026 Furkan Fatih Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.</li>
       </ul>
     </section>
   </footer>

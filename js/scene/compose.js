@@ -5,14 +5,15 @@ import * as terrain from "./parts/terrain.js";
 import * as nature from "./parts/nature.js";
 import * as buildings from "./parts/buildings.js";
 import * as symbols from "./parts/symbols.js";
+import * as landmarks from "./parts/landmarks.js";
 
-const PARTS = { ...terrain, ...nature, ...buildings, ...symbols };
+const PARTS = { ...terrain, ...nature, ...buildings, ...symbols, ...landmarks };
 
 export const TIMING = { terrain: 700, buildings: 650, symbol: 400, hatching: 450, label: 400 };
 const PHASES = ["terrain", "buildings", "symbol"];
 
 // Depth of parts without a position on the tile; larger = further back.
-const BACK = { hills: 3000, alps: 3000, tile: 2000, fields: 1500, road: 1400, pond: 1400 };
+const BACK = { hills: 3000, alps: 3000, cliffs: 3000, rocks: 3000, tile: 2000, sea: 1600, dike: 1550, fields: 1500, vineyard: 1500, water: 1450, river: 1450, road: 1400, pond: 1400 };
 
 const NS = "http://www.w3.org/2000/svg";
 function svg(name, attrs = {}) {
@@ -94,12 +95,15 @@ export function compose(config) {
   });
   t += TIMING.hatching;
 
-  if (config.label) {
-    const { text, x, y, size = 40 } = config.label;
-    const label = svg("text", { x, y, class: "scene-label", "font-size": size, fill: INK });
-    label.textContent = text;
-    root.appendChild(label);
-    steps.push({ el: label, kind: "reveal", at: t, dur: TIMING.label });
+  const label = config.label ?? (config.name ? { text: config.name } : null);
+  if (label) {
+    // Long names get smaller so they stay inside CORE (Shantell Sans is about 0.6 em per letter).
+    const { text, x = 222, y = 120 } = label;
+    const size = label.size ?? Math.min(50, 560 / (text.length * 0.6));
+    const textEl = svg("text", { x, y, class: "scene-label", "font-size": size, fill: INK });
+    textEl.textContent = text;
+    root.appendChild(textEl);
+    steps.push({ el: textEl, kind: "reveal", at: t, dur: TIMING.label });
     t += TIMING.label;
   }
 
