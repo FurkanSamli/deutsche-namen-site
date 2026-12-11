@@ -1,0 +1,107 @@
+// Builds SVG elements and a drawing schedule (terrain, buildings, symbol, hatching, label) from a scene config.
+import { sketcher, INK } from "./sketch.js";
+import { random } from "./geo.js";
+import * as terrain from "./parts/terrain.js";
+import * as nature from "./parts/nature.js";
+import * as buildings from "./parts/buildings.js";
+import * as symbols from "./parts/symbols.js";
+
+const PARTS = { ...terrain, ...nature, ...buildings, ...symbols };
+
+export const TIMING = { terrain: 700, buildings: 650, symbol: 400, hatching: 450, label: 400 };
+const PHASES = ["terrain", "buildings", "symbol"];
+
+// Depth of parts without a position on the tile; larger = further back.
+const BACK = { hills: 3000, mountains: 3000, tile: 2000, fields: 1500, road: 1400, pond: 1400 };
+
+const NS = "http://www.w3.org/2000/svg";
+function svg(name, attrs = {}) {
+  const node = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+// Overlapping slots look like one continuous hand rather than a sequence of separate strokes.
+function spread(count, start, total, overlap = 1.5) {
+  if (!count) return [];
+  const dur = Math.min(total, (total * overlap) / count);
+  const step = count > 1 ? (total - dur) / (count - 1) : 0;
+  return Array.from({ length: count }, (_, i) => [start + i * step, dur]);
+}
+
+export function compose(config) {
+  const sk = sketcher(config.seed ?? 1);
+  const pal = config.palette;
+  const root = svg("g", { class: "scene-layer" });
+
+  const parts = [];
+  for (const phase of PHASES) {
+    for (const [name, params = {}] of config[phase] ?? []) {
+      const fn = PARTS[name];
+      if (!fn) throw new Error(`unknown scene part: ${name}`);
+      const depth = params.depth ?? (params.at ? params.at[1] : BACK[name] ?? 0);
+      parts.push({ phase, depth, shapes: fn(sk, params, pal, random(config.seed ?? 1)) });
+    }
+  }
+
+  // DOM order is back to front (unlike drawing order): each shape's paper-colored area hides the lines behind it.
+  const order = parts.map((p, i) => [p, i]).sort((a, b) => b[0].depth - a[0].depth || a[1] - b[1]);
+  for (const [part] of order) {
+    const g = svg("g");
+    part.els = part.shapes.map((shape) => {
+      const e = { under: null, wash: null, fill: [], outline: [] };
+      if (shape.under) e.under = g.appendChild(svg("path", { d: shape.under.d, fill: shape.under.color, stroke: "none" }));
+      if (shape.wash) {
+        e.wash = g.appendChild(svg("path", { d: shape.wash.d, fill: shape.wash.color, stroke: "none" }));
+        e.wash.dataset.opacity = shape.wash.opacity;
+      }
+      const stroke = (p) => svg("path", {
+        d: p.d, stroke: p.stroke, "stroke-width": p.width, fill: "none", pathLength: 1,
+        "stroke-linecap": "round", "stroke-linejoin": "round",
+      });
+      e.fill = shape.fill.map((p) => g.appendChild(stroke(p)));
+      e.outline = shape.outline.map((p) => g.appendChild(stroke(p)));
+      return e;
+    });
+    root.appendChild(g);
+  }
+
+  const steps = [];
+  let t = 0;
+  for (const phase of PHASES) {
+    const inPhase = parts.filter((p) => p.phase === phase);
+    spread(inPhase.length, t, TIMING[phase], 1.8).forEach(([start, dur], i) => {
+      const lines = inPhase[i].els.flatMap((e) => e.outline.map((el) => ({ el, e })));
+      spread(lines.length, start, dur, 2.2).forEach(([s, d], j) => {
+        const { el, e } = lines[j];
+        if (e.under && !e.under.dataset.done) {
+          e.under.dataset.done = "1";
+          steps.push({ el: e.under, kind: "fade", at: s, dur: 120, to: 1 });
+        }
+        steps.push({ el, kind: "stroke", at: s, dur: d });
+      });
+      for (const e of inPhase[i].els) {
+        if (e.under && !e.under.dataset.done) steps.push({ el: e.under, kind: "fade", at: start, dur: 120, to: 1 });
+      }
+    });
+    if (inPhase.length) t += TIMING[phase];
+  }
+  const colored = parts.flatMap((p) => p.els);
+  spread(colored.length, t, TIMING.hatching, 3).forEach(([s, d], i) => {
+    const e = colored[i];
+    if (e.wash) steps.push({ el: e.wash, kind: "fade", at: s, dur: d, to: Number(e.wash.dataset.opacity) });
+    e.fill.forEach((el) => steps.push({ el, kind: "stroke", at: s, dur: d }));
+  });
+  t += TIMING.hatching;
+
+  if (config.label) {
+    const { text, x, y, size = 40 } = config.label;
+    const label = svg("text", { x, y, class: "scene-label", "font-size": size, fill: INK });
+    label.textContent = text;
+    root.appendChild(label);
+    steps.push({ el: label, kind: "reveal", at: t, dur: TIMING.label });
+    t += TIMING.label;
+  }
+
+  return { root, steps, total: t };
+}
