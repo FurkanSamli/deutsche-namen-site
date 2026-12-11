@@ -54,10 +54,19 @@ export function fields(sk, { patches }) {
     sk.polygon([G(x0, z0), G(x1, z0), G(x1, z1), G(x0, z1)], { fill: color, wash: color, angle, gap: 4, width: 1.1, washOpacity: 0.35 }));
 }
 
+// Both edges of a band along ground points, offset perpendicular to its direction (works for any heading).
+function band(points, width) {
+  const edge = (side) => points.map(([x, z], i) => {
+    const [ax, az] = points[Math.max(0, i - 1)];
+    const [bx, bz] = points[Math.min(points.length - 1, i + 1)];
+    const len = Math.hypot(bx - ax, bz - az) || 1;
+    return G(x - (side * width * (bz - az)) / (2 * len), z + (side * width * (bx - ax)) / (2 * len));
+  });
+  return [...edge(1), ...edge(-1).reverse()];
+}
+
 export function road(sk, { points, width = 22 }, pal) {
-  const left = points.map(([x, z]) => G(x - width / 2, z));
-  const right = points.map(([x, z]) => G(x + width / 2, z)).reverse();
-  return [sk.polygon([...left, ...right], { wash: pal.road, washOpacity: 0.9, width: 1.2, rough: 0.8 })];
+  return [sk.polygon(band(points, width), { wash: pal.road, washOpacity: 0.9, width: 1.2, rough: 0.8 })];
 }
 
 export function pond(sk, { at: [x, z], w = 70, d = 40 }, pal) {
@@ -100,9 +109,7 @@ export function water(sk, { points }, pal) {
 }
 
 export function river(sk, { points, width = 34 }, pal) {
-  const left = points.map(([x, z]) => G(x - width / 2, z));
-  const right = points.map(([x, z]) => G(x + width / 2, z)).reverse();
-  return [sk.polygon([...left, ...right], { fill: pal.water, wash: pal.water, gap: 4, angle: 0, washOpacity: 0.6 })];
+  return [sk.polygon(band(points, width), { fill: pal.water, wash: pal.water, gap: 4, angle: 0, washOpacity: 0.6 })];
 }
 
 // Sea over the back of the tile (z from z0 to the back edge), with a few wave marks.

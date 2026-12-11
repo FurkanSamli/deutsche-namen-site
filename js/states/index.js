@@ -2,7 +2,9 @@
 import neutral from "./neutral.js";
 import bayern from "./bayern.js";
 
-const scenes = { Bayern: bayern };
+const scenes = {
+  Bayern: bayern,
+};
 
 export const NEUTRAL = neutral;
 
