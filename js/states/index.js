@@ -3,11 +3,13 @@ import neutral from "./neutral.js";
 import bayern from "./bayern.js";
 import badenWuerttemberg from "./baden-wuerttemberg.js";
 import hessen from "./hessen.js";
+import rheinlandPfalz from "./rheinland-pfalz.js";
 
 const scenes = {
   Bayern: bayern,
   "Baden-Württemberg": badenWuerttemberg,
   Hessen: hessen,
+  "Rheinland-Pfalz": rheinlandPfalz,
 };
 
 export const NEUTRAL = neutral;
