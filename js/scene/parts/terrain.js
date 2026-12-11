@@ -48,3 +48,31 @@ export function pond(sk, { at: [x, z], w = 70, d = 40 }, pal) {
   const [cx, cy] = P(x, 0, z);
   return [sk.ellipse(cx, cy, w, d * 0.55, { fill: pal.water, wash: pal.water, angle: 0, gap: 4 })];
 }
+
+// Jagged ridge with snow caps; peaks: [[t along the back edge, height], ...].
+export function alps(sk, { peaks, color, snow, from = 0, to = 1 }, pal) {
+  const at = (t, h) => { const [x, y] = backEdge(from + (to - from) * t); return [x, y - h]; };
+  const ridge = [at(0, 0)];
+  peaks.forEach(([t, h], i) => {
+    ridge.push(at(t, h));
+    const next = peaks[i + 1];
+    if (next) {
+      const v = (t + next[0]) / 2;
+      ridge.push(at(v - 0.03, Math.min(h, next[1]) * 0.74), at(v + 0.02, Math.min(h, next[1]) * 0.66));
+    }
+  });
+  ridge.push(at(1, 0));
+  const rock = color ?? pal.rock;
+  const shapes = [sk.polygon(ridge, { fill: rock, wash: rock, gap: 5, angle: 62, washOpacity: 0.5 })];
+  const lerp = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  peaks.forEach((_, i) => {
+    const k = 1 + i * 3; // index of the peak in ridge
+    const [p, a, b] = [ridge[k], ridge[k - 1], ridge[k + 1]];
+    const l = lerp(p, a, 0.3);
+    const r = lerp(p, b, 0.3);
+    const cap = [p, r, lerp(r, l, 0.3).map((v, j) => v + (j ? 9 : 0)), lerp(r, l, 0.55), lerp(r, l, 0.8).map((v, j) => v + (j ? 7 : 0)), l];
+    shapes.push(sk.polygon(cap, { fill: pal.snowShade, wash: snow ?? pal.snow, washOpacity: 0.95, gap: 6, angle: -30, width: 1.3 }));
+    shapes.push(sk.line(p, [p[0] + 12, p[1] + (b[1] - p[1]) * 0.7], { width: 1.1 }));
+  });
+  return shapes;
+}

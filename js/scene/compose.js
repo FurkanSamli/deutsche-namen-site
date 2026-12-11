@@ -12,7 +12,7 @@ export const TIMING = { terrain: 700, buildings: 650, symbol: 400, hatching: 450
 const PHASES = ["terrain", "buildings", "symbol"];
 
 // Depth of parts without a position on the tile; larger = further back.
-const BACK = { hills: 3000, mountains: 3000, tile: 2000, fields: 1500, road: 1400, pond: 1400 };
+const BACK = { hills: 3000, alps: 3000, tile: 2000, fields: 1500, road: 1400, pond: 1400 };
 
 const NS = "http://www.w3.org/2000/svg";
 function svg(name, attrs = {}) {

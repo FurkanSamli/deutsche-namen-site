@@ -3,13 +3,15 @@
 // so fast clicking never leaves two scenes half drawn on top of each other.
 import { compose } from "./compose.js";
 import { draw, erase } from "./pen.js";
-import { CORE, HEIGHT, WIDTH } from "./geo.js";
+import { CORE, VIEW } from "./geo.js";
 
 export function createStage(svgElement) {
   // Crop to the core on narrow screens instead of shrinking the whole scene to unreadable strokes.
   const narrow = matchMedia("(max-width: 600px)");
-  const fit = () => svgElement.setAttribute("viewBox", narrow.matches
-    ? `${CORE.x} ${CORE.y} ${CORE.w} ${CORE.h}` : `0 0 ${WIDTH} ${HEIGHT}`);
+  const fit = () => {
+    const v = narrow.matches ? CORE : VIEW;
+    svgElement.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
+  };
   fit();
   narrow.addEventListener("change", fit);
 

@@ -1,9 +1,9 @@
 // Scene coordinates and the oblique projection of the diorama tile (x right, y up, z into the picture).
 
-export const WIDTH = 1000;
-export const HEIGHT = 620;
-// Narrow screens show only this region (stage.js), so key building, symbol and label must lie inside it.
-export const CORE = { x: 200, y: 60, w: 600, h: 540 };
+// Drawings use a 1000 × 620 space; VIEW is the part shown on wide screens, CORE on narrow ones (stage.js).
+// Key building, symbol and label must lie inside CORE.
+export const VIEW = { x: 170, y: 50, w: 660, h: 500 };
+export const CORE = { x: 200, y: 50, w: 600, h: 500 };
 
 export const KX = 0.3;
 export const KY = 0.5;

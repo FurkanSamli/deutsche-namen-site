@@ -1,0 +1,60 @@
+// Bayern: Alps, onion-dome church, chalets, maypole in blue and white.
+
+const palette = {
+  grass: "#9CB86E",
+  rock: "#A9A598",
+  snow: "#FBF8F0",
+  snowShade: "#BCCAD6",
+  soil: "#B48A62",
+  soilDark: "#94704F",
+  wall: "#F4EEE2",
+  wallShade: "#D8CCB6",
+  roof: "#B5523B",
+  wood: "#9A6A43",
+  balcony: "#6E4528",
+  flowers: "#C8433A",
+  onion: "#5E8F7C",
+  clock: "#E2B34A",
+  window: "#6F8A96",
+  tree: "#7A9A5A",
+  fir: "#4F6E46",
+  road: "#E4D3AE",
+  blue: "#4F86C2",
+  white: "#FBF8F1",
+};
+
+export default {
+  id: "bayern",
+  name: "Bayern",
+  font: "Grenze Gotisch",
+  seed: 1806,
+  palette,
+  terrain: [
+    ["alps", { depth: 3200, color: "#9DA8B0", peaks: [[0.13, 160], [0.37, 202], [0.6, 174], [0.8, 196]] }],
+    ["alps", { depth: 3100, peaks: [[0.1, 100], [0.34, 128], [0.62, 112], [0.86, 124]] }],
+    ["tile"],
+    ["road", { points: [[425, 0], [432, 70], [455, 120], [480, 168]], width: 18 }],
+    ["fir", { at: [228, 262], size: 0.9 }],
+    ["fir", { at: [252, 284], size: 0.75 }],
+    ["fir", { at: [282, 258], size: 0.8 }],
+    ["fir", { at: [226, 186], size: 0.7 }],
+    ["fir", { at: [640, 250], size: 0.85 }],
+    ["fir", { at: [668, 276], size: 0.75 }],
+    ["fir", { at: [690, 236], size: 0.9 }],
+    ["tree", { at: [684, 132], size: 0.8 }],
+    ["bush", { at: [370, 14], size: 0.9 }],
+  ],
+  buildings: [
+    ["chalet", { at: [250, 78], w: 72, d: 56 }],
+    ["chalet", { at: [332, 196], w: 56, d: 46, h: 36, rise: 14, balcony: false }],
+    ["onionChurch", { at: [470, 168] }],
+    ["chalet", { at: [552, 40], w: 74, d: 56 }],
+  ],
+  symbol: [
+    ["maypole", { at: [404, 46], height: 215 }],
+    ["bunting", { from: [404, 150, 46], to: [552, 50, 36], flags: 9 }],
+    ["lozengeBanner", { at: [660, 28], height: 118 }],
+  ],
+  // Inside CORE, so it survives the crop on phones.
+  label: { text: "Bayern", x: 222, y: 120, size: 50 },
+};
