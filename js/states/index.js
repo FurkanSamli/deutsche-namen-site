@@ -7,6 +7,7 @@ import rheinlandPfalz from "./rheinland-pfalz.js";
 import saarland from "./saarland.js";
 import nordrheinWestfalen from "./nordrhein-westfalen.js";
 import niedersachsen from "./niedersachsen.js";
+import schleswigHolstein from "./schleswig-holstein.js";
 
 const scenes = {
   Bayern: bayern,
@@ -16,6 +17,7 @@ const scenes = {
   Saarland: saarland,
   "Nordrhein-Westfalen": nordrheinWestfalen,
   Niedersachsen: niedersachsen,
+  "Schleswig-Holstein": schleswigHolstein,
 };
 
 export const NEUTRAL = neutral;
