@@ -10,8 +10,8 @@ export { RANDOM };
 export const loadModels = () => load("vendor/model/models/");
 export const menuOptions = () => options();
 
-// One name is shown like a village, with the state it was drawn for. A list (5 or 10 with the same
-// conditions) shows the model's variety; its scene is the chosen state, and neutral for a random state,
+// Names and villages. One result is shown big, with the state it was drawn for. A list (5 or 10 with
+// the same conditions) shows the model's variety; its scene is the chosen state, and neutral for a random state,
 // because the list then mixes states.
 // Random gender, decade or state should never land in a cell with fewer than 50 real first names (the
 // rule generateProfile uses). api.js only reports this per result (enoughData), so such a draw is
@@ -63,16 +63,6 @@ export function nameList(task, conditions, count, temperature) {
       });
       return { detail: head.join(" · "), list, note: results.every((r) => r.enoughData) ? null : t("fewData") };
     },
-  };
-}
-
-export function oneVillage(conditions, temperature) {
-  const [result] = generateNames("villages", conditions, 1, temperature);
-  const { state } = result.conditions;
-  return {
-    word: result.name,
-    state,
-    describe: () => ({ detail: `${t("task.villages")} · ${conditions.state === RANDOM ? `${state} (${t("sampled")})` : state}` }),
   };
 }
 

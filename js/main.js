@@ -2,7 +2,7 @@
 import { createStage } from "./scene/stage.js";
 import { reducedMotion } from "./scene/pen.js";
 import { NEUTRAL, sceneFor } from "./states/index.js";
-import { familyTree, loadModels, menuOptions, nameList, nextLetterRows, oneVillage, placeOrigin } from "./names.js";
+import { familyTree, loadModels, menuOptions, nameList, nextLetterRows, placeOrigin } from "./names.js";
 import { EXAMPLE, renderPipeline } from "./ui/pipeline.js";
 import { setupDemo } from "./ui/demo.js";
 import { relabelPeriods, setupForms, setupTrain } from "./ui/forms.js";
@@ -61,7 +61,7 @@ async function present(compute) {
 
 function onRequest(kind, values) {
   if (kind === "names") present(() => nameList(values.task, values.conditions, values.count, values.temperature));
-  if (kind === "village") present(() => oneVillage(values.conditions, values.temperature));
+  if (kind === "village") present(() => nameList("villages", values.conditions, values.count, values.temperature));
   if (kind === "tree") present(() => familyTree(values.state, values.temperature));
   if (kind === "where") {
     values.error.textContent = "";

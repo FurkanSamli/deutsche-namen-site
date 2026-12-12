@@ -65,7 +65,7 @@ export function setupForms(opts, onRequest) {
     task: f.get("task"), count: Number(f.get("count")), temperature: temperature(),
     conditions: { gender: f.get("gender"), period: f.get("period"), state: f.get("state") },
   }));
-  on("panel-dorf", (f) => onRequest("village", { temperature: temperature(), conditions: { state: f.get("state") } }));
+  on("panel-dorf", (f) => onRequest("village", { count: Number(f.get("count")), temperature: temperature(), conditions: { state: f.get("state") } }));
   on("panel-stammbaum", (f) => onRequest("tree", { temperature: temperature(), state: f.get("state") }));
   on("panel-woher", (f) => onRequest("where", { text: f.get("place"), error: $("woher-error") }));
 
