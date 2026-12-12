@@ -13,9 +13,24 @@ export const menuOptions = () => options();
 // One name is shown like a village, with the state it was drawn for. A list (5 or 10 with the same
 // conditions) shows the model's variety; its scene is the chosen state, and neutral for a random state,
 // because the list then mixes states.
+// Random gender, decade or state should never land in a cell with fewer than 50 real first names (the
+// rule generateProfile uses). api.js only reports this per result (enoughData), so such a draw is
+// repeated; if no draw succeeds, the user's own fixed choices cause the gap and the warning is right.
+const RETRIES = 30;
+function supportedName(task, conditions, temperature) {
+  const anyRandom = ["gender", "period", "state"].some((key) => conditions[key] === RANDOM);
+  let result;
+  for (let i = 0; i < RETRIES; i++) {
+    [result] = generateNames(task, conditions, 1, temperature);
+    if (result.enoughData || !anyRandom) break;
+  }
+  return result;
+}
+
 export function nameList(task, conditions, count, temperature) {
-  const results = generateNames(task, conditions, count, temperature);
-  const person = task !== "surnames";
+  const person = task === "first_names" || task === "persons";
+  const results = Array.from({ length: count }, () => (person ? supportedName(task, conditions, temperature)
+    : generateNames(task, conditions, 1, temperature)[0]));
   const fixed = (key) => conditions[key] !== RANDOM;
   const chosen = fixed("state") ? conditions.state : null;
   if (count === 1) {
