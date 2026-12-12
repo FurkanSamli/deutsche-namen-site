@@ -1,5 +1,5 @@
 // Saarland: the Saar loop around a wooded hill, a mine headframe.
-import { base } from "./palette.js?v=202612121236";
+import { base } from "./palette.js?v=202612121417";
 
 export default {
   id: "saarland",

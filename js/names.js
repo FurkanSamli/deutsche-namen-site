@@ -2,8 +2,8 @@
 // describe() builds the texts in the current language, so a language switch can re-render them.
 import {
   CITY_STATES, RANDOM, generateNames, load, nextLetters, options, titleCase, whereFrom,
-} from "../vendor/model/api.js?v=202612121236";
-import { locale, periodLabel, t } from "./i18n.js?v=202612121236";
+} from "../vendor/model/api.js?v=202612121417";
+import { locale, periodLabel, t } from "./i18n.js?v=202612121417";
 
 export { RANDOM };
 

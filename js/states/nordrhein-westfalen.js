@@ -1,5 +1,5 @@
 // Nordrhein-Westfalen: the Rhine, a colliery headframe, brick halls and row houses.
-import { base } from "./palette.js?v=202612121236";
+import { base } from "./palette.js?v=202612121417";
 
 export default {
   id: "nordrhein-westfalen",

@@ -1,5 +1,5 @@
 // Niedersachsen: heath with junipers, a thatched farmhouse, a windmill, a horse.
-import { base } from "./palette.js?v=202612121236";
+import { base } from "./palette.js?v=202612121417";
 
 export default {
   id: "niedersachsen",
