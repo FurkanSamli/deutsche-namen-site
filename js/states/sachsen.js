@@ -1,5 +1,5 @@
 // Sachsen: Elbe sandstone towers above the river, a nutcracker.
-import { base } from "./palette.js";
+import { base } from "./palette.js?v=202612121233";
 
 export default {
   id: "sachsen",

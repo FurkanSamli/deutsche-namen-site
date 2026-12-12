@@ -1,5 +1,5 @@
 // Hamburg: harbor basin, container cranes, containers and brick warehouses.
-import { base } from "./palette.js";
+import { base } from "./palette.js?v=202612121233";
 
 export default {
   id: "hamburg",

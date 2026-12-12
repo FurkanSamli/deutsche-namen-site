@@ -1,13 +1,13 @@
 // Entry point: first scene, model loading, form wiring.
-import { createStage } from "./scene/stage.js";
-import { reducedMotion } from "./scene/pen.js";
-import { NEUTRAL, sceneFor } from "./states/index.js";
-import { familyTree, loadModels, menuOptions, nameList, nextLetterRows, placeOrigin } from "./names.js";
-import { EXAMPLE, renderPipeline } from "./ui/pipeline.js";
-import { setupDemo } from "./ui/demo.js";
-import { relabelPeriods, setupForms, setupTrain } from "./ui/forms.js";
-import { apply, errorText, onLangChange, setLang, t } from "./i18n.js";
-import { createResults } from "./ui/results.js";
+import { createStage } from "./scene/stage.js?v=202612121233";
+import { reducedMotion } from "./scene/pen.js?v=202612121233";
+import { NEUTRAL, sceneFor } from "./states/index.js?v=202612121233";
+import { familyTree, loadModels, menuOptions, nameList, nextLetterRows, placeOrigin } from "./names.js?v=202612121233";
+import { EXAMPLE, renderPipeline } from "./ui/pipeline.js?v=202612121233";
+import { setupDemo } from "./ui/demo.js?v=202612121233";
+import { relabelPeriods, setupForms, setupTrain } from "./ui/forms.js?v=202612121233";
+import { apply, errorText, onLangChange, setLang, t } from "./i18n.js?v=202612121233";
+import { createResults } from "./ui/results.js?v=202612121233";
 
 const stage = createStage(document.getElementById("scene"));
 const results = createResults();
