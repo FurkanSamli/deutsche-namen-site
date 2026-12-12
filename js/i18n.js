@@ -36,7 +36,7 @@ const STRINGS = {
     "sources.3": "Bevölkerung der Bundesländer: © Statistisches Bundesamt (Destatis), 2025 (Stand 31.12.2024, Basis Zensus 2022).",
     "sources.4": "Außerdem: Wikidata (CC0), Stadt Köln (dl-de/zero-2-0), Bundesstadt Bonn (CC0).",
     "sources.5": "Schriften: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch (SIL Open Font License). Zeichnungen mit Rough.js (MIT).",
-    "sources.6": 'Code und Modelle: © 2026 Furkan Fatih Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.',
+    "sources.6": 'Code und Modelle: © 2026 Furkan Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.',
     // results
     "task.first_names": "Vorname", "task.surnames": "Nachname", "task.persons": "Vor- und Nachname", "task.villages": "Dorf",
     sampled: "zufällig gezogen",
@@ -62,7 +62,7 @@ const STRINGS = {
     "how.where": "„Woher?“",
     "how.where.body": "<ul><li>Satz von Bayes: P(Land | Name) ∝ P(Name | Land) · P(Land). Den ersten Faktor liefert das Ortsnamen-Modell selbst, der zweite ist der Anteil des Landes an allen Ortsnamen.</li><li>Auf Testnamen ist das wahrscheinlichste Land in 44,6 % der Fälle richtig (immer „Bayern“: 26,2 %), unter den ersten drei in 71,9 %.</li><li>„Am typischsten für“ ist das Land mit dem größten Verhältnis P(Land | Name) / P(Land). So haben auch kleine Länder wie das Saarland eine Chance.</li><li>Warum nur Ortsnamen? Nachnamen tragen in diesen Daten kaum regionale Information (16,4 % richtig, immer dasselbe Land: 15,3 %). Bei Vornamen würde die Schätzung vor allem zeigen, woher die Daten stammen (München, Köln, Bonn).</li></ul>",
     "how.more": "Alles im Detail: <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/README.md\">Projektbeschreibung mit allen Ergebnissen</a> · Notebooks: <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/01_data.ipynb\">01 Daten</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/02_models.ipynb\">02 Modelle</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/03_samples_quality.ipynb\">03 Namen und Qualität</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/04_reverse_and_inside.ipynb\">04 Rückwärts und Innenleben</a>.",
-    "about.line": "Über das Projekt: Furkan Fatih Samli · <a href=\"https://github.com/FurkanSamli/deutsche-namen-site\">Quellcode auf GitHub</a> · Lizenz: <a href=\"https://polyformproject.org/licenses/noncommercial/1.0.0\">PolyForm Noncommercial 1.0.0</a>",
+    "about.line": "Über das Projekt: Furkan Samli · <a href=\"https://github.com/FurkanSamli/deutsche-namen-site\">Quellcode auf GitHub</a> · Lizenz: <a href=\"https://polyformproject.org/licenses/noncommercial/1.0.0\">PolyForm Noncommercial 1.0.0</a>",
     "lang.aria": "Sprache",
   },
   en: {
@@ -101,7 +101,7 @@ const STRINGS = {
     "sources.3": "Population of the federal states: © Statistisches Bundesamt (Destatis), 2025 (as of 31 Dec 2024, based on the 2022 census).",
     "sources.4": "Also: Wikidata (CC0), Stadt Köln (dl-de/zero-2-0), Bundesstadt Bonn (CC0).",
     "sources.5": "Fonts: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch (SIL Open Font License). Drawings with Rough.js (MIT).",
-    "sources.6": 'Code and models: © 2026 Furkan Fatih Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.',
+    "sources.6": 'Code and models: © 2026 Furkan Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.',
     "task.first_names": "First name", "task.surnames": "Surname", "task.persons": "First name and surname", "task.villages": "Village",
     sampled: "drawn at random",
     fewData: "There are fewer than 50 names for this combination in the data; the model extrapolates.",
@@ -126,7 +126,7 @@ const STRINGS = {
     "how.where": "“Where?”",
     "how.where.body": "<ul><li>Bayes' rule: P(state | name) ∝ P(name | state) · P(state). The first factor comes from the place-name model itself, the second is the state's share of all place names.</li><li>On test names the most likely state is right 44.6% of the time (always “Bayern”: 26.2%), and among the top three 71.9%.</li><li>“Most typical for” is the state with the largest ratio P(state | name) / P(state), which gives small states such as Saarland a chance too.</li><li>Why only place names? Surnames carry almost no regional information in this data (16.4% right, always the same state: 15.3%). For first names the estimate would mostly show where the data come from (Munich, Cologne, Bonn).</li></ul>",
     "how.more": "All the details: <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/README.md\">project description with all results</a> · notebooks: <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/01_data.ipynb\">01 data</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/02_models.ipynb\">02 models</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/03_samples_quality.ipynb\">03 samples and quality</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/04_reverse_and_inside.ipynb\">04 reverse and inside the model</a>.",
-    "about.line": "About the project: Furkan Fatih Samli · <a href=\"https://github.com/FurkanSamli/deutsche-namen-site\">source code on GitHub</a> · license: <a href=\"https://polyformproject.org/licenses/noncommercial/1.0.0\">PolyForm Noncommercial 1.0.0</a>",
+    "about.line": "About the project: Furkan Samli · <a href=\"https://github.com/FurkanSamli/deutsche-namen-site\">source code on GitHub</a> · license: <a href=\"https://polyformproject.org/licenses/noncommercial/1.0.0\">PolyForm Noncommercial 1.0.0</a>",
     "lang.aria": "Language",
   },
 };
