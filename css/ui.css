@@ -162,31 +162,17 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 @media (max-width: 600px) { .result-list { grid-template-columns: 1fr; } }
 
 
-/* Methods parts: one rule between blocks; marker drawn as + / –. */
-.how-parts details { border-bottom: 1px solid var(--ink-soft); }
-.how-parts details:first-child { border-top: 1px solid var(--ink-soft); }
-.how-parts summary { cursor: pointer; padding: 0.6rem 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.how-parts summary::-webkit-details-marker { display: none; }
-.how-parts summary::after { content: "+"; font-family: var(--font-body); font-weight: 700; color: var(--ink-soft); }
-.how-parts details[open] summary::after { content: "–"; }
-.how-parts summary:hover { color: var(--accent); }
-.how-body { padding: 0 0 1rem; }
-.how-body p { margin: 0 0 0.75rem; }
-.how-body ul { margin: 0 0 0.75rem; padding-left: 1.1rem; }
-.how-body li { margin-bottom: 0.35rem; }
-.how-link { font-size: 0.95rem; color: var(--ink-soft); }
+/* Methods: compact results table, the "Woher?" limit, links to the README. */
+.how-parts { border-top: 1px solid var(--ink-soft); padding-top: 0.75rem; }
+.how-parts caption { caption-side: top; text-align: left; font-size: 0.9rem; color: var(--ink-soft); padding-bottom: 0.3rem; }
+.how-note { margin: 0 0 0.75rem; }
+.how-link { font-size: 0.95rem; color: var(--ink-soft); margin: 0; }
 .how h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.2; margin: 0 0 0.5rem; }
-
-/* Formulas: MathML in the browser's math font; long ones scroll on phones instead of overflowing. */
-math { font-family: math, "STIX Two Math", "Cambria Math", serif; font-size: 1.05em; }
-math[display="block"] { display: block math; margin: 0.6rem 0 0.9rem; overflow-x: auto; overflow-y: hidden; padding: 0.15rem 0; }
-/* One left-aligned cell per equation: MathML Core ignores columnalign. */
-mtable.eqs mtd { text-align: left; padding: 0.2rem 0; }
-.how-body code { font-size: 0.88em; }
 
 /* Tables: flat rules only, numbers right-aligned in tabular figures. */
 .table-wrap { overflow-x: auto; margin: 0.25rem 0 0.9rem; }
 .how-table { border-collapse: collapse; font-size: 0.95em; min-width: 100%; }
+.how-table tbody th { font-weight: 400; }
 .how-table th, .how-table td { padding: 0.3rem 0.75rem 0.3rem 0; text-align: left; border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 35%, transparent); vertical-align: baseline; }
 .how-table thead th { border-bottom: 1px solid var(--ink); font-weight: 700; }
 .how-table.num td:not(:first-child), .how-table.num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }

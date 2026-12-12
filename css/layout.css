@@ -52,7 +52,7 @@
   .notes { grid-template-columns: 1fr; gap: 1rem; }
 }
 
-/* "Wie funktioniert das?": lead across, diagram | letter demo on the page's columns, then the methods parts. */
+/* "Wie funktioniert das?": lead across, diagram | letter demo on the page's columns, then results and links. */
 .how {
   display: grid;
   grid-template-columns: var(--cols);
@@ -62,9 +62,9 @@
   border-top: var(--line);
 }
 .how h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
-.how > * { min-width: 0; } /* tables and formulas scroll inside; they must not widen the grid */
+.how > * { min-width: 0; } /* the table scrolls inside; it must not widen the grid */
 .how-head, .how-parts { grid-column: 1 / -1; }
 .how-lead { margin: 0; max-width: 46rem; }
-.how-parts { max-width: 48rem; }
+.how-parts { max-width: 40rem; }
 @media (max-width: 900px) { .how { grid-template-columns: 1fr; } }
 .about-line { grid-column: 1 / -1; margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--ink-soft); font-size: 0.9rem; }
