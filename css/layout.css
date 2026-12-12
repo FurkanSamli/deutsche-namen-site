@@ -64,3 +64,4 @@
 .how h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
 .how-intro p { margin: 0 0 0.75rem; max-width: 40rem; }
 @media (max-width: 900px) { .how { grid-template-columns: 1fr; } }
+.about-line { grid-column: 1 / -1; margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--ink-soft); font-size: 0.9rem; }
