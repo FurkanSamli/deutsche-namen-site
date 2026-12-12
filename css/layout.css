@@ -1,29 +1,29 @@
-/* Page layout: masthead, scene with result, the desk with the controls, notes. */
-.masthead,
-.page,
-.notes {
+/* Page layout: one container; masthead, the scene with the result next to the desk, notes. */
+.wrap {
   max-width: 1240px;
   margin: 0 auto;
-  padding-left: clamp(1rem, 4vw, 3rem);
-  padding-right: clamp(1rem, 4vw, 3rem);
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  --cols: minmax(0, 7fr) minmax(18rem, 4fr);
+  --col-gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
+/* Same columns as the page, so the switch sits over the desk and the title over the scene. */
 .masthead {
-  padding-top: clamp(1.25rem, 3vw, 2.5rem);
   display: grid;
-  grid-template-columns: auto minmax(0, 32rem);
-  align-items: end;
-  gap: 0.5rem 2.5rem;
+  grid-template-columns: var(--cols);
+  column-gap: var(--col-gap);
+  align-items: center;
+  padding-top: clamp(0.75rem, 2vw, 1.5rem);
 }
 .masthead h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); letter-spacing: -0.01em; }
-.dek { margin: 0; color: var(--ink-soft); font-style: italic; }
+.dek { grid-column: 1; margin: 0.35rem 0 0; max-width: 40rem; color: var(--ink-soft); font-style: italic; }
 
 .page {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(18rem, 4fr);
-  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: var(--cols);
+  gap: 1rem var(--col-gap);
   align-items: start;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
 .stage { margin: 0; }
@@ -46,7 +46,8 @@
 .notes li { margin-bottom: 0.35rem; }
 
 @media (max-width: 900px) {
-  .masthead { grid-template-columns: 1fr; }
+  .masthead { grid-template-columns: minmax(0, 1fr) auto; }
+  .dek { grid-column: 1 / -1; }
   .page { grid-template-columns: 1fr; }
   .notes { grid-template-columns: 1fr; gap: 1rem; }
 }

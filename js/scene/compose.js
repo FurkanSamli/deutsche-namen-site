@@ -97,9 +97,9 @@ export function compose(config) {
 
   const label = config.label ?? (config.name ? { text: config.name } : null);
   if (label) {
-    // Long names get smaller so they stay inside CORE (Shantell Sans is about 0.6 em per letter).
-    const { text, x = 222, y = 120 } = label;
-    const size = label.size ?? Math.min(50, 560 / (text.length * 0.6));
+    // A small plaque under the tile; long names shrink to fit (Shantell Sans is about 0.6 em per letter).
+    const { text, x = 208, y = 560 } = label;
+    const size = label.size ?? Math.min(28, 580 / (text.length * 0.6));
     const textEl = svg("text", { x, y, class: "scene-label", "font-size": size, fill: INK });
     textEl.textContent = text;
     root.appendChild(textEl);

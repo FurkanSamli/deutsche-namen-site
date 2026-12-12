@@ -15,18 +15,19 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+<div class="wrap">
   <header class="masthead">
+    <h1>Deutsche Namen</h1>
     <div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="Sprache">
       <button type="button" data-lang="de" aria-pressed="true">DE</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <h1>Deutsche Namen</h1>
     <p class="dek" data-i18n="dek">Erfundene Vornamen, Nachnamen und Dörfer, gelernt aus echten Namenslisten – nach Bundesland, Jahrzehnt und Geschlecht.</p>
   </header>
 
   <main class="page">
     <figure class="stage" id="stage">
-      <svg id="scene" class="scene" viewBox="170 50 660 500" role="img" data-i18n-aria="scene.aria" aria-label="Gezeichnete Landschaft, passend zum Bundesland des Ergebnisses"></svg>
+      <svg id="scene" class="scene" viewBox="206 108 600 464" role="img" data-i18n-aria="scene.aria" aria-label="Gezeichnete Landschaft, passend zum Bundesland des Ergebnisses"></svg>
       <figcaption class="result" id="result">
         <p class="result-word" id="word" aria-hidden="true"></p>
         <dl class="result-card" id="card"></dl>
@@ -150,6 +151,7 @@
       </ul>
     </section>
   </footer>
+</div>
 
   <p class="visually-hidden" id="live" aria-live="polite"></p>
 </body>

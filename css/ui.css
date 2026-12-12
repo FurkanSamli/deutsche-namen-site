@@ -4,7 +4,7 @@
   font-weight: 500;
 }
 
-.result { min-height: 7.5rem; padding-top: 0.25rem; }
+.result { min-height: 7.5rem; padding-top: 0.5rem; }
 .result-word {
   margin: 0;
   font-family: var(--font-state, var(--font-display));
@@ -84,7 +84,7 @@ select { cursor: pointer; }
 .history-word { color: var(--ink); font-weight: 700; }
 .history ol:empty::after { content: attr(data-empty); display: block; padding: 0.3rem 0; color: var(--ink-soft); font-style: italic; }
 
-.lang { grid-column: 1 / -1; justify-self: end; display: flex; gap: 0; margin-bottom: -0.5rem; }
+.lang { justify-self: end; display: flex; gap: 0; }
 .lang button {
   font: inherit;
   font-size: 0.85rem;

@@ -4,17 +4,16 @@
 // so fast clicking never leaves two scenes half drawn on top of each other.
 import { compose } from "./compose.js";
 import { crossfade, draw } from "./pen.js";
-import { CORE, VIEW } from "./geo.js";
+import { VIEW } from "./geo.js";
 
 export function createStage(svgElement) {
-  // Crop to the core on narrow screens instead of shrinking the whole scene to unreadable strokes.
-  const narrow = matchMedia("(max-width: 600px)");
-  const fit = () => {
-    const v = narrow.matches ? CORE : VIEW;
-    svgElement.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
+  // Crop the empty sky above each scene, so the scene starts on the same line as the controls.
+  const fit = (root) => {
+    let top = VIEW.y + VIEW.h;
+    for (const path of root.querySelectorAll('path[pathLength="1"]')) top = Math.min(top, path.getBBox().y);
+    const y = Math.max(VIEW.y, Math.floor(top) - 6);
+    svgElement.setAttribute("viewBox", `${VIEW.x} ${y} ${VIEW.w} ${VIEW.y + VIEW.h - y}`);
   };
-  fit();
-  narrow.addEventListener("change", fit);
 
   let shown = null; // {id, root}
   let running = null; // the animation that is playing now
@@ -34,6 +33,7 @@ export function createStage(svgElement) {
     svgElement.appendChild(root);
     shown = { id: config.id, root };
     svgElement.dataset.scene = config.id;
+    fit(root);
     if (old) {
       draw(steps, { instant: true });
       await play(crossfade(old.root, root));

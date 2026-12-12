@@ -1,9 +1,8 @@
 // Scene coordinates and the oblique projection of the diorama tile (x right, y up, z into the picture).
 
-// Drawings use a 1000 × 620 space; VIEW is the part shown on wide screens, CORE on narrow ones (stage.js).
-// Key building, symbol and label must lie inside CORE.
-export const VIEW = { x: 170, y: 50, w: 660, h: 500 };
-export const CORE = { x: 200, y: 50, w: 600, h: 500 };
+// Drawings use a 1000 × 620 space; VIEW is cropped to the tile, so the tile's left corner lines up
+// with the page text. The top is cropped per scene (stage.js); the label sits under the tile.
+export const VIEW = { x: 206, y: 108, w: 600, h: 464 };
 
 export const KX = 0.3;
 export const KY = 0.5;

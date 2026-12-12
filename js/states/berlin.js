@@ -22,6 +22,6 @@ export default {
     ["apartment", { at: [610, 110], w: 60, d: 40, h: 56, floors: 3, cols: 3 }],
   ],
   symbol: [
-    ["tvTower", { at: [500, 170], height: 310 }],
+    ["tvTower", { at: [500, 170], height: 270 }],
   ],
 };

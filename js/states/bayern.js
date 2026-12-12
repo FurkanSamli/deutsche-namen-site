@@ -55,6 +55,4 @@ export default {
     ["bunting", { from: [404, 150, 46], to: [552, 50, 36], flags: 9 }],
     ["lozengeBanner", { at: [660, 28], height: 118 }],
   ],
-  // Inside CORE, so it survives the crop on phones.
-  label: { text: "Bayern", x: 222, y: 120, size: 50 },
 };
