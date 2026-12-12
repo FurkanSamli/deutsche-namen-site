@@ -17,7 +17,8 @@
 }
 .result-detail { margin: 0.35rem 0 0; color: var(--ink-soft); }
 .result-note { margin: 0.35rem 0 0; font-style: italic; color: var(--accent); }
-.result-note:empty, .result-detail:empty { display: none; }
+.result-caveat { margin: 0.75rem 0 0; max-width: 38rem; font-size: 0.9rem; color: var(--ink-soft); }
+.result-note:empty, .result-detail:empty, .result-caveat:empty { display: none; }
 
 .status { margin: 0 0 0.75rem; font-style: italic; color: var(--ink-soft); }
 .status:empty { display: none; }

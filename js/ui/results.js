@@ -16,6 +16,7 @@ export function createResults() {
   const list = $("list");
   const card = $("card");
   const tree = $("tree");
+  const caveat = $("caveat");
   const live = $("live");
   const history = $("history");
   let current = null;
@@ -32,7 +33,7 @@ export function createResults() {
 
   function clear() {
     current = null;
-    for (const el of [word, detail, note]) el.textContent = "";
+    for (const el of [word, detail, note, caveat]) el.textContent = "";
     for (const el of [bars, list, card, tree]) el.replaceChildren();
   }
 
@@ -40,6 +41,7 @@ export function createResults() {
     const d = result.describe();
     detail.textContent = d.detail ?? "";
     note.textContent = d.note ?? "";
+    caveat.textContent = d.caveat ?? "";
     list.replaceChildren(...(d.list ?? []).map((row) => {
       const li = document.createElement("li");
       const name = document.createElement("span");
@@ -85,7 +87,7 @@ export function createResults() {
         word.animate([{ clipPath: "inset(-30% 100% -30% 0)" }, { clipPath: "inset(-30% 0% -30% 0)" }],
           { duration: WRITE_MS, easing: "ease-out" });
       }
-      for (const el of [detail, note, card, tree]) {
+      for (const el of [detail, note, card, tree, caveat]) {
         el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: WRITE_MS * 0.7, fill: "backwards" });
       }
       [...list.children].forEach((li, i) => li.animate([{ opacity: 0, transform: "translateY(0.3em)" }, { opacity: 1, transform: "none" }],

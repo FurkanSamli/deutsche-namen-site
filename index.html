@@ -36,6 +36,7 @@
         <p class="result-note" id="note"></p>
         <div class="tree" id="tree"></div>
         <div class="bars-wrap" id="bars"></div>
+        <p class="result-caveat" id="caveat"></p>
       </figcaption>
     </figure>
 
@@ -188,7 +189,7 @@
       </details>
       <details>
         <summary data-i18n="how.where">„Woher?“</summary>
-        <div data-i18n-html="how.where.body"><ul><li>Satz von Bayes: P(Land | Name) ∝ P(Name | Land) · P(Land). Den ersten Faktor liefert das Ortsnamen-Modell selbst, der zweite ist der Anteil des Landes an allen Ortsnamen.</li><li>Auf Testnamen ist das wahrscheinlichste Land in 44,6 % der Fälle richtig (immer „Bayern“: 26,2 %), unter den ersten drei in 71,9 %.</li><li>„Am typischsten für“ ist das Land mit dem größten Verhältnis P(Land | Name) / P(Land). So haben auch kleine Länder wie das Saarland eine Chance.</li><li>Warum nur Ortsnamen? Nachnamen tragen in diesen Daten kaum regionale Information (16,4 % richtig, immer dasselbe Land: 15,3 %). Bei Vornamen würde die Schätzung vor allem zeigen, woher die Daten stammen (München, Köln, Bonn).</li></ul></div>
+        <div data-i18n-html="how.where.body"><ul><li><b>Grenze:</b> Das Ortsnamen-Modell sieht nur den Namen – keine Karte, keine Geschichte. Es lernt regionale Muster wie -ing, -itz, -ow oder -weiler, aber jedes Bundesland hat viele Ausnahmen; eine einzelne Schätzung liegt deshalb oft daneben. Darum zeigt die Seite alle Wahrscheinlichkeiten.</li><li>Satz von Bayes: P(Land | Name) ∝ P(Name | Land) · P(Land). Den ersten Faktor liefert das Ortsnamen-Modell selbst, der zweite ist der Anteil des Landes an allen Ortsnamen.</li><li>Auf Testnamen ist das wahrscheinlichste Land in 44,6 % der Fälle richtig (immer „Bayern“: 26,2 %), unter den ersten drei in 71,9 %.</li><li>„Am typischsten für“ ist das Land mit dem größten Verhältnis P(Land | Name) / P(Land). So haben auch kleine Länder wie das Saarland eine Chance.</li><li>Warum nur Ortsnamen? Nachnamen tragen in diesen Daten kaum regionale Information (16,4 % richtig, immer dasselbe Land: 15,3 %). Bei Vornamen würde die Schätzung vor allem zeigen, woher die Daten stammen (München, Köln, Bonn).</li></ul></div>
       </details>
       <p class="how-more" data-i18n-html="how.more">Alles im Detail: <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/README.md">Projektbeschreibung mit allen Ergebnissen</a> · Notebooks: <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/01_data.ipynb">01 Daten</a>, <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/02_models.ipynb">02 Modelle</a>, <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/03_samples_quality.ipynb">03 Namen und Qualität</a>, <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.0/notebooks/04_reverse_and_inside.ipynb">04 Rückwärts und Innenleben</a>.</p>
     </div>

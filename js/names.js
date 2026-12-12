@@ -157,6 +157,7 @@ export function placeOrigin(text) {
     describe: () => ({
       detail: `${t("mostLikely")}: ${top.state} · ${t("typicalFor")} ${r.typical.state} (${formatRatio(r.typical.ratio)} ${t("timesTypical")})`,
       bars: { title: t("bars.where"), highlight: r.typical.state, rows: r.posterior.map((row) => ({ label: row.state, prob: row.prob, ratio: row.ratio })) },
+      caveat: t("how.limit"),
     }),
   };
 }
