@@ -4,7 +4,7 @@
 set -eu
 
 MODEL_REPO="${MODEL_REPO:-../deutsche-namen}"
-TAG="${TAG:-v1.0}"
+TAG="${TAG:-v1.1}"
 
 cd "$(dirname "$0")/.."
 dest=vendor/model
