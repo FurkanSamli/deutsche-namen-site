@@ -51,3 +51,16 @@
   .page { grid-template-columns: 1fr; }
   .notes { grid-template-columns: 1fr; gap: 1rem; }
 }
+
+/* "Wie funktioniert das?": plain text on the left, details on the right, on the page's columns. */
+.how {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 1.5rem var(--col-gap);
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: var(--line);
+}
+.how h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
+.how-intro p { margin: 0 0 0.75rem; max-width: 40rem; }
+@media (max-width: 900px) { .how { grid-template-columns: 1fr; } }

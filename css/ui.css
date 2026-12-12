@@ -132,3 +132,10 @@ select { cursor: pointer; }
 .result-card { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0.2rem 1rem; margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--ink-soft); }
 .result-card dt { font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
 .result-card dd { margin: 0; }
+
+.how-detail details { border-bottom: 1px solid var(--ink-soft); }
+.how-detail details:first-child { border-top: 1px solid var(--ink-soft); }
+.how-detail summary { cursor: pointer; padding: 0.55rem 0; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+.how-detail ul { margin: 0 0 0.9rem; padding-left: 1.1rem; font-size: 0.95rem; color: var(--ink-soft); }
+.how-detail li { margin-bottom: 0.4rem; }
+.how-more { margin: 1rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
