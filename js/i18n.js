@@ -54,9 +54,6 @@ const STRINGS = {
     "err.chars": "Unbekannte Zeichen:",
     "bars.where": "Wahrscheinlichkeit je Bundesland",
     "how.title": "Wie funktioniert das?",
-    "how.p1": "Drei neuronale Netze, je eines für Vornamen, Nachnamen und Ortsnamen, haben aus echten Namenslisten gelernt, welches Zeichen auf die vorherigen folgt – abhängig von Bundesland, Jahrzehnt und Geschlecht.",
-    "how.p2": "Ein neuer Name entsteht Zeichen für Zeichen: Das Modell berechnet für jedes mögliche nächste Zeichen eine Wahrscheinlichkeit, zieht eines und hängt es an. Kommt das Ende-Zeichen, ist der Name fertig. Alles läuft in deinem Browser.",
-    "how.p3": "Die Seite nutzt die gewählten Modelle, neu trainiert auf Training, Validierung und Test zusammen (gleiche Einstellungen und Schrittzahl); die Qualitätszahlen (NLL, Trefferquote, AUC) stammen aus dem Testlauf der Modelle, die die Testnamen nie gesehen haben.",
     "pipe.title": "Eine Vorhersage, Schritt für Schritt",
     "pipe.aria": "Diagramm: die letzten 5 Zeichen und die Bedingungen werden zu Embeddings, gehen durch 512 tanh-Einheiten und werden mit Softmax zu Wahrscheinlichkeiten für das nächste Zeichen.",
     "pipe.letters": "letzte 5 Zeichen",
@@ -70,7 +67,6 @@ const STRINGS = {
     "pipe.caption": "Echte Werte des Ortsnamen-Modells für „…eldin“ in Bayern (Temperatur 1).",
     "end": "Ende",
     "how.limit": "Grenze von „Woher?“: Das Ortsnamen-Modell sieht nur den Namen – keine Karte, keine Geschichte. Es lernt regionale Muster wie -ing, -itz, -ow oder -weiler, aber jedes Bundesland hat viele Ausnahmen; eine einzelne Schätzung liegt deshalb oft daneben. Darum zeigt die Seite immer alle Wahrscheinlichkeiten.",
-    "how.terms": "Begriffe",
     "demo.title": "Selbst ausprobieren: ein Name, Zeichen für Zeichen",
     "demo.block": "Das Modell sieht immer nur die letzten 5 Zeichen (Blockgröße 5, umrandet); was davor steht, hat keinen Einfluss mehr.",
     "demo.next": "Nächstes Zeichen", "demo.auto": "Automatisch", "demo.stop": "Anhalten", "demo.reset": "Neu",
@@ -79,22 +75,6 @@ const STRINGS = {
     "demo.start": "Noch kein Zeichen: Der Kontext besteht nur aus Startzeichen.",
     "demo.drawn": "Gezogen: „{c}“ mit {p}",
     "demo.done": "Fertig: {name}",
-    "term.lm": "Zeichenbasiertes Sprachmodell", "term.lm.d": "Sagt das nächste Zeichen eines Namens vorher; ein Name ist eine Folge von Zeichen mit einem Ende-Zeichen.",
-    "term.mlp": "MLP mit 5 Zeichen Kontext", "term.mlp.d": "Ein mehrschichtiges Perzeptron (nach Bengio et al. 2003 und Karpathys makemore), das nur die letzten 5 Zeichen sieht (Blockgröße 5).",
-    "term.emb": "Embeddings", "term.emb.d": "Gelernte Zahlenvektoren: 16 Zahlen je Zeichen, 8 je Bedingung; ähnlich verwendete Zeichen bekommen ähnliche Vektoren.",
-    "term.tanh": "512 tanh-Einheiten", "term.tanh.d": "Die verborgene Schicht: jede Einheit bildet eine gewichtete Summe der Eingabe und staucht sie mit tanh auf −1 bis 1.",
-    "term.softmax": "Softmax", "term.softmax.d": "Macht aus den Ausgabewerten (Logits) Wahrscheinlichkeiten, die zusammen 1 ergeben – eine je möglichem nächsten Zeichen.",
-    "term.cond": "Konditionierung", "term.cond.d": "Bundesland, Jahrzehnt und Geschlecht gehen als eigene Embeddings in jede Vorhersage ein; so schreibt dasselbe Modell je nach Bedingung anders.",
-    "term.nll": "Negative Log-Likelihood", "term.nll.d": "Trainingsziel und Maß: −log der Wahrscheinlichkeit für das echte nächste Zeichen, in Nats pro Zeichen; kleiner ist besser (Ortsnamen: 1,630, bestes Bigramm 2,368).",
-    "term.temp": "Temperatursampling", "term.temp.d": "Die Logits werden vor der Softmax durch die Temperatur geteilt: unter 1 gewöhnlichere, über 1 ausgefallenere Namen (Regler: 0,5–1,2).",
-    "term.bayes": "Bayes für „Woher?“", "term.bayes.d": "P(Land | Name) ∝ P(Name | Land) · P(Land): Likelihood des Ortsnamen-Modells mal Anteil des Landes an allen Orten.",
-    "how.data": "Daten",
-    "how.data.body": "<ul><li>Vornamen: 14.111 verschiedene Namen von 319.575 Personen aus Wikidata (CC0) und 472.608 Neugeborenen aus München (dl-de/by-2-0), Köln (dl-de/zero-2-0) und Bonn (CC0).</li><li>Nachnamen: 63.083 verschiedene Namen von 322.520 Personen aus Wikidata.</li><li>Ortsnamen: 68.366 Paare aus Name und Bundesland (61.497 verschiedene Namen) aus GeoNames (CC BY 4.0), 13 Bundesländer ohne die Stadtstaaten.</li><li>Bevölkerung der Bundesländer: Destatis (Stand 31.12.2024).</li><li>Jeder Name liegt in genau einem Teil der Daten: 80 % Training, 10 % Validierung, 10 % Test. Die Testnamen hat das Modell nie gesehen.</li></ul>",
-    "how.eval": "Training und Bewertung",
-    "how.eval.body": "<ul><li>Training mit AdamW; Einstellungen nur auf den Validierungsnamen gewählt, der Test lief einmal am Ende. Alle Zahlen hier sind Testwerte.</li><li>Gegen ein Bigramm (zählt nur Buchstabenpaare) ist das MLP um 0,35–0,74 Nats pro Zeichen besser; bei Ortsnamen 1,630 statt 2,368 (kleiner ist besser).</li><li>Echtheit: ein Klassifikator soll echte von erzeugten Namen unterscheiden. Bei Ortsnamen schafft er kaum mehr als Raten: AUC 0,56 (0,5 = nicht unterscheidbar; Bigramm: 0,95).</li><li>Neuheit: 87,3 % der erzeugten Ortsnamen, 57,5 % der Nachnamen und 41,9 % der Vornamen gibt es in den Daten nicht.</li><li>Menschliche Bewertung: 36 von 50 erzeugten Ortsnamen (72 %) wirkten plausibel. Nur eine bewertende Person und eine frühere Modellversion.</li></ul>",
-    "how.where": "„Woher?“",
-    "how.where.body": "<ul><li><b>Grenze:</b> Das Ortsnamen-Modell sieht nur den Namen – keine Karte, keine Geschichte. Es lernt regionale Muster wie -ing, -itz, -ow oder -weiler, aber jedes Bundesland hat viele Ausnahmen; eine einzelne Schätzung liegt deshalb oft daneben. Darum zeigt die Seite alle Wahrscheinlichkeiten.</li><li>Satz von Bayes: P(Land | Name) ∝ P(Name | Land) · P(Land). Den ersten Faktor liefert das Ortsnamen-Modell selbst, der zweite ist der Anteil des Landes an allen Ortsnamen.</li><li>Auf Testnamen ist das wahrscheinlichste Land in 44,6 % der Fälle richtig (immer „Bayern“: 26,2 %), unter den ersten drei in 71,9 %.</li><li>„Am typischsten für“ ist das Land mit dem größten Verhältnis P(Land | Name) / P(Land). So haben auch kleine Länder wie das Saarland eine Chance.</li><li>Warum nur Ortsnamen? Nachnamen tragen in diesen Daten kaum regionale Information (16,4 % richtig, immer dasselbe Land: 15,3 %). Bei Vornamen würde die Schätzung vor allem zeigen, woher die Daten stammen (München, Köln, Bonn).</li></ul>",
-    "how.more": "Alles im Detail: <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/README.md\">Projektbeschreibung mit allen Ergebnissen</a> · Notebooks: <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/01_data.ipynb\">01 Daten</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/02_models.ipynb\">02 Modelle</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/03_samples_quality.ipynb\">03 Namen und Qualität</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/04_reverse_and_inside.ipynb\">04 Rückwärts und Innenleben</a>.",
     "about.line": "Über das Projekt: Furkan Samli · <a href=\"https://github.com/FurkanSamli/deutsche-namen\">Quellcode auf GitHub</a> · Lizenz: <a href=\"https://polyformproject.org/licenses/noncommercial/1.0.0\">PolyForm Noncommercial 1.0.0</a>",
     "lang.aria": "Sprache",
   },
@@ -151,9 +131,6 @@ const STRINGS = {
     "err.chars": "Unknown characters:",
     "bars.where": "Probability per federal state",
     "how.title": "How does it work?",
-    "how.p1": "Three neural networks, one each for first names, surnames and place names, learned from real name lists which character follows the previous ones – depending on federal state, decade and gender.",
-    "how.p2": "A new name is built one character at a time: the model computes a probability for every possible next character, draws one and appends it. When the end character comes up, the name is done. Everything runs in your browser.",
-    "how.p3": "The site uses the chosen models retrained on training, validation and test data together (same settings and number of steps); the quality figures (NLL, accuracy, AUC) come from the test run of the models that never saw the test names.",
     "pipe.title": "One prediction, step by step",
     "pipe.aria": "Diagram: the last 5 characters and the conditions become embeddings, pass through 512 tanh units and become next-character probabilities through a softmax.",
     "pipe.letters": "last 5 characters",
@@ -167,7 +144,6 @@ const STRINGS = {
     "pipe.caption": "Real values of the place-name model for “…eldin” in Bayern (temperature 1).",
     "end": "end",
     "how.limit": "Limit of “Where?”: the place-name model only sees the name – no map, no history. It learns regional patterns such as -ing, -itz, -ow or -weiler, but every state has many exceptions, so a single guess is often wrong. That is why the site always shows all probabilities.",
-    "how.terms": "Terms",
     "demo.title": "Try it: one name, character by character",
     "demo.block": "The model only ever sees the last 5 characters (block size 5, outlined); anything before them no longer matters.",
     "demo.next": "Next character", "demo.auto": "Automatic", "demo.stop": "Stop", "demo.reset": "Restart",
@@ -176,22 +152,6 @@ const STRINGS = {
     "demo.start": "No character yet: the context holds only start characters.",
     "demo.drawn": "Drawn: “{c}” with {p}",
     "demo.done": "Done: {name}",
-    "term.lm": "Character-level language model", "term.lm.d": "Predicts the next character of a name; a name is a sequence of characters followed by an end character.",
-    "term.mlp": "MLP with a 5-character context", "term.mlp.d": "A multilayer perceptron (after Bengio et al. 2003 and Karpathy's makemore) that sees only the last 5 characters (block size 5).",
-    "term.emb": "Embeddings", "term.emb.d": "Learned vectors of numbers: 16 per character, 8 per condition; characters used in similar ways get similar vectors.",
-    "term.tanh": "512 tanh units", "term.tanh.d": "The hidden layer: each unit takes a weighted sum of the input and squashes it to −1…1 with tanh.",
-    "term.softmax": "Softmax", "term.softmax.d": "Turns the output scores (logits) into probabilities that add up to 1 – one per possible next character.",
-    "term.cond": "Conditioning", "term.cond.d": "State, decade and gender enter every prediction as embeddings of their own, so one model writes differently per condition.",
-    "term.nll": "Negative log-likelihood", "term.nll.d": "Training objective and metric: −log of the probability given to the true next character, in nats per character; lower is better (place names: 1.630, best bigram 2.368).",
-    "term.temp": "Temperature sampling", "term.temp.d": "The logits are divided by the temperature before the softmax: below 1 more common, above 1 more unusual names (slider: 0.5–1.2).",
-    "term.bayes": "Bayes for “Where?”", "term.bayes.d": "P(state | name) ∝ P(name | state) · P(state): likelihood from the place-name model times the state's share of all places.",
-    "how.data": "Data",
-    "how.data.body": "<ul><li>First names: 14,111 distinct names of 319,575 people from Wikidata (CC0) and 472,608 newborns from Munich (dl-de/by-2-0), Cologne (dl-de/zero-2-0) and Bonn (CC0).</li><li>Surnames: 63,083 distinct names of 322,520 people from Wikidata.</li><li>Place names: 68,366 pairs of name and state (61,497 distinct names) from GeoNames (CC BY 4.0), 13 states without the city states.</li><li>Population of the states: Destatis (as of 31 Dec 2024).</li><li>Every name is in exactly one part of the data: 80% training, 10% validation, 10% test. The model never saw the test names.</li></ul>",
-    "how.eval": "Training and evaluation",
-    "how.eval.body": "<ul><li>Trained with AdamW; settings chosen on the validation names only, the test ran once at the end. All numbers here are test values.</li><li>Against a bigram (which only counts letter pairs) the MLP is better by 0.35–0.74 nats per character; for place names 1.630 instead of 2.368 (lower is better).</li><li>Realism: a classifier tries to tell real from generated names. For place names it does little better than guessing: AUC 0.56 (0.5 = indistinguishable; bigram: 0.95).</li><li>Novelty: 87.3% of the generated place names, 57.5% of the surnames and 41.9% of the first names are not in the data.</li><li>Human evaluation: 36 of 50 generated place names (72%) looked plausible. Only one rater and an earlier model version.</li></ul>",
-    "how.where": "“Where?”",
-    "how.where.body": "<ul><li><b>Limit:</b> the place-name model only sees the name – no map, no history. It learns regional patterns such as -ing, -itz, -ow or -weiler, but every state has many exceptions, so a single guess is often wrong. That is why the site shows all probabilities.</li><li>Bayes' rule: P(state | name) ∝ P(name | state) · P(state). The first factor comes from the place-name model itself, the second is the state's share of all place names.</li><li>On test names the most likely state is right 44.6% of the time (always “Bayern”: 26.2%), and among the top three 71.9%.</li><li>“Most typical for” is the state with the largest ratio P(state | name) / P(state), which gives small states such as Saarland a chance too.</li><li>Why only place names? Surnames carry almost no regional information in this data (16.4% right, always the same state: 15.3%). For first names the estimate would mostly show where the data come from (Munich, Cologne, Bonn).</li></ul>",
-    "how.more": "All the details: <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/README.md\">project description with all results</a> · notebooks: <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/01_data.ipynb\">01 data</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/02_models.ipynb\">02 models</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/03_samples_quality.ipynb\">03 samples and quality</a>, <a href=\"https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/04_reverse_and_inside.ipynb\">04 reverse and inside the model</a>.",
     "about.line": "About the project: Furkan Samli · <a href=\"https://github.com/FurkanSamli/deutsche-namen\">source code on GitHub</a> · license: <a href=\"https://polyformproject.org/licenses/noncommercial/1.0.0\">PolyForm Noncommercial 1.0.0</a>",
     "lang.aria": "Language",
   },
@@ -230,7 +190,8 @@ export function setLang(next) {
   listeners.forEach((fn) => fn(lang));
 }
 
-// Fill every element marked with data-i18n (text), data-i18n-html, data-i18n-placeholder or data-i18n-aria.
+// Fill every element marked with data-i18n (text), data-i18n-html, data-i18n-placeholder or data-i18n-aria,
+// and show the data-only-lang blocks of the current language.
 export function apply(root = document) {
   document.documentElement.lang = lang;
   for (const el of root.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
@@ -238,4 +199,6 @@ export function apply(root = document) {
   for (const el of root.querySelectorAll("[data-i18n-placeholder]")) el.placeholder = t(el.dataset.i18nPlaceholder);
   for (const el of root.querySelectorAll("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
   for (const el of root.querySelectorAll("[data-lang]")) el.setAttribute("aria-pressed", el.dataset.lang === lang);
+  // long texts (the methods section) exist once per language in the HTML; only one is shown
+  for (const el of root.querySelectorAll("[data-only-lang]")) el.hidden = el.dataset.onlyLang !== lang;
 }

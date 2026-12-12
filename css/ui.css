@@ -162,24 +162,37 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 @media (max-width: 600px) { .result-list { grid-template-columns: 1fr; } }
 
 
-/* Details: one rule between blocks (no top rule, the section already has one); marker drawn as + / –. */
-.how-detail details { border-bottom: 1px solid var(--ink-soft); }
-.how-detail summary { cursor: pointer; padding: 0.55rem 0; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; list-style: none; display: flex; justify-content: space-between; align-items: baseline; }
-.how-detail summary::-webkit-details-marker { display: none; }
-.how-detail summary::after { content: "+"; font-family: var(--font-body); font-weight: 700; color: var(--ink-soft); }
-.how-detail details[open] summary::after { content: "–"; }
-.how-detail summary:hover { color: var(--accent); }
-.how-detail ul { margin: 0 0 0.9rem; padding-left: 1.1rem; font-size: 0.95rem; color: var(--ink-soft); }
-.how-detail li { margin-bottom: 0.4rem; }
+/* Methods parts: one rule between blocks; marker drawn as + / –. */
+.how-parts details { border-bottom: 1px solid var(--ink-soft); }
+.how-parts details:first-child { border-top: 1px solid var(--ink-soft); }
+.how-parts summary { cursor: pointer; padding: 0.6rem 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.how-parts summary::-webkit-details-marker { display: none; }
+.how-parts summary::after { content: "+"; font-family: var(--font-body); font-weight: 700; color: var(--ink-soft); }
+.how-parts details[open] summary::after { content: "–"; }
+.how-parts summary:hover { color: var(--accent); }
+.how-body { padding: 0 0 1rem; }
+.how-body p { margin: 0 0 0.75rem; }
+.how-body ul { margin: 0 0 0.75rem; padding-left: 1.1rem; }
+.how-body li { margin-bottom: 0.35rem; }
+.how-link { font-size: 0.95rem; color: var(--ink-soft); }
 .how h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.2; margin: 0 0 0.5rem; }
 
-/* Terms: name in bold, one-line explanation under it. */
-.terms { margin: 0 0 1.25rem; padding: 0; border-top: 1px solid var(--ink-soft); }
-.terms dt { font-weight: 700; padding-top: 0.45rem; }
-.terms dd { margin: 0; padding-bottom: 0.45rem; border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 35%, transparent); font-size: 0.95rem; color: var(--ink-soft); }
+/* Formulas: MathML in the browser's math font; long ones scroll on phones instead of overflowing. */
+math { font-family: math, "STIX Two Math", "Cambria Math", serif; font-size: 1.05em; }
+math[display="block"] { display: block math; margin: 0.6rem 0 0.9rem; overflow-x: auto; overflow-y: hidden; padding: 0.15rem 0; }
+/* One left-aligned cell per equation: MathML Core ignores columnalign. */
+mtable.eqs mtd { text-align: left; padding: 0.2rem 0; }
+.how-body code { font-size: 0.88em; }
+
+/* Tables: flat rules only, numbers right-aligned in tabular figures. */
+.table-wrap { overflow-x: auto; margin: 0.25rem 0 0.9rem; }
+.how-table { border-collapse: collapse; font-size: 0.95em; min-width: 100%; }
+.how-table th, .how-table td { padding: 0.3rem 0.75rem 0.3rem 0; text-align: left; border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 35%, transparent); vertical-align: baseline; }
+.how-table thead th { border-bottom: 1px solid var(--ink); font-weight: 700; }
+.how-table.num td:not(:first-child), .how-table.num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* Pipeline diagram */
-.pipeline { margin: 1.5rem 0 0; max-width: 34rem; }
+.pipeline { margin: 0; max-width: 34rem; }
 .pipeline svg { display: block; width: 100%; height: auto; overflow: visible; }
 .pipeline figcaption { margin-top: 0.4rem; font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
 .pipe-paper { fill: var(--paper); }
@@ -190,8 +203,6 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 .pipe-head { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
 .pipe-text { font-size: 15px; }
 .pipe-small { font-size: 13px; fill: var(--ink-soft) !important; }
-.how-intro .how-note { margin-top: 1.25rem; font-size: 0.95rem; color: var(--ink-soft); }
-.how-more { margin: 1rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
 
 /* Stammbaum: elders | parent | child's card in one row (fits under the scene on the first screen);
    a column on phones. Boxes are flat ink frames. */
@@ -233,15 +244,15 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 @media (max-width: 600px) { .id-card { margin-top: 0; } }
 
 /* Letter demo */
-.demo { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--ink-soft); max-width: 40rem; }
-.how-intro .demo-block { font-size: 0.95rem; color: var(--ink-soft); }
+.demo { max-width: 40rem; }
+.demo-block { font-size: 0.95rem; color: var(--ink-soft); }
 .demo-controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin: 0.5rem 0 1rem; }
 .demo-controls label { display: grid; gap: 0.15rem; font-size: 0.85rem; font-weight: 700; min-width: 8rem; }
 .demo-controls select { font-weight: 400; font-size: 1rem; }
 .demo-letters { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; min-height: 2.6rem; }
 .demo-letters li { display: grid; place-items: center; min-width: 2.1rem; height: 2.4rem; padding: 0 0.2rem; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: var(--ink-soft); border: 1px dashed color-mix(in srgb, var(--ink-soft) 50%, transparent); }
 .demo-letters li.in-context { color: var(--ink); border: var(--line); }
-.how-intro .demo-drawn { margin: 0.6rem 0 0; font-weight: 700; min-height: 1.5em; }
+.demo-drawn { margin: 0.6rem 0 0; font-weight: 700; min-height: 1.5em; }
 .demo-bars .bars li { grid-template-columns: 3.5rem 1fr 4rem; }
 .demo-bars .bar-label { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
 .demo-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.5rem; }
