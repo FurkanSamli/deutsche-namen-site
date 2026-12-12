@@ -29,7 +29,7 @@ export default {
   font: "Grenze Gotisch",
   seed: 1806,
   palette,
-  card: { flag: ["white", "skyBlue", "white", "skyBlue"], tint: "blue", stamp: ["maypole", { at: [404, 46], height: 120 }] },
+  card: { flag: ["white", "skyBlue", "white", "skyBlue"], tint: "blue", stamp: ["onionChurch", { at: [470, 168] }] },
   terrain: [
     ["alps", { depth: 3200, color: "#9DA8B0", peaks: [[0.13, 128], [0.37, 164], [0.6, 140], [0.8, 158]] }],
     ["alps", { depth: 3100, peaks: [[0.1, 84], [0.34, 106], [0.62, 94], [0.86, 102]] }],

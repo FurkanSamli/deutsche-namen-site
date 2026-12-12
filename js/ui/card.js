@@ -33,18 +33,22 @@ function background(scene, seed) {
   return svg;
 }
 
-// Flag stripes as a band at the top; white stripes get a thin outline so they stay visible on paper.
-function band(scene, seed) {
+// The flag colors go where there is no text: a solid band along the top (stripes stacked) and a
+// narrow stripe down the left edge (the same colors, top to bottom). Both get a rough ink outline,
+// so white stripes stay visible on paper. dir "h": band, "v": edge stripe.
+function flagStrip(scene, seed, dir) {
   const colors = (scene.card?.flag ?? []).map((name) => flag[name]);
   const sk = sketcher(seed);
-  const svg = svgEl("svg", { class: "id-band", viewBox: "0 0 100 30", preserveAspectRatio: "none", "aria-hidden": "true" });
-  const h = 30 / Math.max(1, colors.length);
+  const [w, h] = dir === "h" ? [100, 30] : [10, 100];
+  const svg = svgEl("svg", { class: dir === "h" ? "id-band" : "id-edge", viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: "none", "aria-hidden": "true" });
+  const step = h / Math.max(1, colors.length);
   colors.forEach((color, i) => {
-    const pts = [[0, i * h], [100, i * h], [100, (i + 1) * h], [0, (i + 1) * h]];
-    const shape = sk.polygon(pts, { fill: color, fillStyle: "solid", outline: false, rough: 0.3 });
-    for (const p of shape.fill) svg.append(svgEl("path", { d: p.d, fill: color, stroke: "none" }));
+    const pts = [[0, i * step], [w, i * step], [w, (i + 1) * step], [0, (i + 1) * step]];
+    for (const p of sk.polygon(pts, { fill: color, fillStyle: "solid", outline: false, rough: 0.3 }).fill) {
+      svg.append(svgEl("path", { d: p.d, fill: color, stroke: "none" }));
+    }
   });
-  addPaths(svg, sk.polygon([[0, 0], [100, 0], [100, 30], [0, 30]], { width: 1.4, rough: 0.4 }));
+  addPaths(svg, sk.polygon([[0, 0], [w, 0], [w, h], [0, h]], { width: 1.4, rough: 0.4 }));
   return svg;
 }
 
@@ -108,7 +112,7 @@ export function renderCard({ role, name, fields, scene }) {
     dl.append(group);
   }
   const stampEl = stamp(scene, seed + 2);
-  card.append(background(scene, seed), band(scene, seed + 1), stampEl, roleEl, nameEl, dl);
+  card.append(background(scene, seed), flagStrip(scene, seed + 1, "h"), flagStrip(scene, seed + 3, "v"), stampEl, roleEl, nameEl, dl);
   // fit once the card is in the page (and again when its width changes)
   new ResizeObserver(() => {
     fitStamp(stampEl);

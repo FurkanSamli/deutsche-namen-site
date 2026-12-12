@@ -218,7 +218,7 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 /* Stammbaum: elders | parent | child's card in one row (fits under the scene on the first screen);
    a column on phones. Boxes are flat ink frames. */
 .tree:empty { display: none; }
-.tree { display: grid; grid-template-columns: minmax(0, 1fr) 1.2rem minmax(0, 1fr) 1.2rem minmax(0, 2.5fr); align-items: center; margin-top: 0.3rem; }
+.tree { display: grid; grid-template-columns: minmax(0, 1fr) 1.2rem minmax(0, 1fr) 1.2rem minmax(0, 2.5fr); align-items: center; margin-top: 0.15rem; }
 .tree-elders { display: grid; gap: 0.5rem; }
 .person { display: grid; justify-items: center; text-align: center; gap: 0; padding: 0.35rem 0.4rem; border: var(--line); background: var(--paper); }
 .person-role { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); }
@@ -237,16 +237,18 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 }
 
 /* Person card: flag band, light tint hachure, rough border and a corner stamp, all drawn per state. */
-.id-card { position: relative; align-self: start; padding: 0.85rem 0.9rem 0.5rem; background: var(--paper); }
-.id-bg, .id-band, .id-stamp { position: absolute; overflow: visible; pointer-events: none; }
+/* text stays on cream: top padding clears the 14 px band, left padding the 8 px edge stripe */
+.id-card { position: relative; align-self: start; padding: calc(14px + 0.3rem) 0.9rem 0.4rem calc(8px + 0.7rem); background: var(--paper); }
+.id-bg, .id-band, .id-edge, .id-stamp { position: absolute; overflow: visible; pointer-events: none; }
 .id-bg { inset: 0; width: 100%; height: 100%; }
-.id-band { left: 0; top: 0; width: 100%; height: 0.55rem; }
+.id-band { left: 0; top: 0; width: 100%; height: 14px; }
+.id-edge { left: 0; top: 14px; bottom: 0; width: 8px; height: calc(100% - 14px); }
 /* pinned over the top edge, so the name below gets the full width */
 .id-stamp { top: -1.5rem; right: 0.5rem; width: 3rem; height: 3rem; transform: rotate(-5deg); }
 .id-card > .person-role, .id-name, .id-fields { position: relative; }
-.id-name { margin: 0.05rem 0 0.2rem; font-family: var(--font-state, var(--font-display)); font-weight: 600; line-height: 1; overflow-wrap: normal; }
+.id-name { margin: 0 0 0.2rem; font-family: var(--font-state, var(--font-display)); font-weight: 600; line-height: 1; overflow-wrap: normal; }
 .id-name span { display: inline-block; }
-.id-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem 0.9rem; margin: 0; padding-top: 0.25rem; border-top: 1px solid var(--ink-soft); }
+.id-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.05rem 0.9rem; margin: 0; padding-top: 0.2rem; border-top: 1px solid var(--ink-soft); }
 .id-fields dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
 .id-fields dt { line-height: 1.2; }
 .id-fields dd { margin: 0; line-height: 1.25; overflow-wrap: break-word; }
