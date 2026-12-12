@@ -1,7 +1,7 @@
 // Entry point: first scene, model loading, form wiring.
 import { createStage } from "./scene/stage.js";
 import { NEUTRAL, sceneFor } from "./states/index.js";
-import { loadModels, menuOptions, oneName, oneProfile, placeOrigin } from "./names.js";
+import { loadModels, menuOptions, nameList, oneProfile, oneVillage, placeOrigin } from "./names.js";
 import { relabelPeriods, setupForms } from "./ui/forms.js";
 import { apply, errorText, onLangChange, setLang, t } from "./i18n.js";
 import { createResults } from "./ui/results.js";
@@ -33,7 +33,8 @@ async function present(compute) {
 }
 
 function onRequest(kind, values) {
-  if (kind === "names") present(() => oneName(values.task, values.conditions, values.temperature));
+  if (kind === "names") present(() => nameList(values.task, values.conditions, values.temperature));
+  if (kind === "village") present(() => oneVillage(values.conditions, values.temperature));
   if (kind === "profile") present(() => oneProfile(values.temperature));
   if (kind === "where") {
     values.error.textContent = "";

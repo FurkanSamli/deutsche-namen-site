@@ -29,7 +29,9 @@
       <svg id="scene" class="scene" viewBox="170 50 660 500" role="img" data-i18n-aria="scene.aria" aria-label="Gezeichnete Landschaft, passend zum Bundesland des Ergebnisses"></svg>
       <figcaption class="result" id="result">
         <p class="result-word" id="word" aria-hidden="true"></p>
+        <dl class="result-card" id="card"></dl>
         <p class="result-detail" id="detail"></p>
+        <ol class="result-list" id="list"></ol>
         <p class="result-note" id="note"></p>
         <div class="bars-wrap" id="bars"></div>
       </figcaption>
@@ -46,6 +48,7 @@
       </div>
 
       <form class="panel" id="panel-namen" role="tabpanel" aria-labelledby="tab-namen">
+        <p class="hint" data-i18n="hint.namen">Zehn Namen auf einmal, alle mit denselben Bedingungen: so sieht man, wie vielfältig das Modell schreibt.</p>
         <div class="field">
           <label for="namen-art" data-i18n="art">Art</label>
           <select id="namen-art" name="task">
@@ -89,7 +92,7 @@
       </form>
 
       <form class="panel" id="panel-profil" role="tabpanel" aria-labelledby="tab-profil" hidden>
-        <p class="hint" data-i18n="hint.profil">Eine erfundene Person: Geschlecht, Jahrzehnt und Bundesland werden gezogen, dazu Vorname, Nachname, Geburtsjahr und ein Dorf aus demselben Bundesland.</p>
+        <p class="hint" data-i18n="hint.profil">Eine einzige erfundene Person als Karteikarte: Name, Geburtsjahr, Geburtsort und Bundesland. Geschlecht, Jahrzehnt und Bundesland werden gezogen.</p>
         <button class="go" type="submit" disabled data-i18n="btn.profile">Profil generieren</button>
       </form>
 

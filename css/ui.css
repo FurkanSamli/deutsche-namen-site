@@ -110,3 +110,25 @@ select { cursor: pointer; }
 @media (max-width: 600px) {
   .bars li { grid-template-columns: 7.5rem 1fr 6rem; font-size: 0.85rem; gap: 0.4rem; }
 }
+
+.result-word:empty { display: none; }
+.result-list:empty, .result-card:empty { display: none; }
+.result-list {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.15rem 1.5rem;
+  border-top: 1px solid var(--ink-soft);
+}
+.result-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; padding: 0.25rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink-soft) 35%, transparent); }
+.list-word { font-family: var(--font-state, var(--font-display)); font-weight: 600; font-size: 1.45rem; line-height: 1.2; overflow-wrap: anywhere; }
+.list-meta { font-size: 0.85rem; color: var(--ink-soft); }
+@media (max-width: 600px) { .result-list { grid-template-columns: 1fr; } }
+
+/* The profile is an index card: ink frame, square corners, label column. */
+.result.is-card { border: var(--line); padding: 0.9rem 1.1rem 1rem; max-width: 34rem; }
+.result-card { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0.2rem 1rem; margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--ink-soft); }
+.result-card dt { font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
+.result-card dd { margin: 0; }

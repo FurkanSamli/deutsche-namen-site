@@ -1,4 +1,5 @@
 // Screenshot of a page in headless Chrome, with console errors: node tools/shoot.mjs <url> <out.png> <width> <height> [waitMs]
+// Optional env: RUN = JavaScript run in the page after the wait (then RUN_WAIT ms, default 3000); FULL=1 = whole page.
 // Uses the DevTools protocol instead of --screenshot: the command-line window has a minimum width of
 // about 500 px, so phone widths need device emulation.
 import { spawn } from "node:child_process";
@@ -40,7 +41,11 @@ await send("Emulation.setDeviceMetricsOverride", { width: +width, height: +heigh
 await send("Page.navigate", { url });
 await sleep(+wait);
 const ready = await send("Runtime.evaluate", { expression: "document.body.dataset.ready === 'true'", returnByValue: true });
-const shot = await send("Page.captureScreenshot", { format: "png" });
+if (process.env.RUN) {
+  await send("Runtime.evaluate", { expression: process.env.RUN });
+  await sleep(+(process.env.RUN_WAIT ?? 3000));
+}
+const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: Boolean(process.env.FULL) });
 writeFileSync(out, Buffer.from(shot.data, "base64"));
 ws.close();
 chrome.kill();

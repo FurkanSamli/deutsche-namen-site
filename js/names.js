@@ -10,31 +10,58 @@ export { RANDOM };
 export const loadModels = () => load("vendor/model/models/");
 export const menuOptions = () => options();
 
-const stateText = (state, random) => (random ? `${state} (${t("sampled")})` : state);
+// Names come as a list of ten with the same conditions, which shows the model's variety.
+// The scene shows the chosen state; a random state gives a mixed list, so the scene stays neutral.
+export const LIST_SIZE = 10;
 
-// One name per click, because the scene can show only one state.
-export function oneName(task, conditions, temperature) {
-  const [result] = generateNames(task, conditions, 1, temperature);
-  const c = result.conditions;
+export function nameList(task, conditions, temperature) {
+  const results = generateNames(task, conditions, LIST_SIZE, temperature);
+  const person = task !== "surnames";
+  const fixed = (key) => conditions[key] !== RANDOM;
+  const chosen = fixed("state") ? conditions.state : null;
+  return {
+    word: null,
+    state: chosen,
+    describe: () => {
+      const head = [t(`task.${task}`)];
+      if (person && fixed("gender")) head.push(t(`gender.${conditions.gender}`));
+      if (person && fixed("period")) head.push(periodLabel(conditions.period));
+      head.push(chosen ?? t("state.random"));
+      const list = results.map(({ name, conditions: c }) => {
+        const meta = [];
+        if (person && !fixed("gender")) meta.push(t(`gender.${c.gender}`));
+        if (person && !fixed("period")) meta.push(periodLabel(c.period));
+        if (!chosen) meta.push(c.state);
+        return { word: name, meta: meta.join(" · ") };
+      });
+      return { detail: head.join(" · "), list, note: results.every((r) => r.enoughData) ? null : t("fewData") };
+    },
+  };
+}
+
+export function oneVillage(conditions, temperature) {
+  const [result] = generateNames("villages", conditions, 1, temperature);
+  const { state } = result.conditions;
   return {
     word: result.name,
-    state: c.state,
-    describe: () => {
-      const parts = [t(`task.${task}`)];
-      if (task === "first_names" || task === "persons") parts.push(t(`gender.${c.gender}`), periodLabel(c.period));
-      parts.push(stateText(c.state, conditions.state === RANDOM));
-      return { detail: parts.join(" · "), note: result.enoughData ? null : t("fewData") };
-    },
+    state,
+    describe: () => ({ detail: `${t("task.villages")} · ${conditions.state === RANDOM ? `${state} (${t("sampled")})` : state}` }),
   };
 }
 
 export function oneProfile(temperature) {
   const p = generateProfile(temperature);
-  const place = p.birthplace === p.state ? p.state : `${p.birthplace} (${p.state})`;
   return {
     word: `${p.firstName} ${p.surname}`,
     state: p.state,
-    describe: () => ({ detail: `${t(`gender.${p.gender}`)} · *${p.birthYear} ${t("bornIn")} ${place}` }),
+    describe: () => ({
+      card: [
+        [t("card.born"), `*${p.birthYear}`],
+        [t("card.place"), p.birthplace],
+        [t("state"), p.state],
+        [t("gender"), t(`gender.${p.gender}`)],
+      ],
+    }),
   };
 }
 
