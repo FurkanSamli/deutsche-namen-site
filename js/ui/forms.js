@@ -4,8 +4,9 @@ import { drawTrain } from "./train.js?v=202612121621";
 
 const $ = (id) => document.getElementById(id);
 
-// WAI-ARIA tabs pattern (arrow keys, Home and End move between tabs).
-function setupTabs(onChange) {
+// WAI-ARIA tabs pattern (arrow keys, Home and End move between tabs). Wired before the models load, so
+// the tabs work even while (or if) loading fails; only the generate buttons wait for the models.
+export function setupTabs(onChange) {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const select = (tab) => {
     for (const t of tabs) {
@@ -49,11 +50,17 @@ export function setupForms(opts, onRequest) {
 
   const art = $("namen-art");
   const personFields = document.querySelectorAll("[data-person]");
-  const syncArt = () => personFields.forEach((f) => { f.hidden = art.value === "surnames"; });
+  const period = $("namen-jahrzehnt");
+  // 2010er/2020er come almost only from three city registers: say so when such a decade is chosen.
+  const syncPeriod = () => { $("period-hint").hidden = art.value === "surnames" || !["2010er", "2020er"].includes(period.value); };
+  const syncArt = () => {
+    personFields.forEach((f) => { f.hidden = art.value === "surnames"; });
+    document.querySelector("[data-surname-hint]").hidden = art.value !== "surnames";
+    syncPeriod();
+  };
   art.addEventListener("change", syncArt);
+  period.addEventListener("change", syncPeriod);
   syncArt();
-
-  setupTabs((tab) => { $("temperature-field").hidden = tab === "woher"; });
 
   const temperature = () => Number($("temperature").value);
   const on = (id, handler) => $(id).addEventListener("submit", (event) => {

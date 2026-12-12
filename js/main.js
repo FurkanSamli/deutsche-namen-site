@@ -5,15 +5,17 @@ import { NEUTRAL, sceneFor } from "./states/index.js?v=202612121621";
 import { familyTree, loadModels, menuOptions, nameList, nextLetterRows, placeOrigin } from "./names.js?v=202612121621";
 import { EXAMPLE, renderPipeline } from "./ui/pipeline.js?v=202612121621";
 import { setupDemo } from "./ui/demo.js?v=202612121621";
-import { relabelPeriods, setupForms, setupTrain } from "./ui/forms.js?v=202612121621";
+import { relabelPeriods, setupForms, setupTabs, setupTrain } from "./ui/forms.js?v=202612121621";
 import { apply, errorText, onLangChange, setLang, t } from "./i18n.js?v=202612121621";
 import { createResults } from "./ui/results.js?v=202612121621";
 
-const stage = createStage(document.getElementById("scene"));
+const sceneSvg = document.getElementById("scene");
+const stage = createStage(sceneSvg);
 const results = createResults();
 const status = document.getElementById("status");
 
 setupTrain();
+setupTabs((tab) => { document.getElementById("temperature-field").hidden = tab === "woher"; });
 apply();
 results.relabel();
 for (const button of document.querySelectorAll("[data-lang]")) button.addEventListener("click", () => setLang(button.dataset.lang));
@@ -25,7 +27,17 @@ const drawPipeline = () => {
   const cases = EXAMPLE.states.map((state) => ({ state, rows: nextLetterRows(EXAMPLE.task, { state }, EXAMPLE.prefix, 1) }));
   renderPipeline(document.getElementById("pipeline"), cases);
 };
+// The drawing has no text, so its accessible name carries the state it shows.
+let sceneState = null;
+let whereError = null; // api.js message of the last failed "Woher?" input, re-translated on a language switch
+function labelScene(state) {
+  sceneState = state;
+  sceneSvg.setAttribute("aria-label", state ? `${t("scene.aria")}: ${state}` : t("scene.aria"));
+}
+
 onLangChange(() => {
+  labelScene(sceneState);
+  if (whereError) document.getElementById("woher-error").textContent = errorText(whereError);
   relabelPeriods();
   results.relabel();
   drawPipeline();
@@ -34,7 +46,12 @@ onLangChange(() => {
 
 // ?land=Bayern opens a state scene directly (shareable, and used for screenshots).
 const land = new URLSearchParams(location.search).get("land");
-stage.show(land ? sceneFor(land) : NEUTRAL);
+const landScene = land ? sceneFor(land) : NEUTRAL;
+stage.show(landScene);
+if (landScene !== NEUTRAL) {
+  labelScene(land);
+  document.getElementById("live").textContent = `${t("state")}: ${land}`;
+}
 
 // One column (same breakpoint as layout.css): the button is below the scene, so the result
 // would appear off screen.
@@ -53,6 +70,7 @@ async function present(compute) {
   results.clear();
   revealStage();
   const scene = sceneFor(result.state);
+  labelScene(scene === NEUTRAL ? null : result.state);
   const drawn = await stage.show(scene);
   if (drawn) {
     results.write(result, scene);
@@ -67,11 +85,13 @@ function onRequest(kind, values) {
   if (kind === "tree") present(() => familyTree(values.state, values.temperature));
   if (kind === "where") {
     values.error.textContent = "";
+    whereError = null;
     try {
       const result = placeOrigin(values.text);
       present(() => result);
     } catch (error) {
-      values.error.textContent = errorText(error.message);
+      whereError = error.message;
+      values.error.textContent = errorText(whereError);
     }
   }
 }

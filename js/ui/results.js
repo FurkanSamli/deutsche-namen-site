@@ -20,6 +20,7 @@ export function createResults() {
   const history = $("history");
   let current = null;
   let currentScene = null;
+  const entries = []; // the "Bisher" list as data, newest first, so a language switch can rebuild it
 
   // Screen readers get the result at once, not after the 3 s animation.
   function announce(result) {
@@ -94,19 +95,27 @@ export function createResults() {
   function relabel() {
     history.dataset.empty = t("history.empty");
     if (current) fillTexts(current, false, currentScene);
+    renderHistory();
+  }
+
+  function renderHistory() {
+    history.replaceChildren(...entries.map(({ word: text, more, state }) => {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      name.className = "history-word";
+      name.textContent = text;
+      li.append(name);
+      if (more) li.append(` ${t("history.more").replace("{n}", more)}`);
+      if (state) li.append(` · ${state}`);
+      return li;
+    }));
   }
 
   function addToHistory(result) {
-    const li = document.createElement("li");
-    const name = document.createElement("span");
-    name.className = "history-word";
     const items = result.describe().list;
-    name.textContent = result.word ?? result.title ?? items[0].word;
-    li.append(name);
-    if (items) li.append(` ${t("history.more").replace("{n}", items.length - 1)}`);
-    if (result.state) li.append(` · ${result.state}`);
-    history.prepend(li);
-    while (history.children.length > HISTORY_SIZE) history.lastElementChild.remove();
+    entries.unshift({ word: result.word ?? result.title ?? items[0].word, more: items ? items.length - 1 : 0, state: result.state });
+    entries.length = Math.min(entries.length, HISTORY_SIZE);
+    renderHistory();
   }
 
   return { announce, clear, write, relabel };
