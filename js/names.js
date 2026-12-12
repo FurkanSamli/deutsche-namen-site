@@ -1,7 +1,7 @@
 // The only importer of vendor/model/api.js: maps its results to {word, state, describe()}.
 // describe() builds the texts in the current language, so a language switch can re-render them.
 import {
-  RANDOM, generateNames, generateProfile, load, options, periodOf, titleCase, whereFrom,
+  RANDOM, generateNames, generateProfile, load, options, titleCase, whereFrom,
 } from "../vendor/model/api.js";
 import { locale, periodLabel, t } from "./i18n.js";
 
@@ -48,19 +48,6 @@ export function placeOrigin(text) {
     describe: () => ({
       detail: `${t("mostLikely")}: ${top.state} · ${t("typicalFor")} ${r.typical.state} (${formatRatio(r.typical.ratio)} ${t("timesTypical")})`,
       bars: { title: t("bars.where"), highlight: r.typical.state, rows: r.posterior.map((row) => ({ label: row.state, prob: row.prob, ratio: row.ratio })) },
-    }),
-  };
-}
-
-export function birthPeriod(text) {
-  const r = periodOf(text);
-  const top = r.posterior.reduce((a, b) => (b.prob > a.prob ? b : a));
-  return {
-    word: titleCase(r.name),
-    state: null,
-    describe: () => ({
-      detail: `${t("mostLikely")}: ${periodLabel(top.period)}`,
-      bars: { title: t("bars.wann"), rows: r.posterior.map((row) => ({ label: periodLabel(row.period), prob: row.prob })) },
     }),
   };
 }

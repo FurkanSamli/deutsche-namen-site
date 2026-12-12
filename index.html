@@ -43,7 +43,6 @@
         <button type="button" role="tab" id="tab-dorf" aria-controls="panel-dorf" aria-selected="false" tabindex="-1" data-i18n="tab.dorf">Dorf</button>
         <button type="button" role="tab" id="tab-profil" aria-controls="panel-profil" aria-selected="false" tabindex="-1" data-i18n="tab.profil">Profil</button>
         <button type="button" role="tab" id="tab-woher" aria-controls="panel-woher" aria-selected="false" tabindex="-1" data-i18n="tab.woher">Woher?</button>
-        <button type="button" role="tab" id="tab-wann" aria-controls="panel-wann" aria-selected="false" tabindex="-1" data-i18n="tab.wann">Wann?</button>
       </div>
 
       <form class="panel" id="panel-namen" role="tabpanel" aria-labelledby="tab-namen">
@@ -102,16 +101,6 @@
         <p class="hint" data-i18n="hint.where">Familiennamen sind in Deutschland weit verbreitet; keine verlässliche Regionsschätzung. Deshalb gibt es hier nur Ortsnamen.</p>
         <p class="error" id="woher-error" role="alert"></p>
         <button class="go" type="submit" disabled data-i18n="btn.where">Herkunft schätzen</button>
-      </form>
-
-      <form class="panel" id="panel-wann" role="tabpanel" aria-labelledby="tab-wann" hidden>
-        <div class="field">
-          <label for="wann-vorname" data-i18n="label.wann">Wann wurdest du geboren?</label>
-          <input id="wann-vorname" name="first" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="placeholder.wann" placeholder="Vorname, z. B. Gertrud" required>
-        </div>
-        <p class="hint" data-i18n="hint.wann">Eine grobe Schätzung aus dem Vornamen: viele Namen waren über Jahrzehnte beliebt, und neuere Jahrzehnte kennt das Modell nur aus München, Köln und Bonn.</p>
-        <p class="error" id="wann-error" role="alert"></p>
-        <button class="go" type="submit" disabled data-i18n="btn.period">Jahrzehnt schätzen</button>
       </form>
 
       <div class="field temperature" id="temperature-field">

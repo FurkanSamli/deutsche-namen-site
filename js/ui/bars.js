@@ -1,4 +1,4 @@
-// Probability bars for the two reverse lookups, hatched with Rough.js like the scenes.
+// Probability bars for "Woher?", hatched with Rough.js like the scenes.
 // One series, so one hue and no legend; bar length is proportional to the probability from a common zero
 // (scaled to the largest bar so small states stay visible), and every value is also written as text.
 import { sketcher } from "../scene/sketch.js";

@@ -2,7 +2,7 @@
 // Uses init() instead of load(): load() needs fetch over HTTP and document.baseURI.
 import { readFileSync } from "node:fs";
 import {
-  RANDOM, generateNames, generateProfile, init, options, periodOf, whereFrom,
+  RANDOM, generateNames, generateProfile, init, options, whereFrom,
 } from "../vendor/model/api.js";
 import { sceneFor } from "../js/states/index.js";
 
@@ -38,10 +38,6 @@ const total = where.posterior.reduce((s, r) => s + r.prob, 0);
 states.add(where.posterior[0].state);
 check("whereFrom", Math.abs(total - 1) < 1e-6,
   `top ${where.posterior[0].state} ${(where.posterior[0].prob * 100).toFixed(1)} %, typical ${where.typical.state}`);
-
-const period = periodOf("Gertrud");
-const top = period.posterior.reduce((a, b) => (b.prob > a.prob ? b : a));
-check("periodOf", period.posterior.length === 13, `top ${top.period} ${(top.prob * 100).toFixed(1)} %`);
 
 try { whereFrom("Ort42"); check("whereFrom error", false); } catch (e) { check("whereFrom error", true, e.message); }
 

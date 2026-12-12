@@ -45,7 +45,7 @@ export function setupForms(opts, onRequest) {
   art.addEventListener("change", syncArt);
   syncArt();
 
-  setupTabs((tab) => { $("temperature-field").hidden = tab === "woher" || tab === "wann"; });
+  setupTabs((tab) => { $("temperature-field").hidden = tab === "woher"; });
 
   const temperature = () => Number($("temperature").value);
   const on = (id, handler) => $(id).addEventListener("submit", (event) => {
@@ -60,7 +60,6 @@ export function setupForms(opts, onRequest) {
   on("panel-dorf", (f) => onRequest("names", { task: "villages", temperature: temperature(), conditions: { state: f.get("state") } }));
   on("panel-profil", () => onRequest("profile", { temperature: temperature() }));
   on("panel-woher", (f) => onRequest("where", { text: f.get("place"), error: $("woher-error") }));
-  on("panel-wann", (f) => onRequest("period", { text: f.get("first"), error: $("wann-error") }));
 
   for (const button of document.querySelectorAll(".go")) button.disabled = false;
 }
