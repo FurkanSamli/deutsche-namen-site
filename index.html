@@ -126,20 +126,32 @@
   <section class="how" aria-labelledby="how-title">
     <div class="how-intro">
       <h2 id="how-title" data-i18n="how.title">Wie funktioniert das?</h2>
-      <p data-i18n="how.p1">Ein kleines Programm hat Zehntausende echter Namen gelesen: Vornamen, Nachnamen und Ortsnamen aus ganz Deutschland, jeweils mit Bundesland, Jahrzehnt und Geschlecht.</p>
-      <p data-i18n="how.p2">Dabei hat es gelernt, wie wahrscheinlich jeder Buchstabe nach den letzten Buchstaben ist, und zwar je nach Bundesland: in Bayern enden zum Beispiel viele Orte auf „-ing“.</p>
-      <p data-i18n="how.p3">Für einen neuen Namen zieht es Buchstabe für Buchstabe, wie aus einem Beutel, in dem wahrscheinliche Buchstaben öfter vorkommen. Kommt das Zeichen „Ende“, ist der Name fertig.</p>
-      <p data-i18n="how.p4">Deshalb klingen die Namen echt, sind aber meist erfunden. Alles läuft in deinem Browser.</p>
+      <p data-i18n="how.p1">Drei neuronale Netze, je eines für Vornamen, Nachnamen und Ortsnamen, haben aus echten Namenslisten gelernt, welches Zeichen auf die vorherigen folgt – abhängig von Bundesland, Jahrzehnt und Geschlecht.</p>
+      <p data-i18n="how.p2">Ein neuer Name entsteht Zeichen für Zeichen: Das Modell berechnet für jedes mögliche nächste Zeichen eine Wahrscheinlichkeit, zieht eines und hängt es an. Kommt das Ende-Zeichen, ist der Name fertig. Alles läuft in deinem Browser.</p>
+      <figure class="pipeline">
+        <h3 data-i18n="pipe.title">Eine Vorhersage, Schritt für Schritt</h3>
+        <svg id="pipeline" role="img" data-i18n-aria="pipe.aria" aria-label="Diagramm: die letzten 5 Zeichen und die Bedingungen werden zu Embeddings, gehen durch 512 tanh-Einheiten und werden mit Softmax zu Wahrscheinlichkeiten für das nächste Zeichen."></svg>
+        <figcaption data-i18n="pipe.caption">Echte Werte des Ortsnamen-Modells für „…eldin“ in Bayern (Temperatur 1).</figcaption>
+      </figure>
       <div class="demo" id="demo" hidden></div>
+      <p class="how-note" data-i18n="how.p3">Die Seite nutzt die gewählten Modelle, neu trainiert auf Training, Validierung und Test zusammen (gleiche Einstellungen und Schrittzahl); die Qualitätszahlen (NLL, Trefferquote, AUC) stammen aus dem Testlauf der Modelle, die die Testnamen nie gesehen haben.</p>
     </div>
     <div class="how-detail">
+      <h3 data-i18n="how.terms">Begriffe</h3>
+      <dl class="terms">
+        <dt data-i18n="term.lm">Zeichenbasiertes Sprachmodell</dt><dd data-i18n="term.lm.d">Sagt das nächste Zeichen eines Namens vorher; ein Name ist eine Folge von Zeichen mit einem Ende-Zeichen.</dd>
+        <dt data-i18n="term.mlp">MLP mit 5 Zeichen Kontext</dt><dd data-i18n="term.mlp.d">Ein mehrschichtiges Perzeptron (nach Bengio et al. 2003 und Karpathys makemore), das nur die letzten 5 Zeichen sieht (Blockgröße 5).</dd>
+        <dt data-i18n="term.emb">Embeddings</dt><dd data-i18n="term.emb.d">Gelernte Zahlenvektoren: 16 Zahlen je Zeichen, 8 je Bedingung; ähnlich verwendete Zeichen bekommen ähnliche Vektoren.</dd>
+        <dt data-i18n="term.tanh">512 tanh-Einheiten</dt><dd data-i18n="term.tanh.d">Die verborgene Schicht: jede Einheit bildet eine gewichtete Summe der Eingabe und staucht sie mit tanh auf −1 bis 1.</dd>
+        <dt data-i18n="term.softmax">Softmax</dt><dd data-i18n="term.softmax.d">Macht aus den Ausgabewerten (Logits) Wahrscheinlichkeiten, die zusammen 1 ergeben – eine je möglichem nächsten Zeichen.</dd>
+        <dt data-i18n="term.cond">Konditionierung</dt><dd data-i18n="term.cond.d">Bundesland, Jahrzehnt und Geschlecht gehen als eigene Embeddings in jede Vorhersage ein; so schreibt dasselbe Modell je nach Bedingung anders.</dd>
+        <dt data-i18n="term.nll">Negative Log-Likelihood</dt><dd data-i18n="term.nll.d">Trainingsziel und Maß: −log der Wahrscheinlichkeit für das echte nächste Zeichen, in Nats pro Zeichen; kleiner ist besser (Ortsnamen: 1,630, bestes Bigramm 2,368).</dd>
+        <dt data-i18n="term.temp">Temperatursampling</dt><dd data-i18n="term.temp.d">Die Logits werden vor der Softmax durch die Temperatur geteilt: unter 1 gewöhnlichere, über 1 ausgefallenere Namen (Regler: 0,5–1,2).</dd>
+        <dt data-i18n="term.bayes">Bayes für „Woher?“</dt><dd data-i18n="term.bayes.d">P(Land | Name) ∝ P(Name | Land) · P(Land): Likelihood des Ortsnamen-Modells mal Anteil des Landes an allen Orten.</dd>
+      </dl>
       <details>
         <summary data-i18n="how.data">Daten</summary>
         <div data-i18n-html="how.data.body"><ul><li>Vornamen: 14.111 verschiedene Namen von 319.575 Personen aus Wikidata (CC0) und 472.608 Neugeborenen aus München (dl-de/by-2-0), Köln (dl-de/zero-2-0) und Bonn (CC0).</li><li>Nachnamen: 63.083 verschiedene Namen von 322.520 Personen aus Wikidata.</li><li>Ortsnamen: 68.366 Paare aus Name und Bundesland (61.497 verschiedene Namen) aus GeoNames (CC BY 4.0), 13 Bundesländer ohne die Stadtstaaten.</li><li>Bevölkerung der Bundesländer: Destatis (Stand 31.12.2024).</li><li>Jeder Name liegt in genau einem Teil der Daten: 80 % Training, 10 % Validierung, 10 % Test. Die Testnamen hat das Modell nie gesehen.</li></ul></div>
-      </details>
-      <details>
-        <summary data-i18n="how.model">Modell</summary>
-        <div data-i18n-html="how.model.body"><ul><li>Ein Modell je Aufgabe (Vornamen, Nachnamen, Ortsnamen), nach Karpathys <i>makemore</i> und Bengio et al. (2003).</li><li>Eingabe: die letzten 5 Zeichen (je ein Vektor mit 16 Zahlen) und die Bedingungen Geschlecht, Jahrzehnt und Bundesland (je 8 Zahlen).</li><li>Ein mehrschichtiges Perzeptron (MLP) mit 512 tanh-Einheiten macht daraus eine Wahrscheinlichkeit für jedes mögliche nächste Zeichen. 65.000–97.000 Parameter je Modell.</li><li>Temperatur („Wie ausgefallen?“): die Werte werden vor dem Ziehen durch die Temperatur geteilt. Unter 1 werden wahrscheinliche Buchstaben noch wahrscheinlicher (gewöhnliche Namen), über 1 kommen seltene öfter dran (ausgefallene Namen). Die Seite erlaubt 0,5 bis 1,2.</li></ul></div>
       </details>
       <details>
         <summary data-i18n="how.eval">Training und Bewertung</summary>

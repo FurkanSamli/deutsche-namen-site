@@ -2,7 +2,8 @@
 import { createStage } from "./scene/stage.js";
 import { reducedMotion } from "./scene/pen.js";
 import { NEUTRAL, sceneFor } from "./states/index.js";
-import { familyTree, loadModels, menuOptions, nameList, oneVillage, placeOrigin } from "./names.js";
+import { familyTree, loadModels, menuOptions, nameList, nextLetterRows, oneVillage, placeOrigin } from "./names.js";
+import { EXAMPLE, renderPipeline } from "./ui/pipeline.js";
 import { relabelPeriods, setupForms, setupMaps } from "./ui/forms.js";
 import { apply, errorText, onLangChange, setLang, t } from "./i18n.js";
 import { createResults } from "./ui/results.js";
@@ -15,9 +16,15 @@ setupMaps();
 apply();
 results.relabel();
 for (const button of document.querySelectorAll("[data-lang]")) button.addEventListener("click", () => setLang(button.dataset.lang));
+// The diagram's bars are real model values, so it is drawn once the models are loaded.
+let modelsReady = false;
+const drawPipeline = () => {
+  if (modelsReady) renderPipeline(document.getElementById("pipeline"), nextLetterRows(EXAMPLE.task, EXAMPLE.conditions, EXAMPLE.prefix, 1));
+};
 onLangChange(() => {
   relabelPeriods();
   results.relabel();
+  drawPipeline();
 });
 
 // ?land=Bayern opens a state scene directly (shareable, and used for screenshots).
@@ -63,6 +70,8 @@ function onRequest(kind, values) {
 try {
   await loadModels();
   setupForms(menuOptions(), onRequest);
+  modelsReady = true;
+  drawPipeline();
   status.removeAttribute("data-i18n");
   status.textContent = "";
   document.body.dataset.ready = "true";

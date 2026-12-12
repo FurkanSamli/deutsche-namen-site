@@ -1,7 +1,7 @@
 // The only importer of vendor/model/api.js: maps its results to {word, state, describe()}.
 // describe() builds the texts in the current language, so a language switch can re-render them.
 import {
-  CITY_STATES, RANDOM, generateNames, load, options, titleCase, whereFrom,
+  CITY_STATES, RANDOM, generateNames, load, nextLetters, options, titleCase, whereFrom,
 } from "../vendor/model/api.js";
 import { locale, periodLabel, t } from "./i18n.js";
 
@@ -140,6 +140,9 @@ export function familyTree(stateChoice, temperature) {
     }),
   };
 }
+
+// Next-character probabilities after a prefix ([{char, prob}], most likely first; "." = the end).
+export const nextLetterRows = (task, conditions, prefix, temperature) => nextLetters(task, conditions, prefix, temperature);
 
 // The scene shows the most likely state; the bars show all of them.
 export function placeOrigin(text) {
