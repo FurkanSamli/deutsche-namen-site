@@ -41,3 +41,5 @@ export const NEUTRAL = neutral;
 export function sceneFor(state) {
   return (state && scenes[state]) || neutral;
 }
+
+export const allScenes = () => Object.values(scenes);

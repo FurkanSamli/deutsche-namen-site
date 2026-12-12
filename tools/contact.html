@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Contact sheet of the 16 state scenes and the neutral one in the site's frame, with each scene's bounding box.
+     A scene outside the frame is logged as a console warning, so tools/shoot.mjs fails on it. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Szenen</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/ui.css">
+  <style>
+    body { padding: 16px; }
+    .sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 14px; }
+    figure { margin: 0; }
+    svg { display: block; width: 100%; height: auto; outline: 1px dashed #c9bfae; overflow: visible; }
+    figcaption { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .bad figcaption { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script type="module">
+  import { compose } from "../js/scene/compose.js";
+  import { draw } from "../js/scene/pen.js";
+  import { FRAME } from "../js/scene/geo.js";
+  import { NEUTRAL, allScenes } from "../js/states/index.js";
+
+  await document.fonts.ready;
+  const NS = "http://www.w3.org/2000/svg";
+  for (const config of [...allScenes(), NEUTRAL]) {
+    const fig = document.createElement("figure");
+    const svgEl = document.createElementNS(NS, "svg");
+    svgEl.setAttribute("viewBox", `${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`);
+    const { root, steps } = compose(config);
+    svgEl.appendChild(root);
+    fig.append(svgEl);
+    document.getElementById("sheet").append(fig);
+    draw(steps, { instant: true });
+    const b = root.getBBox();
+    const inside = b.x >= FRAME.x - 0.5 && b.y >= FRAME.y - 0.5 && b.x + b.width <= FRAME.x + FRAME.w + 0.5
+      && b.y + b.height <= FRAME.y + FRAME.h + 0.5;
+    const cap = document.createElement("figcaption");
+    cap.textContent = `${config.name}: x ${b.x.toFixed(0)}–${(b.x + b.width).toFixed(0)}, y ${b.y.toFixed(0)}–${(b.y + b.height).toFixed(0)}`;
+    fig.append(cap);
+    if (!inside) {
+      fig.classList.add("bad");
+      console.warn(`outside the frame: ${cap.textContent}`);
+    }
+  }
+  document.body.dataset.ready = "true";
+</script>
+</body>
+</html>

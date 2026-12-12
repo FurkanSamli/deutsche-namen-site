@@ -1,18 +1,22 @@
-// Shows one scene at a time: the first one is drawn with the pen, later ones crossfade in.
+// Shows one scene at a time in a fixed frame: the first one is drawn with the pen, later ones crossfade in.
 // Redrawing on every click got tedious; erase() stays in pen.js for a later redesign.
 // Requests are queued; a new one fast-forwards the running animation and outdated ones are skipped,
 // so fast clicking never leaves two scenes half drawn on top of each other.
 import { compose } from "./compose.js";
 import { crossfade, draw } from "./pen.js";
-import { VIEW } from "./geo.js";
+import { FRAME, TILE, G } from "./geo.js";
 
 export function createStage(svgElement) {
-  // Crop the empty sky above each scene, so the scene starts on the same line as the controls.
+  svgElement.setAttribute("viewBox", `${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`);
+
+  // One frame for every scene (same tile size). Scene data stays below FRAME.y (tools/contact.html checks
+  // it); should a scene still be taller, it is scaled down about the tile's front-left corner, so the
+  // tile keeps its place on the text edge.
   const fit = (root) => {
-    let top = VIEW.y + VIEW.h;
-    for (const path of root.querySelectorAll('path[pathLength="1"]')) top = Math.min(top, path.getBBox().y);
-    const y = Math.max(VIEW.y, Math.floor(top) - 6);
-    svgElement.setAttribute("viewBox", `${VIEW.x} ${y} ${VIEW.w} ${VIEW.y + VIEW.h - y}`);
+    const box = root.getBBox();
+    const [ox, oy] = G(TILE.x0, 0);
+    const k = Math.min(1, (oy - FRAME.y) / (oy - box.y), (FRAME.x + FRAME.w - ox) / (box.x + box.width - ox));
+    if (k < 1) root.setAttribute("transform", `translate(${ox} ${oy}) scale(${k.toFixed(3)}) translate(${-ox} ${-oy})`);
   };
 
   let shown = null; // {id, root}

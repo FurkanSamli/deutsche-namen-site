@@ -1,8 +1,10 @@
 // Scene coordinates and the oblique projection of the diorama tile (x right, y up, z into the picture).
 
-// Drawings use a 1000 × 620 space; VIEW is cropped to the tile, so the tile's left corner lines up
-// with the page text. The top is cropped per scene (stage.js); the label sits under the tile.
-export const VIEW = { x: 206, y: 108, w: 600, h: 464 };
+// Drawings use a 1000 × 620 space, shown through FRAME: cropped to the tile, so the tile's left corner
+// lines up with the page text; the label sits under the tile.
+// Every scene is shown in this one frame, so all 16 have the same size on the page: the top is the
+// highest point any scene may reach (mountains, towers), the bottom leaves room for the label.
+export const FRAME = { x: 206, y: 150, w: 600, h: 430 };
 
 export const KX = 0.3;
 export const KY = 0.5;

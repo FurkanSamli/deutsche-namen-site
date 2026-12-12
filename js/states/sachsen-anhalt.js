@@ -8,7 +8,7 @@ export default {
   seed: 1990,
   palette: { ...base, grass: "#A0B676", hills: "#7E9466", fir: "#456445", wall: "#E9DFCB" },
   terrain: [
-    ["hills", { heights: [58, 78, 100, 148, 84], firs: 14, mast: 3 }],
+    ["hills", { heights: [52, 70, 90, 112, 76], firs: 14, mast: 3 }],
     ["tile"],
     ["road", { points: [[330, 0], [340, 80], [400, 130]], width: 18 }],
     ["fir", { at: [230, 250], size: 0.9 }],
