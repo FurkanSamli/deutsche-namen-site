@@ -1,9 +1,9 @@
 // The person card (child in the Stammbaum), styled per state from its scene config:
 // card.flag = flag stripes (names from palette.js flag), card.tint = palette key for the light hachure,
 // card.stamp = a scene part drawn small in the corner; the name uses the state's display font.
-import { sketcher } from "../scene/sketch.js?v=202612121506";
-import { renderPart } from "../scene/compose.js?v=202612121506";
-import { base, flag } from "../states/palette.js?v=202612121506";
+import { sketcher } from "../scene/sketch.js?v=202612121621";
+import { renderPart } from "../scene/compose.js?v=202612121621";
+import { base, flag } from "../states/palette.js?v=202612121621";
 
 const NS = "http://www.w3.org/2000/svg";
 const TINT_OPACITY = 0.22; // light enough that ink-soft text stays above WCAG AA (tools/contrast.mjs)

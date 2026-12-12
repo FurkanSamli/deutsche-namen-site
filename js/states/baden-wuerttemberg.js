@@ -1,5 +1,5 @@
 // Baden-Württemberg: Black Forest hills, half-timbered houses, cuckoo clock.
-import { base } from "./palette.js?v=202612121506";
+import { base } from "./palette.js?v=202612121621";
 
 export default {
   id: "baden-wuerttemberg",
