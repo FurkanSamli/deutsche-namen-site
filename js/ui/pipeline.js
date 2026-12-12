@@ -8,8 +8,9 @@ import { t } from "../i18n.js?v=202612121506";
 const NS = "http://www.w3.org/2000/svg";
 const W = 440;
 const H = 470;
-// Same five letters, two states: Bayern continues the name, Mecklenburg-Vorpommern ends it.
-export const EXAMPLE = { task: "villages", states: ["Bayern", "Mecklenburg-Vorpommern"], prefix: "feldin" };
+// A real Bavarian name (Oberhaching), cut before its last letter: Bayern continues it,
+// Mecklenburg-Vorpommern ends it there.
+export const EXAMPLE = { task: "villages", states: ["Bayern", "Mecklenburg-Vorpommern"], prefix: "oberhachin" };
 
 function node(name, attrs = {}, text) {
   const el = document.createElementNS(NS, name);
@@ -27,7 +28,7 @@ export function renderPipeline(svg, cases) {
     for (const p of shape.fill) svg.append(node("path", { d: p.d, class: `pipe-fill ${cls}` }));
     for (const p of shape.outline) svg.append(node("path", { d: p.d, class: `pipe-line ${cls}` }));
   };
-  const box = (x, y, w, h, style = {}, cls = "") => draw(sk.polygon([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { width: 1.5, ...style }), cls);
+  const box = (x, y, w, h) => draw(sk.polygon([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { width: 1.5 }));
   const text = (x, y, value, cls = "", anchor = "start") => svg.append(node("text", { x, y, class: cls, "text-anchor": anchor }, value));
   const arrow = (x1, y1, x2, y2) => {
     draw(sk.line([x1, y1], [x2, y2], { width: 1.4, rough: 0.5 }));
@@ -36,22 +37,19 @@ export function renderPipeline(svg, cases) {
     draw(sk.lines([head(0.45), [x2, y2], head(-0.45)], { width: 1.4, rough: 0.4 }));
   };
 
-  // 1. inputs: the greyed first letter is outside the window, so the model never sees it
-  const prefix = EXAMPLE.prefix;
-  const last = prefix.slice(-5);
-  const seen = prefix.length - last.length;
-  box(12, 12, 34, 38, { width: 1.2 }, "pipe-ghost");
-  text(29, 38, prefix.slice(0, seen).toUpperCase().slice(-1), "pipe-letter pipe-ghost", "middle");
-  [...last].forEach((ch, i) => {
-    box(54 + i * 40, 12, 34, 38);
-    text(71 + i * 40, 38, ch, "pipe-letter", "middle");
+  // 1. inputs: the greyed start is outside the 5-character window, so the model never sees it
+  const word = EXAMPLE.prefix[0].toUpperCase() + EXAMPLE.prefix.slice(1);
+  const cut = word.length - 5;
+  text(74, 38, word.slice(0, cut), "pipe-letter pipe-ghost", "end");
+  [...word.slice(cut)].forEach((ch, i) => {
+    box(80 + i * 36, 12, 31, 38);
+    text(95.5 + i * 36, 38, ch, "pipe-letter", "middle");
   });
-  const word = prefix[0].toUpperCase() + prefix.slice(1);
   text(12, 76, t("pipe.letters").replace("{word}", word), "pipe-small");
   box(262, 12, 166, 46);
   EXAMPLE.states.forEach((state, i) => text(345, 31 + i * 19, state, "pipe-cond", "middle"));
   text(262, 76, t("pipe.cond"), "pipe-small");
-  arrow(150, 86, 190, 112);
+  arrow(165, 86, 192, 112);
   arrow(345, 86, 300, 112);
 
   // 2. embeddings
@@ -79,7 +77,7 @@ export function renderPipeline(svg, cases) {
     text(x + 14, 376, state, "pipe-cond");
     rows.slice(0, 3).forEach((r, i) => {
       const y = 386 + i * 21;
-      text(x + 30, y + 12, r.char === "." ? t("end") : r.char, "pipe-text", "middle");
+      text(x + 30, y + 12, r.char === "." ? t("end") : r.char === " " ? "␣" : r.char, "pipe-text", "middle");
       const w = Math.max(2, (r.prob / max) * 100);
       draw(sk.shape("rectangle", [x + 56, y + 2, w, 12], { fill: "#5E544A", gap: 3.2, angle: -50, weight: 1.1, width: 1.1, rough: 0.6, under: false }));
       text(x + 200, y + 12, formatPercent(r.prob, 1), "pipe-small", "end");
