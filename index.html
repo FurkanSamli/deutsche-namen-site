@@ -133,7 +133,36 @@
         <svg id="pipeline" role="img" data-i18n-aria="pipe.aria" aria-label="Diagramm: die letzten 5 Zeichen und die Bedingungen werden zu Embeddings, gehen durch 512 tanh-Einheiten und werden mit Softmax zu Wahrscheinlichkeiten für das nächste Zeichen."></svg>
         <figcaption data-i18n="pipe.caption">Echte Werte des Ortsnamen-Modells für „…eldin“ in Bayern (Temperatur 1).</figcaption>
       </figure>
-      <div class="demo" id="demo" hidden></div>
+      <section class="demo" id="demo" aria-labelledby="demo-title">
+        <h3 id="demo-title" data-i18n="demo.title">Selbst ausprobieren: ein Name, Zeichen für Zeichen</h3>
+        <p class="demo-block" data-i18n="demo.block">Das Modell sieht immer nur die letzten 5 Zeichen (Blockgröße 5, umrandet); was davor steht, hat keinen Einfluss mehr.</p>
+        <div class="demo-controls">
+          <label><span data-i18n="art">Art</span>
+            <select id="demo-task">
+              <option value="villages" data-i18n="task.villages">Dorf</option>
+              <option value="first_names" data-i18n="task.first_names">Vorname</option>
+              <option value="surnames" data-i18n="task.surnames">Nachname</option>
+            </select>
+          </label>
+          <label><span data-i18n="state">Bundesland</span><select id="demo-state"></select></label>
+          <label data-demo-person hidden><span data-i18n="gender">Geschlecht</span>
+            <select id="demo-gender">
+              <option value="f" data-i18n="gender.f">weiblich</option>
+              <option value="m" data-i18n="gender.m">männlich</option>
+            </select>
+          </label>
+          <label data-demo-person hidden><span data-i18n="period">Jahrzehnt</span><select id="demo-period"></select></label>
+        </div>
+        <ol class="demo-letters" id="demo-letters" aria-hidden="true"></ol>
+        <p class="demo-drawn" id="demo-drawn" aria-live="polite"></p>
+        <div class="bars-wrap demo-bars" id="demo-bars"></div>
+        <div class="demo-buttons">
+          <button type="button" class="go" id="demo-next" disabled data-i18n="demo.next">Nächstes Zeichen</button>
+          <button type="button" class="ghost" id="demo-auto" disabled data-i18n="demo.auto">Automatisch</button>
+          <button type="button" class="ghost" id="demo-reset" disabled data-i18n="demo.reset">Neu</button>
+        </div>
+        <p class="hint" data-i18n="demo.temp">Die Temperatur kommt vom Regler „Wie ausgefallen?“ oben.</p>
+      </section>
       <p class="how-note" data-i18n="how.p3">Die Seite nutzt die gewählten Modelle, neu trainiert auf Training, Validierung und Test zusammen (gleiche Einstellungen und Schrittzahl); die Qualitätszahlen (NLL, Trefferquote, AUC) stammen aus dem Testlauf der Modelle, die die Testnamen nie gesehen haben.</p>
     </div>
     <div class="how-detail">

@@ -141,6 +141,9 @@ export function familyTree(stateChoice, temperature) {
   };
 }
 
+// A prefix as it is shown: capitalized like a finished name ("groß b" -> "Groß B").
+export const displayPrefix = (prefix) => titleCase(prefix);
+
 // Next-character probabilities after a prefix ([{char, prob}], most likely first; "." = the end).
 export const nextLetterRows = (task, conditions, prefix, temperature) => nextLetters(task, conditions, prefix, temperature);
 

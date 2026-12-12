@@ -232,3 +232,20 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 .tree-link { display: block; width: 100%; height: 1.5rem; overflow: visible; }
 .tree-link path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
 @media (max-width: 600px) { .tree-parent { width: 70%; } .person-name { font-size: 1.1rem; } }
+
+/* Letter demo */
+.demo { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--ink-soft); max-width: 40rem; }
+.how-intro .demo-block { font-size: 0.95rem; color: var(--ink-soft); }
+.demo-controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin: 0.5rem 0 1rem; }
+.demo-controls label { display: grid; gap: 0.15rem; font-size: 0.85rem; font-weight: 700; min-width: 8rem; }
+.demo-controls select { font-weight: 400; font-size: 1rem; }
+.demo-letters { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; min-height: 2.6rem; }
+.demo-letters li { display: grid; place-items: center; min-width: 2.1rem; height: 2.4rem; padding: 0 0.2rem; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: var(--ink-soft); border: 1px dashed color-mix(in srgb, var(--ink-soft) 50%, transparent); }
+.demo-letters li.in-context { color: var(--ink); border: var(--line); }
+.how-intro .demo-drawn { margin: 0.6rem 0 0; font-weight: 700; min-height: 1.5em; }
+.demo-bars .bars li { grid-template-columns: 3.5rem 1fr 4rem; }
+.demo-bars .bar-label { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+.demo-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.5rem; }
+.ghost { font: inherit; font-weight: 700; color: var(--ink); background: transparent; border: var(--line); border-radius: 0; padding: 0.5rem 1rem; cursor: pointer; }
+.ghost:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.ghost:disabled { opacity: 0.45; }
