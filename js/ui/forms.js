@@ -1,10 +1,11 @@
 // Tabs and forms; menus come from api.js options().
 import { periodLabel } from "../i18n.js";
 import { createStateMap } from "./statemap.js";
+import { drawTrain } from "./train.js";
 
 const $ = (id) => document.getElementById(id);
 
-// WAI-ARIA tabs pattern (arrow keys move between tabs).
+// WAI-ARIA tabs pattern (arrow keys, Home and End move between tabs).
 function setupTabs(onChange) {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const select = (tab) => {
@@ -19,9 +20,10 @@ function setupTabs(onChange) {
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => select(tab));
     tab.addEventListener("keydown", (event) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (!step) return;
-      const next = tabs[(i + step + tabs.length) % tabs.length];
+      const target = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      const next = tabs[(target + tabs.length) % tabs.length];
       next.focus();
       select(next);
     });
@@ -35,9 +37,10 @@ export function relabelPeriods() {
   for (const option of $("namen-jahrzehnt").options) if (option.value !== "random") option.text = periodLabel(option.value);
 }
 
-// Drawn before the models load (and before main.js applies the texts), so the panel does not jump.
+// Train and maps are drawn before the models load (and before main.js applies the texts), so nothing jumps.
 const maps = {};
 export function setupMaps() {
+  drawTrain(document.querySelector('[role="tablist"]'));
   for (const el of document.querySelectorAll("[data-statemap]")) {
     maps[el.dataset.statemap] = createStateMap(el, { name: "state" });
   }

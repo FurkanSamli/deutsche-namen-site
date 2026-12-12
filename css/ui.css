@@ -22,23 +22,43 @@
 .status { margin: 0 0 0.75rem; font-style: italic; color: var(--ink-soft); }
 .status:empty { display: none; }
 
-.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: var(--line); }
-.tabs [role="tab"] {
+/* Tabs as a train: one car per tab, full width, standing on one rail (the bottom line).
+   Two rows of two cars on phones. */
+.train { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: var(--line); }
+.wagon {
+  position: relative;
+  height: 4.7rem;
   font: inherit;
-  font-size: 1rem;
-  color: var(--ink);
-  background: var(--paper-deep);
-  border: var(--line);
-  border-bottom: none;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  background: none;
+  border: none;
   border-radius: 0;
-  padding: 0.35rem 0.8rem 0.3rem;
-  margin-bottom: -1.5px;
+  padding: 0;
   cursor: pointer;
 }
-.tabs [aria-selected="true"] {
-  background: var(--paper);
-  font-weight: 700;
-  padding-bottom: calc(0.3rem + 1.5px);
+.wagon svg { position: absolute; overflow: visible; pointer-events: none; }
+.wagon-body { left: 0; right: 0; top: 1rem; width: 100%; height: calc(100% - 1.5rem); color: var(--ink); }
+.wagon-bogie { bottom: 0; width: 1.9rem; height: 0.76rem; color: var(--ink); }
+.bogie-a { left: 14%; }
+.bogie-b { right: 14%; }
+.wagon-panto { top: 0; left: 50%; width: 1.9rem; height: 1rem; transform: translateX(-50%); color: var(--ink); visibility: hidden; }
+/* couplings between the cars */
+.wagon + .wagon::before { content: ""; position: absolute; left: -4%; width: 8%; bottom: 0.75rem; border-top: 2px solid var(--ink); }
+/* centred between the window line and the red stripe of the body (47 % of its height) */
+.wagon-label { position: absolute; left: 0; right: 0; top: calc(1rem + (100% - 1.5rem) * 0.48); transform: translateY(-50%); text-align: center; line-height: 1; }
+.wagon-nose-left .wagon-label { padding-left: 14%; }
+.wagon-nose-right .wagon-label { padding-right: 14%; }
+.wagon:hover { color: var(--ink); }
+.wagon[aria-selected="true"] { color: var(--ink); font-weight: 700; }
+.wagon[aria-selected="true"] .wagon-panto { visibility: visible; }
+.wagon[aria-selected="true"] .train-line { stroke-width: 2.6; }
+.wagon[aria-selected="true"] .wagon-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.wagon:focus-visible { outline-offset: -2px; }
+@media (max-width: 600px) {
+  .train { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: none; }
+  .wagon { border-bottom: var(--line); }
+  .wagon:nth-child(3)::before { display: none; }
 }
 
 .panel { padding: 1.1rem 0 0.5rem; display: grid; gap: 0.9rem; }
