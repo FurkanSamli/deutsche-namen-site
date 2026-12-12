@@ -1,8 +1,9 @@
-// Shows one scene at a time and switches scenes (erase, then draw).
+// Shows one scene at a time: the first one is drawn with the pen, later ones crossfade in.
+// Redrawing on every click got tedious; erase() stays in pen.js for a later redesign.
 // Requests are queued; a new one fast-forwards the running animation and outdated ones are skipped,
 // so fast clicking never leaves two scenes half drawn on top of each other.
 import { compose } from "./compose.js";
-import { draw, erase } from "./pen.js";
+import { crossfade, draw } from "./pen.js";
 import { CORE, VIEW } from "./geo.js";
 
 export function createStage(svgElement) {
@@ -28,17 +29,15 @@ export function createStage(svgElement) {
 
   async function switchTo(config, request) {
     if (shown?.id === config.id) return request === latest;
-    if (shown) {
-      const old = shown;
-      shown = null;
-      await play(erase(old.root));
-    }
-    if (request !== latest) return false;
+    const old = shown;
     const { root, steps } = compose(config);
     svgElement.appendChild(root);
     shown = { id: config.id, root };
     svgElement.dataset.scene = config.id;
-    await play(draw(steps));
+    if (old) {
+      draw(steps, { instant: true });
+      await play(crossfade(old.root, root));
+    } else await play(draw(steps));
     return request === latest;
   }
 

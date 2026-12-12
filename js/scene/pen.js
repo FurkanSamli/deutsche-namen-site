@@ -42,6 +42,18 @@ export function erase(root, { instant = reducedMotion(), duration = 480 } = {}) 
   return g;
 }
 
+export function crossfade(oldRoot, newRoot, { instant = reducedMotion(), duration = 300 } = {}) {
+  if (instant) {
+    oldRoot.remove();
+    return group([]);
+  }
+  const options = { duration, easing: "ease-in-out" };
+  const g = group([newRoot.animate([{ opacity: 0 }, { opacity: 1 }], options),
+    oldRoot.animate([{ opacity: 1 }, { opacity: 0 }], { ...options, fill: "forwards" })]);
+  g.finished.then(() => oldRoot.remove());
+  return g;
+}
+
 function group(animations) {
   return {
     finished: Promise.all(animations.map((a) => a.finished.catch(() => {}))),
