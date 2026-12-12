@@ -1,6 +1,6 @@
 # Deutsche Namen – website
 
-The website of [deutsche-namen](https://github.com/FurkanSamli/deutsche-namen): fictional German first names, surnames and village names from small character-level neural networks, running entirely in the browser. Each result redraws a small hand-drawn village scene of its Bundesland.
+The website of [deutsche-namen](https://github.com/FurkanSamli/deutsche-namen): generated German first names, surnames and village names (many new, some real names from the data) from small character-level neural networks, running entirely in the browser. Each result redraws a small hand-drawn village scene of its Bundesland.
 
 Static files only: no build step, no server code.
 

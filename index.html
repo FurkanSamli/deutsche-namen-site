@@ -72,7 +72,7 @@
             <option value="random" data-i18n="period.random">Zufällig (1900er–1990er)</option>
           </select>
         </div>
-        <p class="hint" id="period-hint" data-i18n="hint.period" hidden>2010er und 2020er: fast nur Geburtsstatistiken von München (Bayern) und Köln/Bonn (Nordrhein-Westfalen).</p>
+        <p class="hint" id="period-hint" data-i18n="hint.period" hidden>2010er und 2020er: fast nur Geburtsstatistiken von München (Bayern) und Köln (Nordrhein-Westfalen), in den 2020ern auch Bonn.</p>
         <div class="field">
           <label for="namen-land" data-i18n="state">Bundesland</label>
           <select id="namen-land" name="state">
@@ -88,7 +88,7 @@
             <label><input type="radio" name="count" value="10"> 10</label>
           </div>
         </fieldset>
-        <p class="hint" data-i18n="hint.namen">Mehrere Namen auf einmal haben dieselben Bedingungen: so sieht man, wie vielfältig das Modell schreibt.</p>
+        <p class="hint" data-i18n="hint.namen">Bei mehreren Namen gilt jede feste Auswahl für alle; was auf „Zufällig“ steht, wird für jeden Namen neu gezogen. So sieht man, wie vielfältig die Namen des Modells sind.</p>
         <button class="go" type="submit" disabled data-i18n="btn.names">Namen generieren</button>
       </form>
 
@@ -107,7 +107,7 @@
             <label><input type="radio" name="count" value="10"> 10</label>
           </div>
         </fieldset>
-        <p class="hint" data-i18n="hint.dorf">Berlin, Hamburg und Bremen fehlen hier: Ihre Orte in GeoNames sind Stadtteile, keine Dörfer, deshalb sind die Stadtstaaten nicht im Dorfmodell.</p>
+        <p class="hint" data-i18n="hint.dorf">Berlin, Hamburg und Bremen fehlen hier: ihre Orte sind in GeoNames meist Stadtteile, keine Dörfer, deshalb sind die Stadtstaaten nicht im Dorfmodell.</p>
         <button class="go" type="submit" disabled data-i18n="btn.village">Dorf generieren</button>
       </form>
 
@@ -127,9 +127,9 @@
           <label for="woher-ort" data-i18n="label.where">Woher kommt dieser Ort?</label>
           <input id="woher-ort" name="place" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="placeholder.where" placeholder="z. B. Kleinottweiler" required>
         </div>
-        <p class="hint" data-i18n="hint.where">Für Familiennamen findet das Modell in diesen Daten kaum ein regionales Signal (kaum besser als Raten). Deshalb gibt es hier nur Ortsnamen.</p>
+        <p class="hint" data-i18n="hint.where">Für Nachnamen findet das Modell in diesen Daten kaum ein regionales Signal (kaum besser als Raten). Deshalb gibt es hier nur Ortsnamen.</p>
         <p class="error" id="woher-error" role="alert"></p>
-        <button class="go" type="submit" disabled data-i18n="btn.where">Herkunft schätzen</button>
+        <button class="go" type="submit" disabled data-i18n="btn.where">Bundesland schätzen</button>
       </form>
 
       <div class="field temperature" id="temperature-field">
@@ -152,7 +152,7 @@
   <section class="how" aria-labelledby="how-title">
     <div class="how-head">
       <h2 id="how-title" data-i18n="how.title">Wie funktioniert das?</h2>
-      <p class="how-lead" lang="de" data-only-lang="de">Drei bedingte zeichenbasierte Sprachmodelle (MLP nach Art von makemore) – für Vornamen, Nachnamen und Ortsnamen – erzeugen Namen Buchstabe für Buchstabe. Mit dem Satz von Bayes beantworten dieselben Modelle die umgekehrte Frage „Woher?“.</p><p class="how-lead" lang="en" data-only-lang="en" hidden>Three conditional character-level language models (makemore-style MLPs) – for first names, surnames and place names – generate names letter by letter. With Bayes' rule the same models answer the reverse question “Where?”.</p>
+      <p class="how-lead" lang="de" data-only-lang="de">Drei bedingte zeichenbasierte Sprachmodelle (MLP nach Art von makemore) – für Vornamen, Nachnamen und Ortsnamen – erzeugen Namen Buchstabe für Buchstabe. Mit dem Satz von Bayes beantwortet das Ortsnamen-Modell auch die umgekehrte Frage „Woher?“.</p><p class="how-lead" lang="en" data-only-lang="en" hidden>Three conditional character-level language models (makemore-style MLPs) – for first names, surnames and place names – generate names letter by letter. With Bayes' rule the place-name model also answers the reverse question “Where?”.</p>
     </div>
     <div class="how-figure">
       <figure class="pipeline">
@@ -194,8 +194,8 @@
       </section>
     </div>
     <div class="how-parts">
-      <div class="table-wrap" lang="de" data-only-lang="de"><table class="how-table num"><caption>Test-NLL in Nats pro Zeichen, ungewichtet (kleiner ist besser)</caption><thead><tr><th scope="col">Aufgabe</th><th scope="col">Bigramm (interpoliert)</th><th scope="col">MLP mit Bedingungen</th></tr></thead><tbody><tr><th scope="row">Vornamen</th><td>2,505</td><td><strong>2,152</strong></td></tr><tr><th scope="row">Nachnamen</th><td>2,482</td><td><strong>2,015</strong></td></tr><tr><th scope="row">Ortsnamen</th><td>2,368</td><td><strong>1,630</strong></td></tr></tbody></table><p class="how-note">Gemessen auf Test-Namen, die die Modelle nie gesehen haben. Die Seite nutzt dieselben Modelle, mit denselben Einstellungen neu trainiert auf allen Daten.</p></div><div class="table-wrap" lang="en" data-only-lang="en" hidden><table class="how-table num"><caption>Test NLL in nats per character, unweighted (lower is better)</caption><thead><tr><th scope="col">Task</th><th scope="col">Bigram (interpolated)</th><th scope="col">MLP with conditions</th></tr></thead><tbody><tr><th scope="row">First names</th><td>2.505</td><td><strong>2.152</strong></td></tr><tr><th scope="row">Surnames</th><td>2.482</td><td><strong>2.015</strong></td></tr><tr><th scope="row">Place names</th><td>2.368</td><td><strong>1.630</strong></td></tr></tbody></table><p class="how-note">Measured on test names the models never saw. The site uses the same models, retrained on all data with the same settings.</p></div>
-      <p class="how-note" lang="de" data-only-lang="de">Grenze von „Woher?“: Das Ortsnamen-Modell sieht nur den Namen – keine Karte, keine Geschichte. Es lernt regionale Muster wie -ing, -itz oder -weiler, aber jedes Bundesland hat viele Ausnahmen; deshalb zeigt die Seite alle Wahrscheinlichkeiten.</p><p class="how-note" lang="en" data-only-lang="en" hidden>Limit of “Where?”: the place-name model only sees the name – no map, no history. It learns regional patterns such as -ing, -itz or -weiler, but every state has many exceptions, so the site shows all probabilities.</p>
+      <div class="table-wrap" lang="de" data-only-lang="de"><table class="how-table num"><caption>Test-NLL in Nats pro Zeichen, ungewichtet (kleiner ist besser)</caption><thead><tr><th scope="col">Aufgabe</th><th scope="col">Bigramm (interpoliert)</th><th scope="col">MLP mit Bedingungen</th></tr></thead><tbody><tr><th scope="row">Vornamen</th><td>2,505</td><td><strong>2,152</strong></td></tr><tr><th scope="row">Nachnamen</th><td>2,482</td><td><strong>2,015</strong></td></tr><tr><th scope="row">Ortsnamen</th><td>2,368</td><td><strong>1,630</strong></td></tr></tbody></table><p class="how-note">Gemessen auf Test-Namen, die die Modelle nie gesehen haben. Die Seite nutzt dieselben Modelle, mit denselben Einstellungen neu trainiert auf allen Daten. Bei Nachnamen hilft das Bundesland nicht (ohne Bedingung 2,013).</p></div><div class="table-wrap" lang="en" data-only-lang="en" hidden><table class="how-table num"><caption>Test NLL in nats per character, unweighted (lower is better)</caption><thead><tr><th scope="col">Task</th><th scope="col">Bigram (interpolated)</th><th scope="col">MLP with conditions</th></tr></thead><tbody><tr><th scope="row">First names</th><td>2.505</td><td><strong>2.152</strong></td></tr><tr><th scope="row">Surnames</th><td>2.482</td><td><strong>2.015</strong></td></tr><tr><th scope="row">Place names</th><td>2.368</td><td><strong>1.630</strong></td></tr></tbody></table><p class="how-note">Measured on test names the models never saw. The site uses the same models, retrained on all data with the same settings. For surnames the state does not help (without the condition 2.013).</p></div>
+      <p class="how-note" lang="de" data-only-lang="de">Grenze von „Woher?“: Das Ortsnamen-Modell sieht nur den Namen – keine Karte, keine Geschichte. Es lernt regionale Muster wie -ing, -itz, -ow oder -weiler, aber jedes Bundesland hat viele Ausnahmen; eine einzelne Schätzung liegt deshalb oft daneben. Darum zeigt die Seite immer alle Wahrscheinlichkeiten.</p><p class="how-note" lang="en" data-only-lang="en" hidden>Limit of “Where?”: the place-name model only sees the name – no map, no history. It learns regional patterns such as -ing, -itz, -ow or -weiler, but every state has many exceptions, so a single guess is often wrong. That is why the site always shows all probabilities.</p>
       <p class="how-link" lang="de" data-only-lang="de">Daten, Training, Auswahl und Auswertung im Detail: <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/README.md">README</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/docs/DETAILS.md">alle Methoden und Ergebnisse</a> · Notebooks <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/01_data.ipynb">01 Daten</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/02_models.ipynb">02 Modelle</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/03_samples_quality.ipynb">03 Namen und Qualität</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/04_reverse_and_inside.ipynb">04 Rückwärts und Innenleben</a></p><p class="how-link" lang="en" data-only-lang="en" hidden>Data, training, selection and evaluation in detail: <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/README.md">README</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/docs/DETAILS.md">full method and all results</a> · notebooks <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/01_data.ipynb">01 data</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/02_models.ipynb">02 models</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/03_samples_quality.ipynb">03 samples and quality</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/04_reverse_and_inside.ipynb">04 reverse and inside</a></p>
     </div>
   </section>
@@ -211,9 +211,9 @@
       <h2 data-i18n="limits.title">Grenzen der Daten</h2>
       <ul>
         <li data-i18n="limits.1">Ältere Vornamen stammen aus Wikidata: vor allem bekannte Personen, überwiegend Männer.</li>
-        <li data-i18n="limits.2">Vornamen der 2010er und 2020er Jahre stammen fast nur aus den Geburtsstatistiken von München (Bayern) sowie Köln und Bonn (Nordrhein-Westfalen); für andere Bundesländer extrapoliert das Modell.</li>
-        <li data-i18n="limits.3">Ortsnamen aus GeoNames: Dörfer, Weiler, Kleinstädte und einige Stadtteile. Stadtstaaten (Berlin, Hamburg, Bremen) sind bei den Ortsnamen nicht enthalten: ihre Orte sind Stadtteile.</li>
-        <li data-i18n="limits.4">Für ein Bundesland aus Vor- oder Nachnamen gibt es keine verlässliche Schätzung; deshalb bietet die Seite sie nicht an.</li>
+        <li data-i18n="limits.2">Vornamen der 2010er und 2020er Jahre stammen fast nur aus den Geburtsstatistiken von München (Bayern) und Köln (Nordrhein-Westfalen), in den 2020ern auch Bonn; für andere Bundesländer extrapoliert das Modell.</li>
+        <li data-i18n="limits.3">Ortsnamen aus GeoNames: alle bewohnten Orte vom Weiler bis zur Großstadt, dazu einige Stadtteile. Stadtstaaten (Berlin, Hamburg, Bremen) sind bei den Ortsnamen nicht enthalten: ihre Orte sind dort meist Stadtteile.</li>
+        <li data-i18n="limits.4">Eine verlässliche Schätzung des Bundeslands aus Vor- oder Nachnamen gibt es nicht; deshalb bietet die Seite sie nicht an.</li>
       </ul>
     </section>
     <section>
