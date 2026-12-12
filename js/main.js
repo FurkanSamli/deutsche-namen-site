@@ -3,7 +3,7 @@ import { createStage } from "./scene/stage.js";
 import { reducedMotion } from "./scene/pen.js";
 import { NEUTRAL, sceneFor } from "./states/index.js";
 import { loadModels, menuOptions, nameList, oneProfile, oneVillage, placeOrigin } from "./names.js";
-import { relabelPeriods, setupForms } from "./ui/forms.js";
+import { relabelPeriods, setupForms, setupMaps } from "./ui/forms.js";
 import { apply, errorText, onLangChange, setLang, t } from "./i18n.js";
 import { createResults } from "./ui/results.js";
 
@@ -11,6 +11,7 @@ const stage = createStage(document.getElementById("scene"));
 const results = createResults();
 const status = document.getElementById("status");
 
+setupMaps();
 apply();
 results.relabel();
 for (const button of document.querySelectorAll("[data-lang]")) button.addEventListener("click", () => setLang(button.dataset.lang));
