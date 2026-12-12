@@ -1,5 +1,5 @@
 // Schleswig-Holstein: dike and sea, thatched houses, a lighthouse and sheep.
-import { base } from "./palette.js?v=202612121417";
+import { base } from "./palette.js?v=202612121501";
 
 export default {
   id: "schleswig-holstein",

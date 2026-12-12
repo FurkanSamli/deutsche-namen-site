@@ -1,5 +1,5 @@
 // Hessen: low hills, half-timbered village, apple trees, a Bembel jug.
-import { base } from "./palette.js?v=202612121417";
+import { base } from "./palette.js?v=202612121501";
 
 export default {
   id: "hessen",

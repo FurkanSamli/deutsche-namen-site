@@ -1,8 +1,8 @@
 // The result under the scene, its probability bars and the "Bisher" list.
-import { reducedMotion } from "../scene/pen.js?v=202612121417";
-import { t } from "../i18n.js?v=202612121417";
-import { renderBars } from "./bars.js?v=202612121417";
-import { renderTree } from "./tree.js?v=202612121417";
+import { reducedMotion } from "../scene/pen.js?v=202612121501";
+import { t } from "../i18n.js?v=202612121501";
+import { renderBars } from "./bars.js?v=202612121501";
+import { renderTree } from "./tree.js?v=202612121501";
 
 const $ = (id) => document.getElementById(id);
 const WRITE_MS = 550;

@@ -1,6 +1,6 @@
 // Building parts; at = [x, z] is the front-left corner of the footprint.
-import { G, P } from "../geo.js?v=202612121417";
-import { around, rect, slots, solid, tag } from "../layout.js?v=202612121417";
+import { G, P } from "../geo.js?v=202612121501";
+import { around, rect, slots, solid, tag } from "../layout.js?v=202612121501";
 
 function boxFaces(x0, x1, z0, z1, h, y0 = 0) {
   return {

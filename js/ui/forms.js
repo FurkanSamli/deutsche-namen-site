@@ -1,6 +1,6 @@
 // Tabs and forms; menus come from api.js options().
-import { periodLabel } from "../i18n.js?v=202612121417";
-import { drawTrain } from "./train.js?v=202612121417";
+import { periodLabel } from "../i18n.js?v=202612121501";
+import { drawTrain } from "./train.js?v=202612121501";
 
 const $ = (id) => document.getElementById(id);
 

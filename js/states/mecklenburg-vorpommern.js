@@ -1,5 +1,5 @@
 // Mecklenburg-Vorpommern: chalk cliffs over the Baltic, brick gothic gables and church.
-import { base } from "./palette.js?v=202612121417";
+import { base } from "./palette.js?v=202612121501";
 
 export default {
   id: "mecklenburg-vorpommern",

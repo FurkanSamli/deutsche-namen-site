@@ -2,9 +2,9 @@
 // Redrawing on every click got tedious; erase() stays in pen.js for a later redesign.
 // Requests are queued; a new one fast-forwards the running animation and outdated ones are skipped,
 // so fast clicking never leaves two scenes half drawn on top of each other.
-import { compose } from "./compose.js?v=202612121417";
-import { crossfade, draw } from "./pen.js?v=202612121417";
-import { FRAME, TILE, G } from "./geo.js?v=202612121417";
+import { compose } from "./compose.js?v=202612121501";
+import { crossfade, draw } from "./pen.js?v=202612121501";
+import { FRAME, TILE, G } from "./geo.js?v=202612121501";
 
 export function createStage(svgElement) {
   svgElement.setAttribute("viewBox", `${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`);

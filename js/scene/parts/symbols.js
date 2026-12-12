@@ -1,6 +1,6 @@
 // Symbol parts. Flag colors only, never official coats of arms.
-import { G, P } from "../geo.js?v=202612121417";
-import { air, around, solid } from "../layout.js?v=202612121417";
+import { G, P } from "../geo.js?v=202612121501";
+import { air, around, solid } from "../layout.js?v=202612121501";
 
 // Ortstafel with blank lines: a name on it would compete with the generated word.
 export function ortsschild(sk, { at: [x, z], size = 1 }, pal) {

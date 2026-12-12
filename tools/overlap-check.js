@@ -1,8 +1,8 @@
 // Placement rules for one scene: footprints, areas, paths, facade openings and overlaps on screen.
 // Pure JavaScript (own rasterizer), so tools/overlap.mjs runs it in Node and tools/contact.html in the browser.
-import { partList } from "../js/scene/compose.js?v=202612121417";
-import { ALLOWED, MARGIN, insideTile } from "../js/scene/layout.js?v=202612121417";
-import { TILE } from "../js/scene/geo.js?v=202612121417";
+import { partList } from "../js/scene/compose.js?v=202612121501";
+import { ALLOWED, MARGIN, insideTile } from "../js/scene/layout.js?v=202612121501";
+import { TILE } from "../js/scene/geo.js?v=202612121501";
 
 const W = 1000;
 const H = 620;
