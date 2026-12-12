@@ -1,5 +1,5 @@
 // Thüringen: Thuringian Forest, a Wartburg-like castle at the end of the village road, half-timbered houses.
-import { base } from "./palette.js?v=202612121621";
+import { base } from "./palette.js?v=202612122158";
 
 export default {
   id: "thueringen",

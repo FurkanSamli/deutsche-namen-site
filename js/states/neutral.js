@@ -1,7 +1,7 @@
 // Neutral scene: a German village without a state, for the start and for results without a Bundesland.
 // Layout in three depth bands so nothing hides anything: low parts (garden, sheep, square) between the house rows,
 // the church and the fields at the back, where only the hills are behind them.
-import { base, flag } from "./palette.js?v=202612121621";
+import { base, flag } from "./palette.js?v=202612122158";
 
 export const palette = {
   ...base,

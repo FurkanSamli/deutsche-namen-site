@@ -1,10 +1,10 @@
 // Probability bars for "Woher?", hatched with Rough.js like the scenes.
 // One series, so one hue and no legend; bar length is proportional to the probability from a common zero
 // (scaled to the largest bar so small states stay visible), and every value is also written as text.
-import { sketcher } from "../scene/sketch.js?v=202612121621";
-import { draw } from "../scene/pen.js?v=202612121621";
-import { formatPercent, formatRatio } from "../names.js?v=202612121621";
-import { t } from "../i18n.js?v=202612121621";
+import { sketcher } from "../scene/sketch.js?v=202612122158";
+import { draw } from "../scene/pen.js?v=202612122158";
+import { formatPercent, formatRatio } from "../names.js?v=202612122158";
+import { t } from "../i18n.js?v=202612122158";
 
 const NS = "http://www.w3.org/2000/svg";
 const BAR_W = 200;

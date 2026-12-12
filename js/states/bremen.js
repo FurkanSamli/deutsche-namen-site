@@ -1,5 +1,5 @@
 // Bremen: the Town Musicians, gabled brick houses, the Weser.
-import { base } from "./palette.js?v=202612121621";
+import { base } from "./palette.js?v=202612122158";
 
 export default {
   id: "bremen",

@@ -1,5 +1,5 @@
 // Sachsen-Anhalt: the Harz with the Brocken and its mast, a twin-towered cathedral, half-timbered houses.
-import { base } from "./palette.js?v=202612121621";
+import { base } from "./palette.js?v=202612122158";
 
 export default {
   id: "sachsen-anhalt",

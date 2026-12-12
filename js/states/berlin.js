@@ -1,5 +1,5 @@
 // Berlin: the TV tower above blocks of flats and the Spree.
-import { base } from "./palette.js?v=202612121621";
+import { base } from "./palette.js?v=202612122158";
 
 export default {
   id: "berlin",

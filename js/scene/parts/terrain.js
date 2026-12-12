@@ -1,6 +1,6 @@
 // Terrain parts: (sketch, params, palette, rnd) -> shapes, back to front.
-import { G, GROUND_Y, P, TILE, backEdge, smoothPath } from "../geo.js?v=202612121621";
-import { area, backdrop, rect } from "../layout.js?v=202612121621";
+import { G, GROUND_Y, P, TILE, backEdge, smoothPath } from "../geo.js?v=202612122158";
+import { area, backdrop, rect } from "../layout.js?v=202612122158";
 
 export function tile(sk, _params, pal) {
   const { x0, x1, depth, thick } = TILE;

@@ -1,6 +1,6 @@
 // Hand-drawn shapes from Rough.js, split into the layers the pen draws at different times:
 // under (paper area that hides lines behind), wash (light tint), fill (hatching), outline (ink).
-import rough from "../../vendor/rough/rough.esm.js?v=202612121621";
+import rough from "../../vendor/rough/rough.esm.js?v=202612122158";
 
 export const INK = "#2B2620";
 export const PAPER = "#F3EDE0";

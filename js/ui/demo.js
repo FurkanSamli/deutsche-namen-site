@@ -1,9 +1,9 @@
 // "Selbst ausprobieren": builds a name one character at a time, showing the model's next-character
 // distribution (top 5) before each draw. Temperature comes from the page's slider.
-import { displayPrefix, formatPercent, nextLetterRows } from "../names.js?v=202612121621";
-import { reducedMotion } from "../scene/pen.js?v=202612121621";
-import { renderBars } from "./bars.js?v=202612121621";
-import { periodLabel, t } from "../i18n.js?v=202612121621";
+import { displayPrefix, formatPercent, nextLetterRows } from "../names.js?v=202612122158";
+import { reducedMotion } from "../scene/pen.js?v=202612122158";
+import { renderBars } from "./bars.js?v=202612122158";
+import { periodLabel, t } from "../i18n.js?v=202612122158";
 
 const $ = (id) => document.getElementById(id);
 const BLOCK = 5; // the models' context length

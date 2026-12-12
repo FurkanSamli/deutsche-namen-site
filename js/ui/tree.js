@@ -1,7 +1,7 @@
 // The Stammbaum result: grandparents, parent and the child's person card, joined by hand-drawn lines;
 // left to right on wide screens (so the card fits on the first screen), top to bottom on phones.
-import { sketcher } from "../scene/sketch.js?v=202612121621";
-import { renderCard } from "./card.js?v=202612121621";
+import { sketcher } from "../scene/sketch.js?v=202612122158";
+import { renderCard } from "./card.js?v=202612122158";
 
 const NS = "http://www.w3.org/2000/svg";
 let seed = 300;

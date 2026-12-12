@@ -1,5 +1,5 @@
 // Brandenburg: pine forest and lakes, a Spreewald canal with a punt.
-import { base } from "./palette.js?v=202612121621";
+import { base } from "./palette.js?v=202612122158";
 
 export default {
   id: "brandenburg",
