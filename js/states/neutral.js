@@ -1,7 +1,7 @@
 // Neutral scene: a German village without a state, for the start and for results without a Bundesland.
 // Layout in three depth bands so nothing hides anything: low parts (garden, sheep, square) between the house rows,
 // the church and the fields at the back, where only the hills are behind them.
-import { base } from "./palette.js?v=202612121501";
+import { base, flag } from "./palette.js?v=202612121501";
 
 export const palette = {
   ...base,
@@ -56,6 +56,7 @@ export default {
   ],
   symbol: [
     ["ortsschild", { at: [575, 52], size: 0.6 }],
+    ["pennant", { at: [242, 208], colors: [flag.black, flag.red, flag.gold], size: 0.95 }],
     ["sheep", { at: [680, 26], size: 0.9 }],
     ["cow", { at: [676, 176], size: 1 }],
     ["cow", { at: [670, 252], size: 0.95 }],
