@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<!-- Contact sheet of the 16 state scenes and the neutral one in the site's frame, with each scene's bounding box.
-     A scene outside the frame is logged as a console warning, so tools/shoot.mjs fails on it. -->
+<!-- Contact sheet of the 16 state scenes and the neutral one in the site's frame, with each scene's bounding box
+     and the placement check (tools/overlap-check.js). A scene outside the frame or breaking a placement rule is
+     logged as a console warning, so tools/shoot.mjs fails on it. ?scene=<id> shows one scene, ?foot=1 the footprints. -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
@@ -15,6 +16,8 @@
     svg { display: block; width: 100%; height: auto; outline: 1px dashed #c9bfae; overflow: visible; }
     figcaption { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
     .bad figcaption { color: var(--accent); font-weight: 700; }
+    .one { grid-template-columns: 1fr; max-width: 1100px; }
+    ul { margin: 2px 0 0; padding-left: 16px; font-size: 11px; color: var(--accent); }
   </style>
 </head>
 <body>
@@ -24,10 +27,17 @@
   import { draw } from "../js/scene/pen.js?v=202612121236";
   import { FRAME } from "../js/scene/geo.js?v=202612121236";
   import { NEUTRAL, allScenes } from "../js/states/index.js?v=202612121236";
+  import { G } from "../js/scene/geo.js?v=202612121236";
+  import { partList } from "../js/scene/compose.js?v=202612121236";
+  import { checkScene, format } from "./overlap-check.js?v=202612121236";
+
+  const query = new URLSearchParams(location.search);
+  const only = query.get("scene");
+  if (only) document.getElementById("sheet").classList.add("one");
 
   await document.fonts.ready;
   const NS = "http://www.w3.org/2000/svg";
-  for (const config of [...allScenes(), NEUTRAL]) {
+  for (const config of [...allScenes(), NEUTRAL].filter((c) => !only || c.id === only)) {
     const fig = document.createElement("figure");
     const svgEl = document.createElementNS(NS, "svg");
     svgEl.setAttribute("viewBox", `${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`);
@@ -36,16 +46,32 @@
     fig.append(svgEl);
     document.getElementById("sheet").append(fig);
     draw(steps, { instant: true });
+    if (query.get("foot")) {
+      for (const p of partList(config).filter((q) => q.foot)) {
+        for (const [x0, z0, x1, z1] of p.foot.rects ?? []) {
+          const pts = [G(x0, z0), G(x1, z0), G(x1, z1), G(x0, z1)].map((q) => q.join(",")).join(" ");
+          const poly = document.createElementNS(NS, "polygon");
+          Object.entries({ points: pts, fill: "none", stroke: p.kind === "area" ? "#3D6FB3" : "#B8432F", "stroke-width": 1, "stroke-dasharray": "3 2" })
+            .forEach(([k, v]) => poly.setAttribute(k, v));
+          svgEl.appendChild(poly);
+        }
+      }
+    }
     const b = root.getBBox();
     const inside = b.x >= FRAME.x - 0.5 && b.y >= FRAME.y - 0.5 && b.x + b.width <= FRAME.x + FRAME.w + 0.5
       && b.y + b.height <= FRAME.y + FRAME.h + 0.5;
     const cap = document.createElement("figcaption");
-    cap.textContent = `${config.name}: x ${b.x.toFixed(0)}–${(b.x + b.width).toFixed(0)}, y ${b.y.toFixed(0)}–${(b.y + b.height).toFixed(0)}`;
+    cap.textContent = `${config.name ?? config.id}: x ${b.x.toFixed(0)}–${(b.x + b.width).toFixed(0)}, y ${b.y.toFixed(0)}–${(b.y + b.height).toFixed(0)}`;
     fig.append(cap);
-    if (!inside) {
-      fig.classList.add("bad");
-      console.warn(`outside the frame: ${cap.textContent}`);
+    const problems = checkScene(config);
+    if (problems.length) {
+      const list = document.createElement("ul");
+      for (const p of problems) list.append(Object.assign(document.createElement("li"), { textContent: format(p) }));
+      fig.append(list);
+      console.warn(`placement: ${problems.map(format).join("; ")}`);
     }
+    if (!inside) console.warn(`outside the frame: ${cap.textContent}`);
+    if (!inside || problems.length) fig.classList.add("bad");
   }
   document.body.dataset.ready = "true";
 </script>

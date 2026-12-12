@@ -1,5 +1,6 @@
 // State symbols drawn as oversized toys standing on the tile, so they read at a glance.
-import { G, smoothPath } from "../geo.js?v=202612121236";
+import { G, P, smoothPath } from "../geo.js?v=202612121236";
+import { around, solid } from "../layout.js?v=202612121236";
 
 const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
@@ -176,3 +177,102 @@ export function musicians(sk, { at: [x, z], size = 1 }, pal) {
     sk.polygon([p(17, -82), p(25, -95), p(27, -86), p(20, -78)], solid),
   ];
 }
+
+// A cow in side view, facing left: white with brown patches.
+export function cow(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const p = (dx, dy) => [bx + dx * size, by + dy * size];
+  const leg = { width: 2.6 * size, stroke: pal.ink };
+  const patch = { wash: pal.horse, washOpacity: 0.85, width: 0.9 };
+  return [
+    ...[-12, -6, 9, 14].map((dx) => sk.line(p(dx, -12), p(dx, 0), leg)),
+    sk.curve([p(18, -22), p(22, -14), p(21, -8)], { width: 1.4 }),
+    sk.polygon([p(-16, -26), p(18, -26), p(19, -12), p(-16, -11)], { wash: pal.white, washOpacity: 0.95, width: 1.4 }),
+    sk.ellipse(...p(4, -20), 12 * size, 8 * size, patch),
+    sk.ellipse(...p(-8, -15), 8 * size, 5 * size, patch),
+    sk.polygon([p(-16, -26), p(-27, -24), p(-29, -16), p(-22, -14), p(-16, -18)], { wash: pal.white, washOpacity: 0.95, width: 1.3 }),
+    sk.line(p(-21, -26), p(-23, -30), { width: 1.4 }),
+    sk.line(p(-25, -26), p(-28, -29), { width: 1.4 }),
+    sk.circle(...p(-24, -21), 2.2 * size, { wash: pal.ink, washOpacity: 1, width: 0.8 }),
+  ];
+}
+
+// Round stone well with a small roof on two posts and a bucket on the rope.
+export function well(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const u = (v) => v * size;
+  const stone = { fill: pal.stoneShade ?? pal.wallShade, wash: pal.stone ?? pal.wall, gap: 3.5, angle: 0, washOpacity: 0.8, width: 1.3 };
+  return [
+    sk.path(`M${bx - u(14)} ${by - u(16)} L${bx - u(14)} ${by} Q${bx} ${by + u(6)} ${bx + u(14)} ${by} L${bx + u(14)} ${by - u(16)} Z`, stone),
+    sk.ellipse(bx, by - u(16), u(28), u(9), { wash: pal.water, washOpacity: 0.7, width: 1.3 }),
+    sk.line([bx - u(12), by - u(16)], [bx - u(12), by - u(44)], { width: 2.2, stroke: pal.wood }),
+    sk.line([bx + u(12), by - u(16)], [bx + u(12), by - u(44)], { width: 2.2, stroke: pal.wood }),
+    sk.line([bx - u(12), by - u(38)], [bx + u(12), by - u(38)], { width: 1.6, stroke: pal.wood }),
+    sk.line([bx + u(2), by - u(38)], [bx + u(2), by - u(28)], { width: 1 }),
+    sk.polygon([[bx - u(2), by - u(28)], [bx + u(6), by - u(28)], [bx + u(5), by - u(22)], [bx - u(1), by - u(22)]], { wash: pal.wood, washOpacity: 0.85, width: 1 }),
+    sk.polygon([[bx - u(19), by - u(42)], [bx, by - u(56)], [bx + u(19), by - u(42)]], { fill: pal.roof, wash: pal.roof, gap: 3, angle: 70, washOpacity: 0.5 }),
+  ];
+}
+
+// Kitchen garden behind a picket fence: rows of cabbages, a gate gap in the front fence.
+export function garden(sk, { at: [x0, z0], w = 70, d = 40, rows = 3 }, pal) {
+  const x1 = x0 + w;
+  const z1 = z0 + d;
+  const shapes = [];
+  const fence = (a, b, n) => {
+    const out = [sk.line(P(a[0], 7, a[1]), P(b[0], 7, b[1]), { width: 1.2, stroke: pal.wood })];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      const fx = a[0] + (b[0] - a[0]) * t;
+      const fz = a[1] + (b[1] - a[1]) * t;
+      out.push(sk.line(P(fx, 0, fz), P(fx, 10, fz), { width: 1.4, stroke: pal.wood }));
+    }
+    return out;
+  };
+  shapes.push(sk.polygon([G(x0, z0), G(x1, z0), G(x1, z1), G(x0, z1)], { wash: pal.soil, washOpacity: 0.45, width: 1, under: false }));
+  shapes.push(...fence([x0, z1], [x1, z1], Math.round(w / 9)), ...fence([x0, z0], [x0, z1], Math.round(d / 9)));
+  for (let r = 0; r < rows; r++) {
+    const z = z1 - ((r + 0.7) * d) / (rows + 0.4);
+    for (let i = 0; i < Math.floor((w - 14) / 12); i++) {
+      const [cx, cy] = G(x0 + 10 + i * 12, z);
+      shapes.push(sk.circle(cx, cy - 3, 7, { fill: pal.vine ?? pal.tree, wash: pal.tree, gap: 2.2, angle: 50, washOpacity: 0.8, width: 1 }));
+    }
+  }
+  shapes.push(...fence([x1, z0], [x1, z1], Math.round(d / 9)));
+  shapes.push(...fence([x0, z0], [x0 + w * 0.45, z0], Math.round((w * 0.45) / 9)), ...fence([x0 + w * 0.65, z0], [x1, z0], Math.round((w * 0.35) / 9)));
+  return shapes;
+}
+
+// Small wooden footbridge across a stream that runs front to back; the road crosses it along x.
+export function bridge(sk, { at: [x0, z0], length = 60, width = 18, rise = 7 }, pal) {
+  const x1 = x0 + length;
+  const z1 = z0 + width;
+  const arch = (t) => rise * Math.sin(Math.PI * t);
+  const n = 8;
+  const along = (z, dy = 0) => Array.from({ length: n + 1 }, (_, i) => P(x0 + (length * i) / n, arch(i / n) + dy, z));
+  const wood = { fill: pal.wood, wash: pal.wood, gap: 3, angle: 90, washOpacity: 0.55, width: 1.3 };
+  const shapes = [
+    sk.polygon([...along(z0), ...along(z1).reverse()], { wash: pal.road, washOpacity: 0.9, width: 1.2 }),
+    sk.polygon([...along(z0, 0), ...along(z0, -4).reverse()], wood),
+  ];
+  for (const z of [z1, z0]) {
+    const rail = along(z, 9);
+    shapes.push(sk.curve(rail, { width: 1.5, stroke: pal.wood }));
+    for (let i = 0; i <= n; i += 2) shapes.push(sk.line(along(z)[i], rail[i], { width: 1.6, stroke: pal.wood }));
+  }
+  return shapes;
+}
+
+// Footprints (js/scene/layout.js).
+solid(cuckooClock, ({ at: [x, z] }) => around(x, z, 10, 10), "pole");
+solid(bembel, ({ at: [x, z], size = 1 }) => around(x, z, 60 * size, 16 * size));
+solid(grapes, ({ at: [x, z] }) => around(x, z, 8, 8), "pole");
+solid(nutcracker, ({ at: [x, z], size = 1 }) => around(x, z, 46 * size, 12 * size));
+solid(horse, ({ at: [x, z], size = 1 }) => around(x, z, 66 * size, 14 * size), "horse");
+solid(sheep, ({ at: [x, z], size = 1 }) => around(x, z, 36 * size, 10 * size), "sheep");
+solid(cow, ({ at: [x, z], size = 1 }) => around(x, z, 46 * size, 10 * size), "cow");
+solid(punt, ({ at: [x, z], length = 96 }) => around(x, z, length, 12), "punt");
+solid(musicians, ({ at: [x, z], size = 1 }) => around(x, z, 72 * size, 14 * size), "statue");
+solid(well, ({ at: [x, z], size = 1 }) => around(x, z, 30 * size, 14 * size), "well");
+solid(garden, ({ at: [x, z], w = 70, d = 40 }) => ({ rects: [[x, z, x + w, z + d]] }), "garden");
+solid(bridge, ({ at: [x, z], length = 60, width = 18 }) => ({ rects: [[x, z, x + length, z + width]] }), "bridge");

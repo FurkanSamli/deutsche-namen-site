@@ -11,18 +11,18 @@ export default {
   terrain: [
     ["hills", { heights: [90, 120, 100, 128, 96] }],
     ["tile"],
-    ["vineyard", { x0: 222, x1: 450, z0: 175, z1: 292, rows: 8 }],
-    ["mound", { at: [600, 150], w: 230, height: 62, depth: 260 }],
-    ["river", { points: [[205, 70], [330, 86], [480, 78], [705, 58]], width: 46 }],
-    ["tree", { at: [470, 230], size: 0.7 }],
-    ["tree", { at: [690, 140], size: 0.75 }],
+    ["vineyard", { x0: 222, x1: 470, z0: 168, z1: 292, rows: 8 }],
+    ["river", { points: [[210, 96], [330, 104], [480, 98], [700, 84]], width: 44 }],
+    ["tree", { at: [440, 22], size: 0.8 }],
+    ["bush", { at: [500, 30], size: 0.8 }],
   ],
   buildings: [
-    ["castle", { at: [530, 190], w: 116, d: 64, h: 30, elev: 40, keep: { tw: 28, th: 86, roof: "pointed" } }],
-    ["house", { at: [262, 16], w: 52, d: 36, h: 28, rise: 26, windows: 2, roof: "#5B6168" }],
-    ["house", { at: [520, 10], w: 60, d: 36, h: 30, rise: 26, windows: 3, roof: "#5B6168" }],
+    ["castle", { at: [548, 196], w: 104, d: 56, h: 28, keep: { tw: 26, th: 80, roof: "pointed" }, hill: { pad: 24, height: 52 } }],
+    ["house", { at: [236, 8], w: 52, d: 36, h: 28, rise: 24, windows: 2, roof: "#5B6168" }],
+    ["house", { at: [318, 8], w: 50, d: 34, h: 26, rise: 22, windows: 2, door: 1, roof: "#5B6168" }],
+    ["house", { at: [540, 8], w: 60, d: 36, h: 30, rise: 24, windows: 3, roof: "#5B6168" }],
   ],
   symbol: [
-    ["grapes", { at: [410, 14], size: 1.1 }],
+    ["grapes", { at: [480, 146], size: 1 }],
   ],
 };

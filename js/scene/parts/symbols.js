@@ -1,5 +1,6 @@
 // Symbol parts. Flag colors only, never official coats of arms.
 import { G, P } from "../geo.js?v=202612121236";
+import { air, around, solid } from "../layout.js?v=202612121236";
 
 // Ortstafel with blank lines: a name on it would compete with the generated word.
 export function ortsschild(sk, { at: [x, z], size = 1 }, pal) {
@@ -86,3 +87,10 @@ export function lozengeBanner(sk, { at: [x, z], height = 120 }, pal) {
       { fill: pal.blue, fillStyle: "cross-hatch", wash: pal.white, washOpacity: 0.95, gap: 5, angle: 45, weight: 1.6, width: 1.2 }),
   ];
 }
+
+// Footprints: poles are thin; flags and bunting hang in the air and are checked on screen.
+solid(ortsschild, ({ at: [x, z], size = 1 }) => around(x, z, 44 * size, 4));
+solid(pennant, ({ at: [x, z] }) => around(x, z, 6, 6), "pole");
+solid(maypole, ({ at: [x, z] }) => around(x, z, 10, 10), "pole");
+solid(lozengeBanner, ({ at: [x, z] }) => around(x, z, 6, 6), "pole");
+air(bunting, ({ from, to }) => Math.min(from[2], to[2]));

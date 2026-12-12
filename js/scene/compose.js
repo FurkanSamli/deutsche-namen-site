@@ -6,14 +6,13 @@ import * as nature from "./parts/nature.js?v=202612121236";
 import * as buildings from "./parts/buildings.js?v=202612121236";
 import * as symbols from "./parts/symbols.js?v=202612121236";
 import * as landmarks from "./parts/landmarks.js?v=202612121236";
+import { AREA_ORDER, LAYER, footprint, frontEdge } from "./layout.js?v=202612121236";
 
-const PARTS = { ...terrain, ...nature, ...buildings, ...symbols, ...landmarks };
+export const PARTS = { ...terrain, ...nature, ...buildings, ...symbols, ...landmarks };
 
 export const TIMING = { terrain: 700, buildings: 650, symbol: 400, hatching: 450, label: 400 };
 const PHASES = ["terrain", "buildings", "symbol"];
 
-// Depth of parts without a position on the tile; larger = further back.
-const BACK = { hills: 3000, alps: 3000, cliffs: 3000, rocks: 3000, tile: 2000, sea: 1600, dike: 1550, fields: 1500, vineyard: 1500, water: 1450, river: 1450, road: 1400, pond: 1400 };
 
 const NS = "http://www.w3.org/2000/svg";
 function svg(name, attrs = {}) {
@@ -45,24 +44,36 @@ export function renderPart([name, params = {}], palette, seed = 1) {
   return g;
 }
 
-export function compose(config) {
+// The parts of a scene with kind, footprint and shapes, in config order (which fixes the Rough.js seeds),
+// each with its rank in the drawing order. tools/overlap-check.js checks exactly this list.
+export function partList(config) {
   const sk = sketcher(config.seed ?? 1);
-  const pal = config.palette;
-  const root = svg("g", { class: "scene-layer" });
-
   const parts = [];
   for (const phase of PHASES) {
     for (const [name, params = {}] of config[phase] ?? []) {
       const fn = PARTS[name];
       if (!fn) throw new Error(`unknown scene part: ${name}`);
-      const depth = params.depth ?? (params.at ? params.at[1] : BACK[name] ?? 0);
-      parts.push({ phase, depth, shapes: fn(sk, params, pal, random(config.seed ?? 1)) });
+      const kind = fn.kind ?? "solid";
+      const foot = footprint(fn, params);
+      const depth = kind === "air" ? fn.depthOf(params) : frontEdge(foot);
+      parts.push({ name, params, phase, kind, type: fn.type, foot, depth, shapes: fn(sk, params, config.palette, random(config.seed ?? 1)) });
     }
   }
+  // Painter's algorithm: backdrop, tile, flat areas, then everything standing by the front edge of its footprint.
+  const key = (p) => [LAYER[p.kind], p.kind === "area" ? AREA_ORDER[p.type] : LAYER[p.kind] === LAYER.solid ? -p.depth : 0];
+  parts.map((p, i) => [p, i]).sort(([a, i], [b, j]) => {
+    const [ka, kb] = [key(a), key(b)];
+    return ka[0] - kb[0] || ka[1] - kb[1] || i - j;
+  }).forEach(([p], rank) => { p.rank = rank; });
+  return parts;
+}
+
+export function compose(config) {
+  const root = svg("g", { class: "scene-layer" });
+  const parts = partList(config);
 
   // DOM order is back to front (unlike drawing order): each shape's paper-colored area hides the lines behind it.
-  const order = parts.map((p, i) => [p, i]).sort((a, b) => b[0].depth - a[0].depth || a[1] - b[1]);
-  for (const [part] of order) {
+  for (const part of [...parts].sort((a, b) => a.rank - b.rank)) {
     const g = svg("g");
     part.els = part.shapes.map((shape) => {
       const e = { under: null, wash: null, fill: [], outline: [] };

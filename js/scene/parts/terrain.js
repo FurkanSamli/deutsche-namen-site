@@ -1,5 +1,6 @@
 // Terrain parts: (sketch, params, palette, rnd) -> shapes, back to front.
 import { G, GROUND_Y, P, TILE, backEdge, smoothPath } from "../geo.js?v=202612121236";
+import { area, backdrop, rect } from "../layout.js?v=202612121236";
 
 export function tile(sk, _params, pal) {
   const { x0, x1, depth, thick } = TILE;
@@ -54,8 +55,27 @@ export function fields(sk, { patches }) {
     sk.polygon([G(x0, z0), G(x1, z0), G(x1, z1), G(x0, z1)], { fill: color, wash: color, angle, gap: 4, width: 1.1, washOpacity: 0.35 }));
 }
 
+// Catmull-Rom through the ground points: bends become curves, and the line still passes through every
+// point the placement check uses.
+function smoothLine(points, steps = 6) {
+  if (points.length < 3) return points;
+  const at = (i) => points[Math.max(0, Math.min(points.length - 1, i))];
+  const out = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    for (let k = 0; k < steps; k++) {
+      const t = k / steps;
+      out.push([0, 1].map((a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t * t
+        + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t * t * t)));
+    }
+  }
+  out.push(points[points.length - 1]);
+  return out;
+}
+
 // Both edges of a band along ground points, offset perpendicular to its direction (works for any heading).
-function band(points, width) {
+function band(raw, width) {
+  const points = smoothLine(raw);
   const edge = (side) => points.map(([x, z], i) => {
     const [ax, az] = points[Math.max(0, i - 1)];
     const [bx, bz] = points[Math.min(points.length - 1, i + 1)];
@@ -184,11 +204,29 @@ export function vineyard(sk, { x0, x1, z0, z1, rows = 7 }, pal) {
   return shapes;
 }
 
-// A hill on the tile (for castles); its top is at height above the ground point at.
-export function mound(sk, { at: [x, z], w = 150, height = 50 }, pal) {
-  const [lx, ly] = G(x - w / 2, z);
-  const [rx, ry] = G(x + w / 2, z);
-  const [tx, ty] = P(x, height, z);
-  const d = `${smoothPath([[lx, ly], [lx + w * 0.18, ty + height * 0.45], [tx - w * 0.12, ty], [tx + w * 0.14, ty + 2], [rx - w * 0.16, ty + height * 0.5], [rx, ry]])} Z`;
-  return [sk.path(d, { fill: pal.moundGrass ?? pal.grass, wash: pal.grass, gap: 4.5, angle: 60, washOpacity: 0.55 })];
+// Heath: drawn like fields, but junipers and sheep belong on it (see ALLOWED in layout.js).
+export function heath(sk, params, pal) {
+  return fields(sk, params, pal);
 }
+
+// Paved village square: light cobble cross-hatching.
+export function square(sk, { at: [x, z], w = 90, d = 60 }, pal) {
+  return [sk.polygon([G(x, z), G(x + w, z), G(x + w, z + d), G(x, z + d)],
+    { fill: pal.stoneShade ?? pal.road, fillStyle: "cross-hatch", wash: pal.road, washOpacity: 0.85, gap: 7, angle: 20, weight: 0.8, width: 1.2 })];
+}
+
+// Footprints and kinds (js/scene/layout.js).
+tile.kind = "tile";
+[hills, alps, cliffs, rocks].forEach(backdrop);
+area(fields, "field", ({ patches }) => ({ rects: patches.map((p) => [p.x0, p.z0, p.x1, p.z1]) }));
+area(heath, "heath", ({ patches }) => ({ rects: patches.map((p) => [p.x0, p.z0, p.x1, p.z1]) }));
+area(vineyard, "vineyard", ({ x0, x1, z0, z1 }) => ({ rects: [[x0, z0, x1, z1]] }));
+area(road, "road", ({ points, width = 22 }) => ({ bands: [{ points, width }] }));
+area(river, "water", ({ points, width = 34 }) => ({ bands: [{ points, width }] }));
+area(water, "water", ({ points }) => ({ polys: [points] }));
+area(pond, "water", ({ at: [x, z], w = 70, d = 40 }) => ({
+  polys: [Array.from({ length: 16 }, (_, i) => [x + (w / 2) * Math.cos((i * Math.PI) / 8), z + 0.55 * d * Math.sin((i * Math.PI) / 8)])],
+}));
+area(sea, "water", ({ z0 = 200 }) => ({ rects: [[TILE.x0, z0, TILE.x1, TILE.depth]] }));
+area(dike, "dike", ({ z = 190, width = 26 }) => ({ rects: [[TILE.x0, z, TILE.x1, z + width]] }));
+area(square, "square", ({ at: [x, z], w = 90, d = 60 }) => rect(x, z, w, d));

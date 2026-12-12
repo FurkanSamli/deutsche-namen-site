@@ -1,5 +1,6 @@
 // Trees and bushes, drawn flat facing the viewer like cardboard cut-outs in a diorama.
 import { G } from "../geo.js?v=202612121236";
+import { around, solid } from "../layout.js?v=202612121236";
 
 export function tree(sk, { at: [x, z], size = 1 }, pal) {
   const [bx, by] = G(x, z);
@@ -60,3 +61,25 @@ export function appleTree(sk, { at: [x, z], size = 1 }, pal) {
   }
   return shapes;
 }
+
+// Village linden: short trunk, broad round crown of three lobes.
+export function linden(sk, { at: [x, z], size = 1 }, pal) {
+  const [bx, by] = G(x, z);
+  const s = size;
+  const crown = { fill: pal.tree, wash: pal.tree, gap: 3.5, angle: 60 };
+  return [
+    sk.line([bx, by], [bx, by - 26 * s], { width: 2.6, stroke: pal.trunk ?? pal.wood }),
+    sk.ellipse(bx - 13 * s, by - 34 * s, 30 * s, 24 * s, crown),
+    sk.ellipse(bx + 13 * s, by - 35 * s, 30 * s, 24 * s, crown),
+    sk.ellipse(bx, by - 47 * s, 40 * s, 30 * s, crown),
+  ];
+}
+
+// Ground footprint: the trunk and the ground under the inner crown; the crown itself is checked on screen.
+solid(tree, ({ at: [x, z], size = 1 }) => around(x, z, 22 * size, 12 * size), "tree");
+solid(appleTree, ({ at: [x, z], size = 1 }) => around(x, z, 22 * size, 12 * size), "tree");
+solid(linden, ({ at: [x, z], size = 1 }) => around(x, z, 24 * size, 12 * size), "tree");
+solid(fir, ({ at: [x, z], size = 1 }) => around(x, z, 26 * size, 12 * size), "tree");
+solid(pine, ({ at: [x, z], size = 1 }) => around(x, z, 20 * size, 10 * size), "tree");
+solid(juniper, ({ at: [x, z], size = 1 }) => around(x, z, 14 * size, 8 * size), "tree");
+solid(bush, ({ at: [x, z], size = 1 }) => around(x, z, 34 * size, 12 * size), "tree");

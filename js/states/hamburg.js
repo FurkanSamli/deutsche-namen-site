@@ -13,13 +13,15 @@ export default {
     ["water", { points: [[210, 0], [700, 0], [700, 92], [210, 92]] }],
   ],
   buildings: [
-    ["brickGable", { at: [250, 200], w: 52, d: 46, h: 62, rise: 34, steps: 3, rows: 3 }],
-    ["brickGable", { at: [304, 200], w: 52, d: 46, h: 66, rise: 36, steps: 3, rows: 3 }],
-    ["brickGable", { at: [358, 200], w: 52, d: 46, h: 60, rise: 32, steps: 3, rows: 3 }],
-    ["containers", { at: [236, 110], stacks: [["#4F86C2", "#B8432F"], ["#6D8B3E"], ["#E2B34A", "#4F86C2", "#B8432F"], ["#B8432F", "#6D8B3E"]] }],
+    ["brickRow", { at: [240, 214], d: 46, gables: [
+      { w: 52, h: 62, rise: 34, steps: 3, rows: 3, door: 1 },
+      { w: 52, h: 66, rise: 36, steps: 3, rows: 3 },
+      { w: 52, h: 60, rise: 32, steps: 3, rows: 3, door: 1 },
+    ] }],
+    ["containers", { at: [236, 112], stacks: [["#4F86C2", "#B8432F"], ["#6D8B3E"], ["#E2B34A", "#4F86C2", "#B8432F"], ["#B8432F", "#6D8B3E"]] }],
   ],
   symbol: [
-    ["crane", { at: [480, 104], height: 140, reach: 96 }],
-    ["crane", { at: [596, 108], height: 132, reach: 88, color: "#4F86C2" }],
+    ["crane", { at: [500, 104], height: 140, reach: 64 }],
+    ["crane", { at: [612, 108], height: 120, reach: 84, color: "#4F86C2" }],
   ],
 };
