@@ -47,6 +47,7 @@ export function setupForms(opts, onRequest) {
   fill($("namen-jahrzehnt"), opts.periods, periodLabel);
   maps.namen.restrict(opts.states);
   maps.dorf.restrict(opts.villageStates);
+  maps.stammbaum.restrict(opts.states);
 
   const art = $("namen-art");
   const personFields = document.querySelectorAll("[data-person]");
@@ -67,7 +68,7 @@ export function setupForms(opts, onRequest) {
     conditions: { gender: f.get("gender"), period: f.get("period"), state: f.get("state") },
   }));
   on("panel-dorf", (f) => onRequest("village", { temperature: temperature(), conditions: { state: f.get("state") } }));
-  on("panel-profil", () => onRequest("profile", { temperature: temperature() }));
+  on("panel-stammbaum", (f) => onRequest("tree", { temperature: temperature(), state: f.get("state") }));
   on("panel-woher", (f) => onRequest("where", { text: f.get("place"), error: $("woher-error") }));
 
   for (const button of document.querySelectorAll(".go")) button.disabled = false;

@@ -2,6 +2,7 @@
 import { reducedMotion } from "../scene/pen.js";
 import { t } from "../i18n.js";
 import { renderBars } from "./bars.js";
+import { renderTree } from "./tree.js";
 
 const $ = (id) => document.getElementById(id);
 const WRITE_MS = 550;
@@ -14,6 +15,7 @@ export function createResults() {
   const bars = $("bars");
   const list = $("list");
   const card = $("card");
+  const tree = $("tree");
   const live = $("live");
   const history = $("history");
   let current = null;
@@ -22,14 +24,16 @@ export function createResults() {
   function announce(result) {
     const d = result.describe();
     const parts = [[result.state, result.word].filter(Boolean).join(": "), d.detail,
-      d.list?.map((row) => row.word).join(", "), d.card?.map(([k, v]) => `${k}: ${v}`).join(", ")];
+      d.list?.map((row) => row.word).join(", "), d.card?.map(([k, v]) => `${k}: ${v}`).join(", "),
+      d.tree?.persons.map((p) => `${p.role}: ${p.name}, *${p.year}`).join(". "),
+      d.tree?.card.map(([k, v]) => `${k}: ${v}`).join(", ")];
     live.textContent = parts.filter(Boolean).join(". ");
   }
 
   function clear() {
     current = null;
     for (const el of [word, detail, note]) el.textContent = "";
-    for (const el of [bars, list, card]) el.replaceChildren();
+    for (const el of [bars, list, card, tree]) el.replaceChildren();
   }
 
   function fillTexts(result, animateBars) {
@@ -58,6 +62,8 @@ export function createResults() {
       return [dt, dd];
     }));
     $("result").classList.toggle("is-card", Boolean(d.card));
+    if (d.tree) renderTree(tree, d.tree);
+    else tree.replaceChildren();
     if (d.bars) {
       if (animateBars) renderBars(bars, d.bars, d.bars.highlight);
       else {
@@ -79,7 +85,7 @@ export function createResults() {
         word.animate([{ clipPath: "inset(-30% 100% -30% 0)" }, { clipPath: "inset(-30% 0% -30% 0)" }],
           { duration: WRITE_MS, easing: "ease-out" });
       }
-      for (const el of [detail, note, card]) {
+      for (const el of [detail, note, card, tree]) {
         el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: WRITE_MS * 0.7, fill: "backwards" });
       }
       [...list.children].forEach((li, i) => li.animate([{ opacity: 0, transform: "translateY(0.3em)" }, { opacity: 1, transform: "none" }],
@@ -99,7 +105,7 @@ export function createResults() {
     const name = document.createElement("span");
     name.className = "history-word";
     const items = result.describe().list;
-    name.textContent = result.word ?? items[0].word;
+    name.textContent = result.word ?? result.title ?? items[0].word;
     li.append(name);
     if (items) li.append(` ${t("history.more").replace("{n}", items.length - 1)}`);
     if (result.state) li.append(` · ${result.state}`);

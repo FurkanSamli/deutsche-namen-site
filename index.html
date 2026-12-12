@@ -34,6 +34,7 @@
         <p class="result-detail" id="detail"></p>
         <ol class="result-list" id="list"></ol>
         <p class="result-note" id="note"></p>
+        <div class="tree" id="tree"></div>
         <div class="bars-wrap" id="bars"></div>
       </figcaption>
     </figure>
@@ -44,7 +45,7 @@
       <div class="tabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Was soll erzeugt werden?">
         <button type="button" role="tab" id="tab-namen" aria-controls="panel-namen" aria-selected="true" data-i18n="tab.namen">Namen</button>
         <button type="button" role="tab" id="tab-dorf" aria-controls="panel-dorf" aria-selected="false" tabindex="-1" data-i18n="tab.dorf">Dorf</button>
-        <button type="button" role="tab" id="tab-profil" aria-controls="panel-profil" aria-selected="false" tabindex="-1" data-i18n="tab.profil">Profil</button>
+        <button type="button" role="tab" id="tab-stammbaum" aria-controls="panel-stammbaum" aria-selected="false" tabindex="-1" data-i18n="tab.stammbaum">Stammbaum</button>
         <button type="button" role="tab" id="tab-woher" aria-controls="panel-woher" aria-selected="false" tabindex="-1" data-i18n="tab.woher">Woher?</button>
       </div>
 
@@ -90,9 +91,10 @@
         <button class="go" type="submit" disabled data-i18n="btn.village">Dorf generieren</button>
       </form>
 
-      <form class="panel" id="panel-profil" role="tabpanel" aria-labelledby="tab-profil" hidden>
-        <p class="hint" data-i18n="hint.profil">Eine einzige erfundene Person als Karteikarte: Name, Geburtsjahr, Geburtsort und Bundesland. Geschlecht, Jahrzehnt und Bundesland werden gezogen.</p>
-        <button class="go" type="submit" disabled data-i18n="btn.profile">Profil generieren</button>
+      <form class="panel" id="panel-stammbaum" role="tabpanel" aria-labelledby="tab-stammbaum" hidden>
+        <div data-statemap="stammbaum"></div>
+        <p class="hint" data-i18n="hint.tree">Eine erfundene Familie über drei Generationen: ein Nachname, ein Bundesland, jede Person mit Vornamen aus ihrem eigenen Jahrzehnt.</p>
+        <button class="go" type="submit" disabled data-i18n="btn.tree">Stammbaum zeichnen</button>
       </form>
 
       <form class="panel" id="panel-woher" role="tabpanel" aria-labelledby="tab-woher" hidden>

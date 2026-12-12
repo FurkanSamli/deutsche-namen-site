@@ -1,7 +1,7 @@
 // The only importer of vendor/model/api.js: maps its results to {word, state, describe()}.
 // describe() builds the texts in the current language, so a language switch can re-render them.
 import {
-  RANDOM, generateNames, generateProfile, load, options, titleCase, whereFrom,
+  CITY_STATES, RANDOM, generateNames, load, options, titleCase, whereFrom,
 } from "../vendor/model/api.js";
 import { locale, periodLabel, t } from "./i18n.js";
 
@@ -61,18 +61,82 @@ export function oneVillage(conditions, temperature) {
   };
 }
 
-export function oneProfile(temperature) {
-  const p = generateProfile(temperature);
+// ---------- Stammbaum ----------
+// Grandparents (one m, one f) born in the 1900er/1910er, a parent in the 1930er/40er, a child in the
+// 1950er/60er, all with one surname in one state. A decade combination counts only if every first name
+// cell has at least 50 real names (enoughData); otherwise the other decades are tried, then another
+// state drawn by population, for the whole family at once.
+const GENERATIONS = [["1900er", "1910er"], ["1900er", "1910er"], ["1930er", "1940er"], ["1950er", "1960er"]];
+const GAP = [18, 42]; // years between a parent's and a child's birth
+const MAX_STATES = 16; // all states: the large ones always have enough data
+const ROLES = ["grand", "grand", "parent", "child"];
+const pick = (items) => items[Math.floor(Math.random() * items.length)];
+const shuffle = (items) => items.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
+
+// Birth years for decades [grandma, grandpa, parent, child], or null if no years fit the gaps.
+function birthYears(decades) {
+  const start = decades.map((d) => Number(d.slice(0, 4)));
+  for (let tries = 0; tries < 200; tries++) {
+    const y = start.map((s) => s + Math.floor(Math.random() * 10));
+    const ok = (older, younger) => younger - older >= GAP[0] && younger - older <= GAP[1];
+    if (ok(Math.max(y[0], y[1]), y[2]) && ok(y[2], y[3])) return y;
+  }
+  return null;
+}
+
+function familyIn(state, genders, temperature) {
+  const names = new Map(); // "gender|period" -> generated first name with its enoughData flag
+  const firstName = (gender, period) => {
+    const key = `${gender}|${period}`;
+    if (!names.has(key)) names.set(key, generateNames("first_names", { gender, period, state }, 1, temperature)[0]);
+    return names.get(key);
+  };
+  const combos = shuffle(GENERATIONS[0].flatMap((a) => GENERATIONS[1].flatMap((b) => GENERATIONS[2]
+    .flatMap((c) => GENERATIONS[3].map((d) => [a, b, c, d])))));
+  for (const decades of combos) {
+    if (!decades.every((period, i) => firstName(genders[i], period).enoughData)) continue;
+    const years = birthYears(decades);
+    if (years) return decades.map((period, i) => ({ gender: genders[i], period, year: years[i], first: firstName(genders[i], period).name }));
+  }
+  return null;
+}
+
+export function familyTree(stateChoice, temperature) {
+  const genders = ["f", "m", pick(["f", "m"]), pick(["f", "m"])];
+  const tried = new Set();
+  let state = stateChoice;
+  let people = null;
+  while (!people && tried.size < MAX_STATES) {
+    if (state === RANDOM || tried.has(state)) {
+      // generateNames draws the state of a random surname by population
+      do state = generateNames("surnames", { state: RANDOM }, 1)[0].conditions.state; while (tried.has(state));
+    }
+    tried.add(state);
+    people = familyIn(state, genders, temperature);
+  }
+  if (!people) throw new Error("no family");
+  const fallback = state !== stateChoice && stateChoice !== RANDOM;
+  const [surname] = generateNames("surnames", { state }, 1, temperature).map((r) => r.name);
+  const isCity = CITY_STATES.includes(state);
+  const birthplace = isCity ? state : generateNames("villages", { state }, 1, temperature)[0].name;
+  const persons = people.map((p) => ({ ...p, name: `${p.first} ${surname}` }));
+  const child = persons[3];
   return {
-    word: `${p.firstName} ${p.surname}`,
-    state: p.state,
+    word: null,
+    state,
+    title: child.name,
     describe: () => ({
-      card: [
-        [t("card.born"), `*${p.birthYear}`],
-        [t("card.place"), p.birthplace],
-        [t("state"), p.state],
-        [t("gender"), t(`gender.${p.gender}`)],
-      ],
+      detail: `${t("task.tree")} · ${surname} · ${stateChoice === RANDOM ? `${state} (${t("sampled")})` : state}`,
+      note: fallback ? t("tree.fallback").replace("{a}", stateChoice).replace("{b}", state) : null,
+      tree: {
+        persons: persons.map((p, i) => ({ role: t(`tree.${ROLES[i]}.${p.gender}`), name: p.name, year: p.year })),
+        card: [
+          [t("card.born"), `*${child.year}`],
+          [t("card.place"), birthplace],
+          [t("state"), state],
+          [t("gender"), t(`gender.${child.gender}`)],
+        ],
+      },
     }),
   };
 }

@@ -2,7 +2,7 @@
 import { createStage } from "./scene/stage.js";
 import { reducedMotion } from "./scene/pen.js";
 import { NEUTRAL, sceneFor } from "./states/index.js";
-import { loadModels, menuOptions, nameList, oneProfile, oneVillage, placeOrigin } from "./names.js";
+import { familyTree, loadModels, menuOptions, nameList, oneVillage, placeOrigin } from "./names.js";
 import { relabelPeriods, setupForms, setupMaps } from "./ui/forms.js";
 import { apply, errorText, onLangChange, setLang, t } from "./i18n.js";
 import { createResults } from "./ui/results.js";
@@ -48,7 +48,7 @@ async function present(compute) {
 function onRequest(kind, values) {
   if (kind === "names") present(() => nameList(values.task, values.conditions, values.count, values.temperature));
   if (kind === "village") present(() => oneVillage(values.conditions, values.temperature));
-  if (kind === "profile") present(() => oneProfile(values.temperature));
+  if (kind === "tree") present(() => familyTree(values.state, values.temperature));
   if (kind === "where") {
     values.error.textContent = "";
     try {
