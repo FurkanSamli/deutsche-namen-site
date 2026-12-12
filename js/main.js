@@ -52,7 +52,11 @@ async function present(compute) {
   revealStage();
   const scene = sceneFor(result.state);
   const drawn = await stage.show(scene);
-  if (drawn) results.write(result, scene.font);
+  if (drawn) {
+    results.write(result, scene);
+    // the Stammbaum's card is the result; on phones it lies below the fold
+    document.querySelector(".id-card")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+  }
 }
 
 function onRequest(kind, values) {

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Contact sheet of the 16 person cards at their desktop width, with a long and a short name each.
+     The tab title gives the tallest card, for the first-screen check (card bottom <= viewport). -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Karten</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/ui.css">
+  <style>
+    body { padding: 2.2rem 18px 18px; }
+    .sheet { display: grid; grid-template-columns: repeat(4, 368px); gap: 2.6rem 22px; }
+    .pair { display: grid; gap: 2.4rem; }
+  </style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script type="module">
+  import { renderCard } from "../js/ui/card.js";
+  import { allScenes } from "../js/states/index.js";
+
+  await document.fonts.ready;
+  const people = [
+    { name: "Nisalexannelone Neudel", role: "Tochter", born: "*1961", place: "Oberkirchenbachweiler", gender: "weiblich" },
+    { name: "Ida Rau", role: "Sohn", born: "*1954", place: "Au", gender: "männlich" },
+  ];
+  const cards = [];
+  for (const scene of allScenes()) {
+    const pair = document.createElement("div");
+    pair.className = "pair";
+    for (const p of people) {
+      const card = renderCard({ role: p.role, name: p.name, scene, fields: [["Geboren", p.born], ["Geburtsort", p.place], ["Bundesland", scene.name], ["Geschlecht", p.gender]] });
+      pair.append(card);
+      cards.push(card);
+    }
+    document.getElementById("sheet").append(pair);
+  }
+  await new Promise((r) => setTimeout(r, 300)); // ResizeObserver fits the names
+  const tallest = Math.max(...cards.map((c) => c.getBoundingClientRect().height));
+  document.title = `Karten · höchste ${Math.round(tallest)} px`;
+  document.body.dataset.ready = "true";
+</script>
+</body>
+</html>

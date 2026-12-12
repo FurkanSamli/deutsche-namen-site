@@ -7,6 +7,7 @@ export default {
   font: null,
   seed: 1946,
   palette: { ...base, grass: "#9FBA78", dike: "#93B06E" },
+  card: { flag: ["blue", "white", "red"], tint: "water", stamp: ["lighthouse", { at: [640, 196], height: 150 }] },
   terrain: [
     ["tile"],
     ["sea", { z0: 210, waves: 7 }],

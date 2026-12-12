@@ -7,6 +7,7 @@ export default {
   font: "IM Fell English",
   seed: 1952,
   palette: { ...base, grass: "#93B06A", hills: "#6F8B5E", fir: "#3F5E3E", roof: "#9C4A35", wall: "#F3EBDB" },
+  card: { flag: ["black", "gold"], tint: "clock", stamp: ["cuckooClock", { at: [420, 36], size: 1.15 }] },
   terrain: [
     ["hills", { heights: [78, 112, 92, 126, 96, 80], firs: 18 }],
     ["tile"],

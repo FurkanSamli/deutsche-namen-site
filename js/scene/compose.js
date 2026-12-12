@@ -30,6 +30,21 @@ function spread(count, start, total, overlap = 1.5) {
   return Array.from({ length: count }, (_, i) => [start + i * step, dur]);
 }
 
+// One scene part as a finished static drawing (no pen schedule), e.g. the stamp on a person card.
+export function renderPart([name, params = {}], palette, seed = 1) {
+  const fn = PARTS[name];
+  if (!fn) throw new Error(`unknown scene part: ${name}`);
+  const g = svg("g");
+  for (const shape of fn(sketcher(seed), params, palette, random(seed))) {
+    if (shape.under) g.appendChild(svg("path", { d: shape.under.d, fill: shape.under.color }));
+    if (shape.wash) g.appendChild(svg("path", { d: shape.wash.d, fill: shape.wash.color, opacity: shape.wash.opacity }));
+    for (const p of [...shape.fill, ...shape.outline]) {
+      g.appendChild(svg("path", { d: p.d, stroke: p.stroke, "stroke-width": p.width, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    }
+  }
+  return g;
+}
+
 export function compose(config) {
   const sk = sketcher(config.seed ?? 1);
   const pal = config.palette;
@@ -98,7 +113,7 @@ export function compose(config) {
   const label = config.label ?? (config.name ? { text: config.name } : null);
   if (label) {
     // A small plaque under the tile; long names shrink to fit (Shantell Sans is about 0.6 em per letter).
-    const { text, x = 208, y = 560 } = label;
+    const { text, x = 208, y = 556 } = label;
     const size = label.size ?? Math.min(28, 580 / (text.length * 0.6));
     const textEl = svg("text", { x, y, class: "scene-label", "font-size": size, fill: INK });
     textEl.textContent = text;

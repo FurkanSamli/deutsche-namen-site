@@ -14,18 +14,18 @@ export function createResults() {
   const note = $("note");
   const bars = $("bars");
   const list = $("list");
-  const card = $("card");
   const tree = $("tree");
   const caveat = $("caveat");
   const live = $("live");
   const history = $("history");
   let current = null;
+  let currentScene = null;
 
   // Screen readers get the result at once, not after the 3 s animation.
   function announce(result) {
     const d = result.describe();
     const parts = [[result.state, result.word].filter(Boolean).join(": "), d.detail,
-      d.list?.map((row) => row.word).join(", "), d.card?.map(([k, v]) => `${k}: ${v}`).join(", "),
+      d.list?.map((row) => row.word).join(", "),
       d.tree?.persons.map((p) => `${p.role}: ${p.name}, *${p.year}`).join(". "),
       d.tree?.card.map(([k, v]) => `${k}: ${v}`).join(", ")];
     live.textContent = parts.filter(Boolean).join(". ");
@@ -34,10 +34,10 @@ export function createResults() {
   function clear() {
     current = null;
     for (const el of [word, detail, note, caveat]) el.textContent = "";
-    for (const el of [bars, list, card, tree]) el.replaceChildren();
+    for (const el of [bars, list, tree]) el.replaceChildren();
   }
 
-  function fillTexts(result, animateBars) {
+  function fillTexts(result, animateBars, scene) {
     const d = result.describe();
     detail.textContent = d.detail ?? "";
     note.textContent = d.note ?? "";
@@ -56,15 +56,7 @@ export function createResults() {
       }
       return li;
     }));
-    card.replaceChildren(...(d.card ?? []).flatMap(([key, value]) => {
-      const dt = document.createElement("dt");
-      dt.textContent = key;
-      const dd = document.createElement("dd");
-      dd.textContent = value;
-      return [dt, dd];
-    }));
-    $("result").classList.toggle("is-card", Boolean(d.card));
-    if (d.tree) renderTree(tree, d.tree);
+    if (d.tree) renderTree(tree, d.tree, scene);
     else tree.replaceChildren();
     if (d.bars) {
       if (animateBars) renderBars(bars, d.bars, d.bars.highlight);
@@ -75,19 +67,21 @@ export function createResults() {
     } else bars.replaceChildren();
   }
 
-  function write(result, font) {
+  function write(result, scene) {
     current = result;
+    currentScene = scene;
+    const { font } = scene;
     const stage = $("stage");
     if (font) stage.style.setProperty("--font-state", `"${font}"`);
     else stage.style.removeProperty("--font-state");
     word.textContent = result.word ?? "";
-    fillTexts(result, true);
+    fillTexts(result, true, scene);
     if (!reducedMotion()) {
       if (result.word) {
         word.animate([{ clipPath: "inset(-30% 100% -30% 0)" }, { clipPath: "inset(-30% 0% -30% 0)" }],
           { duration: WRITE_MS, easing: "ease-out" });
       }
-      for (const el of [detail, note, card, tree, caveat]) {
+      for (const el of [detail, note, tree, caveat]) {
         el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: WRITE_MS * 0.7, fill: "backwards" });
       }
       [...list.children].forEach((li, i) => li.animate([{ opacity: 0, transform: "translateY(0.3em)" }, { opacity: 1, transform: "none" }],
@@ -99,7 +93,7 @@ export function createResults() {
   // After a language switch: same result, texts in the new language.
   function relabel() {
     history.dataset.empty = t("history.empty");
-    if (current) fillTexts(current, false);
+    if (current) fillTexts(current, false, currentScene);
   }
 
   function addToHistory(result) {

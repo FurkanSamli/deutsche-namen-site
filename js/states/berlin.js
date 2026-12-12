@@ -7,6 +7,7 @@ export default {
   font: "Big Shoulders Display",
   seed: 1990,
   palette: { ...base, grass: "#A3B879", wall: "#E8DCC6", wallShade: "#C3B497" },
+  card: { flag: ["red", "white", "red"], tint: "sphere", stamp: ["tvTower", { at: [500, 170], height: 232 }] },
   terrain: [
     ["tile"],
     ["river", { points: [[205, 64], [400, 76], [705, 56]], width: 38 }],

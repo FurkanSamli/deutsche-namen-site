@@ -7,6 +7,7 @@ export default {
   font: "IM Fell English",
   seed: 1946,
   palette: { ...base, grass: "#A6B678", hills: "#B9A3B4" },
+  card: { flag: ["black", "red", "gold"], tint: "heather", stamp: ["horse", { at: [420, 56], size: 1.25 }] },
   terrain: [
     ["hills", { heights: [40, 56, 46, 52, 44] }],
     ["tile"],

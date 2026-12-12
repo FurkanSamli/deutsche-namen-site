@@ -7,6 +7,7 @@ export default {
   font: "IM Fell English",
   seed: 1990,
   palette: { ...base, grass: "#A3B879", roof: "#4E6B5E" },
+  card: { flag: ["red", "white", "red", "white", "red", "white"], tint: "brick", stamp: ["musicians", { at: [440, 40], size: 1.75 }] },
   terrain: [
     ["tile"],
     ["river", { points: [[205, 236], [400, 254], [705, 238]], width: 46 }],

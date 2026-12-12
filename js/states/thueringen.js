@@ -7,6 +7,7 @@ export default {
   font: null,
   seed: 1990,
   palette: { ...base, grass: "#9CB370", hills: "#6E8A5C", fir: "#3F5E3E", moundGrass: "#7F9A5E" },
+  card: { flag: ["white", "red"], tint: "fir", stamp: ["castle", { at: [500, 190], w: 128, d: 66, h: 30, elev: 0, keep: { tw: 30, th: 92, roof: "crenel" }, hall: "timber" }] },
   terrain: [
     ["hills", { heights: [76, 104, 92, 116, 88], firs: 20 }],
     ["tile"],

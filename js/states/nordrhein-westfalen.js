@@ -7,6 +7,7 @@ export default {
   font: "Big Shoulders Display",
   seed: 1946,
   palette: { ...base, grass: "#A0B676", roof: "#6A4A3E" },
+  card: { flag: ["green", "white", "red"], tint: "steel", stamp: ["headframe", { at: [470, 140], height: 160 }] },
   terrain: [
     ["tile"],
     ["river", { points: [[205, 240], [350, 258], [520, 236], [705, 250]], width: 48 }],

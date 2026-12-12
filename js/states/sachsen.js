@@ -7,6 +7,7 @@ export default {
   font: null,
   seed: 1990,
   palette: { ...base, grass: "#A2B877", wall: "#EAD9A8", wallShade: "#C9B47E", sandstoneShade: "#B89A6A" },
+  card: { flag: ["white", "green"], tint: "sandstone", stamp: ["nutcracker", { at: [420, 52], size: 1.15 }] },
   terrain: [
     ["rocks", { columns: [[0.05, 104, 58], [0.15, 142, 62], [0.26, 118, 54], [0.58, 128, 60], [0.7, 156, 66], [0.82, 132, 58], [0.93, 98, 50]] }],
     ["tile"],

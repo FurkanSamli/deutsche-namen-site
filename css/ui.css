@@ -5,6 +5,7 @@
 }
 
 .result { min-height: 7.5rem; padding-top: 0.5rem; }
+.result:has(.tree:not(:empty)) { padding-top: 0; }
 /* One column: the reserved height would only be an empty band above the tabs. */
 @media (max-width: 900px) { .result { min-height: 0; } }
 .result-word {
@@ -145,7 +146,7 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 }
 
 .result-word:empty { display: none; }
-.result-list:empty, .result-card:empty { display: none; }
+.result-list:empty { display: none; }
 .result-list {
   list-style: none;
   margin: 0.6rem 0 0;
@@ -160,11 +161,6 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 .list-meta { font-size: 0.85rem; color: var(--ink-soft); }
 @media (max-width: 600px) { .result-list { grid-template-columns: 1fr; } }
 
-/* Index card (child in the Stammbaum): label column under a rule. */
-.result.is-card { border: var(--line); padding: 0.9rem 1.1rem 1rem; max-width: 34rem; }
-.result-card { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0.2rem 1rem; margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--ink-soft); }
-.result-card dt { font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
-.result-card dd { margin: 0; }
 
 /* Details: one rule between blocks (no top rule, the section already has one); marker drawn as + / –. */
 .how-detail details { border-bottom: 1px solid var(--ink-soft); }
@@ -219,20 +215,42 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 .tile.is-off input { cursor: not-allowed; }
 .statemap-chosen { margin: 0.35rem 0 0; min-height: 1.5em; font-family: var(--font-display); font-weight: 600; }
 
-/* Stammbaum: two grandparents, the parent, the child's card; boxes are flat ink frames. */
+/* Stammbaum: elders | parent | child's card in one row (fits under the scene on the first screen);
+   a column on phones. Boxes are flat ink frames. */
 .tree:empty { display: none; }
-.tree { max-width: 34rem; margin-top: 0.6rem; }
-.tree-elders { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.person { display: grid; justify-items: center; text-align: center; gap: 0.05rem; padding: 0.45rem 0.6rem; border: var(--line); background: var(--paper); }
-.tree-parent { width: calc(50% - 0.5rem); margin: 0 auto; }
-.person-role { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
-.person-name { font-family: var(--font-state, var(--font-display)); font-weight: 600; font-size: 1.3rem; line-height: 1.15; overflow-wrap: anywhere; }
-.person-year { font-size: 0.9rem; color: var(--ink-soft); font-variant-numeric: lining-nums; }
-.tree-child { justify-items: stretch; text-align: left; padding: 0.8rem 1.1rem 0.9rem; }
-.tree-child .person-name { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
-.tree-link { display: block; width: 100%; height: 1.5rem; overflow: visible; }
+.tree { display: grid; grid-template-columns: minmax(0, 1fr) 1.2rem minmax(0, 1fr) 1.2rem minmax(0, 2.5fr); align-items: center; margin-top: 0.3rem; }
+.tree-elders { display: grid; gap: 0.5rem; }
+.person { display: grid; justify-items: center; text-align: center; gap: 0; padding: 0.35rem 0.4rem; border: var(--line); background: var(--paper); }
+.person-role { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); }
+.person-name { font-family: var(--font-state, var(--font-display)); font-weight: 600; font-size: 1.05rem; line-height: 1.15; }
+.person-year { font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: lining-nums; }
+.tree-link { display: block; overflow: visible; }
 .tree-link path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
-@media (max-width: 600px) { .tree-parent { width: 70%; } .person-name { font-size: 1.1rem; } }
+.tree-link-h { width: 100%; height: 100%; min-height: 4rem; }
+.tree-link-v { display: none; }
+@media (max-width: 600px) {
+  .tree { display: block; }
+  .tree-elders { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .tree-link-h { display: none; }
+  .tree-link-v { display: block; width: 100%; height: 1.4rem; }
+  .tree-parent { width: 60%; margin: 0 auto; }
+}
+
+/* Person card: flag band, light tint hachure, rough border and a corner stamp, all drawn per state. */
+.id-card { position: relative; align-self: start; padding: 0.85rem 0.9rem 0.5rem; background: var(--paper); }
+.id-bg, .id-band, .id-stamp { position: absolute; overflow: visible; pointer-events: none; }
+.id-bg { inset: 0; width: 100%; height: 100%; }
+.id-band { left: 0; top: 0; width: 100%; height: 0.55rem; }
+/* pinned over the top edge, so the name below gets the full width */
+.id-stamp { top: -1.5rem; right: 0.5rem; width: 3rem; height: 3rem; transform: rotate(-5deg); }
+.id-card > .person-role, .id-name, .id-fields { position: relative; }
+.id-name { margin: 0.05rem 0 0.2rem; font-family: var(--font-state, var(--font-display)); font-weight: 600; line-height: 1; overflow-wrap: normal; }
+.id-name span { display: inline-block; }
+.id-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem 0.9rem; margin: 0; padding-top: 0.25rem; border-top: 1px solid var(--ink-soft); }
+.id-fields dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+.id-fields dt { line-height: 1.2; }
+.id-fields dd { margin: 0; line-height: 1.25; overflow-wrap: break-word; }
+@media (max-width: 600px) { .id-card { margin-top: 0; } }
 
 /* Letter demo */
 .demo { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--ink-soft); max-width: 40rem; }

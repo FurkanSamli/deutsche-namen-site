@@ -7,6 +7,7 @@ export default {
   font: null,
   seed: 1990,
   palette: { ...base, grass: "#A9B97A", fir: "#4E6B43", trunk: "#9A5E3C" },
+  card: { flag: ["red", "white"], tint: "fir", stamp: ["punt", { at: [440, 100], length: 96 }] },
   terrain: [
     ["tile"],
     ["river", { points: [[205, 96], [340, 106], [520, 90], [705, 104]], width: 34 }],

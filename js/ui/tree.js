@@ -1,15 +1,18 @@
-// The Stammbaum result: grandparents, parent and the child's index card, joined by hand-drawn lines.
+// The Stammbaum result: grandparents, parent and the child's person card, joined by hand-drawn lines;
+// left to right on wide screens (so the card fits on the first screen), top to bottom on phones.
 import { sketcher } from "../scene/sketch.js";
+import { renderCard } from "./card.js";
 
 const NS = "http://www.w3.org/2000/svg";
 let seed = 300;
 
-// Connector lines in a 100 × 24 box stretched to the tree's width (non-scaling strokes keep the pen width).
-function link(segments) {
+// Connector lines stretched to their slot (non-scaling strokes keep the pen width).
+// "v": a 100 × 24 box between rows; "h": a 24 × 100 box between columns.
+function link(dir, segments) {
   const sk = sketcher(seed++);
   const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("class", "tree-link");
-  svg.setAttribute("viewBox", "0 0 100 24");
+  svg.setAttribute("class", `tree-link tree-link-${dir}`);
+  svg.setAttribute("viewBox", dir === "v" ? "0 0 100 24" : "0 0 24 100");
   svg.setAttribute("preserveAspectRatio", "none");
   svg.setAttribute("aria-hidden", "true");
   for (const [a, b] of segments) {
@@ -36,19 +39,17 @@ function person({ role, name, year }, cls = "") {
   return box;
 }
 
-export function renderTree(container, { persons, card }) {
+export function renderTree(container, { persons, card }, scene) {
   const [grandma, grandpa, parent, child] = persons;
   const elders = el("div", "tree-elders");
   elders.append(person(grandma), person(grandpa));
-  const childBox = el("div", "person tree-child");
-  const dl = el("dl", "result-card");
-  for (const [key, value] of card) dl.append(el("dt", "", key), el("dd", "", value));
-  childBox.append(el("span", "person-role", child.role), el("span", "person-name", child.name), dl);
   container.replaceChildren(
     elders,
-    link([[[25, 0], [25, 12]], [[75, 0], [75, 12]], [[25, 12], [75, 12]], [[50, 12], [50, 24]]]),
+    link("h", [[[0, 25], [12, 25]], [[0, 75], [12, 75]], [[12, 25], [12, 75]], [[12, 50], [24, 50]]]),
+    link("v", [[[25, 0], [25, 12]], [[75, 0], [75, 12]], [[25, 12], [75, 12]], [[50, 12], [50, 24]]]),
     person(parent, "tree-parent"),
-    link([[[50, 0], [50, 24]]]),
-    childBox,
+    link("h", [[[0, 50], [24, 50]]]),
+    link("v", [[[50, 0], [50, 24]]]),
+    renderCard({ role: child.role, name: child.name, fields: card, scene }),
   );
 }

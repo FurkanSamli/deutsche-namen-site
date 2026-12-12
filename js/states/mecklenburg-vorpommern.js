@@ -7,6 +7,7 @@ export default {
   font: null,
   seed: 1990,
   palette: { ...base, grass: "#A0B879", wall: "#C46F55", wallShade: "#9C5641", roof: "#8E4A38", spire: "#4E6B5E" },
+  card: { flag: ["blue", "white", "yellow", "white", "red"], tint: "brick", stamp: ["church", { at: [480, 130], w: 100, d: 46, h: 44, tw: 34, th: 110, spire: 62 }] },
   terrain: [
     ["cliffs", { height: 78, from: 0.32 }],
     ["tile"],

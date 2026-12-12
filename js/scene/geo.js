@@ -4,7 +4,7 @@
 // lines up with the page text; the label sits under the tile.
 // Every scene is shown in this one frame, so all 16 have the same size on the page: the top is the
 // highest point any scene may reach (mountains, towers), the bottom leaves room for the label.
-export const FRAME = { x: 206, y: 150, w: 600, h: 430 };
+export const FRAME = { x: 206, y: 150, w: 600, h: 420 };
 
 export const KX = 0.3;
 export const KY = 0.5;

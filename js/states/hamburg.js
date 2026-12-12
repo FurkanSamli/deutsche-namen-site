@@ -7,6 +7,7 @@ export default {
   font: "Big Shoulders Display",
   seed: 1990,
   palette: { ...base, grass: "#A3B879", roof: "#4E6B5E" },
+  card: { flag: ["red", "white", "red"], tint: "water", stamp: ["crane", { at: [480, 104], height: 140, reach: 96 }] },
   terrain: [
     ["tile"],
     ["water", { points: [[210, 0], [700, 0], [700, 92], [210, 92]] }],

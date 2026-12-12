@@ -62,3 +62,15 @@ export const base = {
   heatherDark: "#8C5A82",
   slate: "#5B6168",
 };
+
+// Flag colors for the person card, toned to sit with the scenes (state flags only, no coats of arms).
+export const flag = {
+  black: "#2B2620",
+  red: "#B8432F",
+  gold: "#E2B34A",
+  yellow: "#E8C547",
+  white: "#FBF8F1",
+  blue: "#3D6FB3",
+  skyBlue: "#4F86C2",
+  green: "#4E8A47",
+};
