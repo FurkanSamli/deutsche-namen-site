@@ -1,8 +1,8 @@
 // Hand-drawn diagram of one prediction: last 5 characters + conditions -> embeddings -> 512 tanh units
 // -> softmax over the next character. The softmax bars are real model values, passed in by the caller.
-import { sketcher } from "../scene/sketch.js?v=202612121233";
-import { formatPercent } from "../names.js?v=202612121233";
-import { t } from "../i18n.js?v=202612121233";
+import { sketcher } from "../scene/sketch.js?v=202612121236";
+import { formatPercent } from "../names.js?v=202612121236";
+import { t } from "../i18n.js?v=202612121236";
 
 const NS = "http://www.w3.org/2000/svg";
 const W = 440;

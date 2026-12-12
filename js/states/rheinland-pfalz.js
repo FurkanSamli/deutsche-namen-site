@@ -1,5 +1,5 @@
 // Rheinland-Pfalz: vineyards above the Rhine, a castle on a hill, a wine tavern sign with grapes.
-import { base } from "./palette.js?v=202612121233";
+import { base } from "./palette.js?v=202612121236";
 
 export default {
   id: "rheinland-pfalz",

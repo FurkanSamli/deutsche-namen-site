@@ -1,5 +1,5 @@
 // Trees and bushes, drawn flat facing the viewer like cardboard cut-outs in a diorama.
-import { G } from "../geo.js?v=202612121233";
+import { G } from "../geo.js?v=202612121236";
 
 export function tree(sk, { at: [x, z], size = 1 }, pal) {
   const [bx, by] = G(x, z);
