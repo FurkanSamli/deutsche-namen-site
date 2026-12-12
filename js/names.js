@@ -62,12 +62,13 @@ export function oneVillage(conditions, temperature) {
 }
 
 // ---------- Stammbaum ----------
-// Grandparents (one m, one f) born in the 1900er/1910er, a parent in the 1930er/40er, a child in the
+// Grandparents (one m, one f, at most 8 years apart) born in the 1900er/1910er, a parent in the 1930er/40er, a child in the
 // 1950er/60er, all with one surname in one state. A decade combination counts only if every first name
 // cell has at least 50 real names (enoughData); otherwise the other decades are tried, then another
 // state drawn by population, for the whole family at once.
 const GENERATIONS = [["1900er", "1910er"], ["1900er", "1910er"], ["1930er", "1940er"], ["1950er", "1960er"]];
-const GAP = [18, 42]; // years between a parent's and a child's birth
+const GAP = [20, 40]; // years between a parent's and a child's birth
+const COUPLE_GAP = 8; // at most this many years between the grandparents
 const MAX_STATES = 16; // all states: the large ones always have enough data
 const ROLES = ["grand", "grand", "parent", "child"];
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
@@ -79,7 +80,7 @@ function birthYears(decades) {
   for (let tries = 0; tries < 200; tries++) {
     const y = start.map((s) => s + Math.floor(Math.random() * 10));
     const ok = (older, younger) => younger - older >= GAP[0] && younger - older <= GAP[1];
-    if (ok(Math.max(y[0], y[1]), y[2]) && ok(y[2], y[3])) return y;
+    if (Math.abs(y[0] - y[1]) <= COUPLE_GAP && ok(Math.max(y[0], y[1]), y[2]) && ok(y[2], y[3])) return y;
   }
   return null;
 }
