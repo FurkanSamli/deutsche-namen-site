@@ -10,15 +10,27 @@ export { RANDOM };
 export const loadModels = () => load("vendor/model/models/");
 export const menuOptions = () => options();
 
-// Names come as a list of ten with the same conditions, which shows the model's variety.
-// The scene shows the chosen state; a random state gives a mixed list, so the scene stays neutral.
-export const LIST_SIZE = 10;
-
-export function nameList(task, conditions, temperature) {
-  const results = generateNames(task, conditions, LIST_SIZE, temperature);
+// One name is shown like a village, with the state it was drawn for. A list (5 or 10 with the same
+// conditions) shows the model's variety; its scene is the chosen state, and neutral for a random state,
+// because the list then mixes states.
+export function nameList(task, conditions, count, temperature) {
+  const results = generateNames(task, conditions, count, temperature);
   const person = task !== "surnames";
   const fixed = (key) => conditions[key] !== RANDOM;
   const chosen = fixed("state") ? conditions.state : null;
+  if (count === 1) {
+    const [{ name, conditions: c, enoughData }] = results;
+    return {
+      word: name,
+      state: c.state,
+      describe: () => {
+        const head = [t(`task.${task}`)];
+        if (person) head.push(t(`gender.${c.gender}`), periodLabel(c.period));
+        head.push(chosen ? c.state : `${c.state} (${t("sampled")})`);
+        return { detail: head.join(" · "), note: enoughData ? null : t("fewData") };
+      },
+    };
+  }
   return {
     word: null,
     state: chosen,

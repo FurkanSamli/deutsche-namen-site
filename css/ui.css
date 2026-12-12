@@ -57,6 +57,16 @@ select, input[type="text"] {
 }
 select { cursor: pointer; }
 
+fieldset.field { border: none; margin: 0; padding: 0; min-width: 0; }
+fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; font-size: 0.95rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0; }
+/* Native radios stay in place (keyboard, screen readers), drawn as a row of boxes. */
+.choices label { position: relative; display: block; min-width: 2.75rem; padding: 0.2rem 0.75rem; text-align: center; border: var(--line); font-variant-numeric: lining-nums; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choices label + label { border-left: none; }
+.choices label:has(:checked) { background: var(--ink); color: var(--paper); font-weight: 700; }
+.choices label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .hint { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
 .error { margin: 0; color: var(--accent); font-weight: 700; }
 .error:empty { display: none; }

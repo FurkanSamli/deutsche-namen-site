@@ -54,7 +54,7 @@ export function setupForms(opts, onRequest) {
   });
 
   on("panel-namen", (f) => onRequest("names", {
-    task: f.get("task"), temperature: temperature(),
+    task: f.get("task"), count: Number(f.get("count")), temperature: temperature(),
     conditions: { gender: f.get("gender"), period: f.get("period"), state: f.get("state") },
   }));
   on("panel-dorf", (f) => onRequest("village", { temperature: temperature(), conditions: { state: f.get("state") } }));

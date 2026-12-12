@@ -45,7 +45,7 @@ async function present(compute) {
 }
 
 function onRequest(kind, values) {
-  if (kind === "names") present(() => nameList(values.task, values.conditions, values.temperature));
+  if (kind === "names") present(() => nameList(values.task, values.conditions, values.count, values.temperature));
   if (kind === "village") present(() => oneVillage(values.conditions, values.temperature));
   if (kind === "profile") present(() => oneProfile(values.temperature));
   if (kind === "where") {
