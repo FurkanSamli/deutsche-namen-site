@@ -14,6 +14,7 @@ import sachsen from "./sachsen.js";
 import sachsenAnhalt from "./sachsen-anhalt.js";
 import thueringen from "./thueringen.js";
 import berlin from "./berlin.js";
+import hamburg from "./hamburg.js";
 
 const scenes = {
   Bayern: bayern,
@@ -30,6 +31,7 @@ const scenes = {
   "Sachsen-Anhalt": sachsenAnhalt,
   "Thüringen": thueringen,
   Berlin: berlin,
+  Hamburg: hamburg,
 };
 
 export const NEUTRAL = neutral;
