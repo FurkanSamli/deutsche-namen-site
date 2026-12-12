@@ -168,6 +168,7 @@ export function placeOrigin(text) {
   };
 }
 
-export const formatPercent = (p) => `${(p * 100).toLocaleString(locale(), { maximumFractionDigits: p < 0.1 ? 1 : 0 })} %`;
+export const formatPercent = (p, digits) => `${(p * 100).toLocaleString(locale(), digits === undefined
+  ? { maximumFractionDigits: p < 0.1 ? 1 : 0 } : { minimumFractionDigits: digits, maximumFractionDigits: digits })} %`;
 export const formatRatio = (x) => (x < 0.1 ? `< ${(0.1).toLocaleString(locale())}×`
   : `${x.toLocaleString(locale(), { maximumFractionDigits: x < 10 ? 1 : 0 })}×`);

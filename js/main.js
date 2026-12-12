@@ -21,7 +21,9 @@ for (const button of document.querySelectorAll("[data-lang]")) button.addEventLi
 let modelsReady = false;
 let demo = null;
 const drawPipeline = () => {
-  if (modelsReady) renderPipeline(document.getElementById("pipeline"), nextLetterRows(EXAMPLE.task, EXAMPLE.conditions, EXAMPLE.prefix, 1));
+  if (!modelsReady) return;
+  const cases = EXAMPLE.states.map((state) => ({ state, rows: nextLetterRows(EXAMPLE.task, { state }, EXAMPLE.prefix, 1) }));
+  renderPipeline(document.getElementById("pipeline"), cases);
 };
 onLangChange(() => {
   relabelPeriods();

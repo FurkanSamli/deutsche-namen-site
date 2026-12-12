@@ -189,6 +189,9 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 .pipe-head { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
 .pipe-text { font-size: 15px; }
 .pipe-small { font-size: 13px; fill: var(--ink-soft) !important; }
+.pipe-cond { font-size: 14px; font-weight: 600; }
+.pipeline .pipe-ghost { fill: var(--ink-soft); opacity: 0.5; }
+.pipeline path.pipe-ghost { fill: none; stroke: var(--ink-soft); }
 
 /* Stammbaum: elders | parent | child's card in one row (fits under the scene on the first screen);
    a column on phones. Boxes are flat ink frames. */
