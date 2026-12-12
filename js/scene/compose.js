@@ -1,12 +1,12 @@
 // Builds SVG elements and a drawing schedule (terrain, buildings, symbol, hatching, label) from a scene config.
-import { sketcher, INK } from "./sketch.js?v=202612121501";
-import { random } from "./geo.js?v=202612121501";
-import * as terrain from "./parts/terrain.js?v=202612121501";
-import * as nature from "./parts/nature.js?v=202612121501";
-import * as buildings from "./parts/buildings.js?v=202612121501";
-import * as symbols from "./parts/symbols.js?v=202612121501";
-import * as landmarks from "./parts/landmarks.js?v=202612121501";
-import { AREA_ORDER, LAYER, footprint, frontEdge } from "./layout.js?v=202612121501";
+import { sketcher, INK } from "./sketch.js?v=202612121506";
+import { random } from "./geo.js?v=202612121506";
+import * as terrain from "./parts/terrain.js?v=202612121506";
+import * as nature from "./parts/nature.js?v=202612121506";
+import * as buildings from "./parts/buildings.js?v=202612121506";
+import * as symbols from "./parts/symbols.js?v=202612121506";
+import * as landmarks from "./parts/landmarks.js?v=202612121506";
+import { AREA_ORDER, LAYER, footprint, frontEdge } from "./layout.js?v=202612121506";
 
 export const PARTS = { ...terrain, ...nature, ...buildings, ...symbols, ...landmarks };
 

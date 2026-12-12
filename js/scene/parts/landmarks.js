@@ -1,6 +1,6 @@
 // State symbols drawn as oversized toys standing on the tile, so they read at a glance.
-import { G, P, smoothPath } from "../geo.js?v=202612121501";
-import { around, solid } from "../layout.js?v=202612121501";
+import { G, P, smoothPath } from "../geo.js?v=202612121506";
+import { around, solid } from "../layout.js?v=202612121506";
 
 const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 

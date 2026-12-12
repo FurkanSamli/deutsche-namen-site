@@ -1,6 +1,6 @@
 // Placement rules of scene parts: ground footprints, part kinds, drawing order and facade slots.
 // Shared by compose.js (drawing order) and tools/overlap-check.js (the rules a scene must pass).
-import { TILE } from "./geo.js?v=202612121501";
+import { TILE } from "./geo.js?v=202612121506";
 
 export const MARGIN = 6; // minimum ground gap between two footprints
 

@@ -1,5 +1,5 @@
 // Draws the tabs as a hand-drawn high-speed train: a power car with a nose at each end, wagons between.
-import { sketcher } from "../scene/sketch.js?v=202612121501";
+import { sketcher } from "../scene/sketch.js?v=202612121506";
 
 const NS = "http://www.w3.org/2000/svg";
 const RED = "#B8432F";
