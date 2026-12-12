@@ -1,6 +1,5 @@
 // Tabs and forms; menus come from api.js options().
 import { periodLabel } from "../i18n.js";
-import { createStateMap } from "./statemap.js";
 import { drawTrain } from "./train.js";
 
 const $ = (id) => document.getElementById(id);
@@ -37,20 +36,16 @@ export function relabelPeriods() {
   for (const option of $("namen-jahrzehnt").options) if (option.value !== "random") option.text = periodLabel(option.value);
 }
 
-// Train and maps are drawn before the models load (and before main.js applies the texts), so nothing jumps.
-const maps = {};
-export function setupMaps() {
+// The train is drawn before the models load (and before main.js applies the texts), so nothing jumps.
+export function setupTrain() {
   drawTrain(document.querySelector('[role="tablist"]'));
-  for (const el of document.querySelectorAll("[data-statemap]")) {
-    maps[el.dataset.statemap] = createStateMap(el, { name: "state" });
-  }
 }
 
 export function setupForms(opts, onRequest) {
   fill($("namen-jahrzehnt"), opts.periods, periodLabel);
-  maps.namen.restrict(opts.states);
-  maps.dorf.restrict(opts.villageStates);
-  maps.stammbaum.restrict(opts.states);
+  fill($("namen-land"), opts.states);
+  fill($("dorf-land"), opts.villageStates);
+  fill($("stammbaum-land"), opts.states);
 
   const art = $("namen-art");
   const personFields = document.querySelectorAll("[data-person]");

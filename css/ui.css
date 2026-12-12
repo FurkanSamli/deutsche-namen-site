@@ -193,28 +193,6 @@ fieldset.field legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; fo
 .how-intro .how-note { margin-top: 1.25rem; font-size: 0.95rem; color: var(--ink-soft); }
 .how-more { margin: 1rem 0 0; font-size: 0.95rem; color: var(--ink-soft); }
 
-/* State picker: tile map of Germany. The native radios lie over their squares (keyboard, screen readers). */
-.statemap { border: none; margin: 0; padding: 0; min-width: 0; }
-.statemap legend { padding: 0; margin-bottom: 0.35rem; font-weight: 700; font-size: 0.95rem; }
-.statemap-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; max-width: 16rem; }
-.tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; cursor: pointer; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; }
-.tile-random { aspect-ratio: auto; padding: 0.3rem; text-align: center; font-size: 0.78rem; line-height: 1.2; font-weight: 600; letter-spacing: 0; }
-.tile svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.tile span { position: relative; }
-.tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.tile-paper { fill: var(--paper); }
-.tile-line { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-.tile-fill { fill: none; stroke: var(--ink); stroke-width: 1.4; opacity: 0; }
-.tile:hover .tile-fill { opacity: 0.18; }
-.tile:has(:checked) .tile-fill { opacity: 1; }
-.tile:has(:checked) span { color: var(--paper); background: var(--ink); padding: 0 0.2em; }
-.tile:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tile.is-off { cursor: not-allowed; color: color-mix(in srgb, var(--ink-soft) 55%, transparent); }
-.tile.is-off .tile-line { stroke-dasharray: 4 4; stroke: var(--ink-soft); }
-.tile.is-off .tile-paper { fill: transparent; }
-.tile.is-off input { cursor: not-allowed; }
-.statemap-chosen { margin: 0.35rem 0 0; min-height: 1.5em; font-family: var(--font-display); font-weight: 600; }
-
 /* Stammbaum: elders | parent | child's card in one row (fits under the scene on the first screen);
    a column on phones. Boxes are flat ink frames. */
 .tree:empty { display: none; }

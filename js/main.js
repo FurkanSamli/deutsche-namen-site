@@ -5,7 +5,7 @@ import { NEUTRAL, sceneFor } from "./states/index.js";
 import { familyTree, loadModels, menuOptions, nameList, nextLetterRows, oneVillage, placeOrigin } from "./names.js";
 import { EXAMPLE, renderPipeline } from "./ui/pipeline.js";
 import { setupDemo } from "./ui/demo.js";
-import { relabelPeriods, setupForms, setupMaps } from "./ui/forms.js";
+import { relabelPeriods, setupForms, setupTrain } from "./ui/forms.js";
 import { apply, errorText, onLangChange, setLang, t } from "./i18n.js";
 import { createResults } from "./ui/results.js";
 
@@ -13,7 +13,7 @@ const stage = createStage(document.getElementById("scene"));
 const results = createResults();
 const status = document.getElementById("status");
 
-setupMaps();
+setupTrain();
 apply();
 results.relabel();
 for (const button of document.querySelectorAll("[data-lang]")) button.addEventListener("click", () => setLang(button.dataset.lang));
