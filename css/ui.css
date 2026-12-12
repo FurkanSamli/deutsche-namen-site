@@ -5,6 +5,8 @@
 }
 
 .result { min-height: 7.5rem; padding-top: 0.5rem; }
+/* One column: the reserved height would only be an empty band above the tabs. */
+@media (max-width: 900px) { .result { min-height: 0; } }
 .result-word {
   margin: 0;
   font-family: var(--font-state, var(--font-display));

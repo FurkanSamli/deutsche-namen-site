@@ -1,5 +1,6 @@
 // Entry point: first scene, model loading, form wiring.
 import { createStage } from "./scene/stage.js";
+import { reducedMotion } from "./scene/pen.js";
 import { NEUTRAL, sceneFor } from "./states/index.js";
 import { loadModels, menuOptions, nameList, oneProfile, oneVillage, placeOrigin } from "./names.js";
 import { relabelPeriods, setupForms } from "./ui/forms.js";
@@ -22,11 +23,22 @@ onLangChange(() => {
 const land = new URLSearchParams(location.search).get("land");
 stage.show(land ? sceneFor(land) : NEUTRAL);
 
+// One column (same breakpoint as layout.css): the button is below the scene, so the result
+// would appear off screen.
+const oneColumn = matchMedia("(max-width: 900px)");
+function revealStage() {
+  const stageEl = document.getElementById("stage");
+  if (oneColumn.matches && stageEl.getBoundingClientRect().top < 0) {
+    stageEl.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+  }
+}
+
 // The word is written only after the scene, so the state is recognized first.
 async function present(compute) {
   const result = compute();
   results.announce(result);
   results.clear();
+  revealStage();
   const scene = sceneFor(result.state);
   const drawn = await stage.show(scene);
   if (drawn) results.write(result, scene.font);
