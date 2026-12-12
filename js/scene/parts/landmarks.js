@@ -143,25 +143,36 @@ export function punt(sk, { at: [x, z], length = 96 }, pal) {
   ];
 }
 
-// The Bremen Town Musicians as a bronze statue: donkey, dog, cat, rooster.
+// The Bremen Town Musicians as a bronze statue: donkey, dog, cat, rooster. Only the donkey is hatched,
+// so the four outlines stay readable at small sizes.
 export function musicians(sk, { at: [x, z], size = 1 }, pal) {
   const [bx, by] = G(x, z);
-  const u = (v) => v * size;
-  const bronze = { fill: pal.bronze, wash: pal.bronzeLight, gap: 3, angle: 50, washOpacity: 0.75 };
-  const base = by - u(10);
+  const base = by - 12 * size;
+  const p = (dx, dy) => [bx + dx * size, base + dy * size];
+  const solid = { wash: pal.bronzeLight, washOpacity: 0.85, width: 1.4 };
+  const donkey = { fill: pal.bronze, wash: pal.bronzeLight, gap: 3.6, angle: 50, washOpacity: 0.8, width: 1.5 };
+  const leg = { width: 3.4 * size, stroke: pal.bronze };
   return [
-    sk.polygon(box(bx - u(32), by - u(10), bx + u(32), by), { wash: pal.stone ?? pal.wallShade, washOpacity: 0.85, width: 1.3 }),
-    ...[-18, -10, 12, 20].map((dx) => sk.line([bx + u(dx), base - u(20)], [bx + u(dx), base], { width: 2.6, stroke: pal.bronze })),
-    sk.ellipse(bx, base - u(30), u(54), u(22), bronze),
-    sk.polygon([[bx - u(20), base - u(36)], [bx - u(34), base - u(56)], [bx - u(46), base - u(46)], [bx - u(40), base - u(40)], [bx - u(26), base - u(26)]], bronze),
-    sk.polygon([[bx - u(34), base - u(56)], [bx - u(36), base - u(74)], [bx - u(30), base - u(58)]], bronze),
-    sk.ellipse(bx + u(2), base - u(48), u(32), u(14), bronze),
-    sk.circle(bx - u(16), base - u(54), u(13), bronze),
-    sk.ellipse(bx + u(2), base - u(62), u(20), u(11), bronze),
-    sk.circle(bx - u(9), base - u(69), u(10), bronze),
-    sk.polygon([[bx - u(13), base - u(73)], [bx - u(12), base - u(80)], [bx - u(8), base - u(74)]], bronze),
-    sk.ellipse(bx + u(4), base - u(78), u(13), u(11), bronze),
-    sk.polygon([[bx + u(1), base - u(83)], [bx + u(3), base - u(90)], [bx + u(6), base - u(84)]], { wash: pal.red, washOpacity: 0.9, width: 1 }),
-    sk.curve([[bx + u(10), base - u(80)], [bx + u(17), base - u(88)], [bx + u(15), base - u(76)]], { width: 2, stroke: pal.bronze }),
+    sk.polygon([p(-34, 0), p(36, 0), p(36, 12), p(-34, 12)], { wash: pal.stone, washOpacity: 0.9, width: 1.3 }),
+    ...[-18, -10, 14, 22].map((dx) => sk.line(p(dx, -24), p(dx, 0), leg)),
+    sk.curve([p(32, -36), p(38, -26), p(36, -14)], { width: 2.6, stroke: pal.bronze }),
+    sk.ellipse(...p(4, -34), 60 * size, 24 * size, donkey),
+    sk.polygon([p(-16, -40), p(-28, -58), p(-20, -63), p(-8, -44)], donkey),
+    sk.polygon([p(-28, -58), p(-44, -50), p(-46, -43), p(-39, -41), p(-24, -51)], donkey),
+    sk.polygon([p(-27, -60), p(-31, -80), p(-24, -61)], donkey),
+    sk.polygon([p(-23, -62), p(-21, -81), p(-18, -63)], donkey),
+    sk.ellipse(...p(6, -53), 32 * size, 13 * size, solid),
+    sk.circle(...p(-13, -58), 14 * size, solid),
+    sk.polygon([p(-19, -60), p(-27, -57), p(-19, -54)], solid),
+    sk.polygon([p(-12, -64), p(-7, -70), p(-7, -62)], solid),
+    sk.ellipse(...p(9, -66), 20 * size, 11 * size, solid),
+    sk.circle(...p(0, -73), 10 * size, solid),
+    sk.polygon([p(-4, -76), p(-3, -82), p(0, -77)], solid),
+    sk.polygon([p(1, -77), p(4, -82), p(5, -76)], solid),
+    sk.ellipse(...p(12, -81), 15 * size, 11 * size, solid),
+    sk.circle(...p(6, -89), 8 * size, solid),
+    sk.polygon([p(3, -93), p(5, -98), p(8, -93)], { wash: pal.red, washOpacity: 0.9, width: 1 }),
+    sk.polygon([p(2, -89), p(-3, -88), p(2, -87)], solid),
+    sk.polygon([p(17, -82), p(25, -95), p(27, -86), p(20, -78)], solid),
   ];
 }
