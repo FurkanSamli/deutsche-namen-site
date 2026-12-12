@@ -17,7 +17,7 @@ python3 -m http.server 8000      # then open http://localhost:8000/
 | `js/ui/` | forms and results |
 | `vendor/model/` | model code and weights, copied from the model repo by `tools/sync_model.sh` (do not edit) |
 | `vendor/rough/` | [Rough.js](https://roughjs.com) 4.6.6 (MIT) |
-| `fonts/` | Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch (SIL OFL 1.1) |
+| `fonts/` | Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch, Big Shoulders Display, IM Fell English (SIL OFL 1.1) |
 
 `node tools/smoke.mjs` checks the vendored model and the scene registry in Node.
 

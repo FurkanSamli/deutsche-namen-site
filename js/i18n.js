@@ -1,7 +1,7 @@
 // UI texts in German and English; state names stay German (proper names, and the model's labels).
 const STRINGS = {
   de: {
-    dek: "Erfundene Vornamen, Nachnamen und Dörfer, gelernt aus echten Namenslisten – nach Bundesland, Jahrzehnt und Geschlecht.",
+    dek: "Vornamen, Nachnamen und Dörfer, Buchstabe für Buchstabe generiert aus echten Namenslisten – nach Bundesland, Jahrzehnt und Geschlecht. Viele sind neu, viele gibt es wirklich.",
     "status.loading": "Modelle werden geladen …",
     "status.error": "Die Modelle konnten nicht geladen werden",
     "scene.aria": "Gezeichnete Landschaft, passend zum Bundesland des Ergebnisses",
@@ -13,26 +13,30 @@ const STRINGS = {
     state: "Bundesland", "state.random": "Ganz Deutschland (zufällig)",
     "btn.names": "Namen generieren", "btn.village": "Dorf generieren", "btn.tree": "Stammbaum zeichnen",
     "btn.where": "Herkunft schätzen",
-    "hint.dorf": "Berlin, Hamburg und Bremen sind Stadtstaaten mit kaum Dörfern; im Dorfmodell gehören sie zu Brandenburg, Schleswig-Holstein und Niedersachsen.",
+    "hint.dorf": "Berlin, Hamburg und Bremen fehlen hier: Ihre Orte in GeoNames sind Stadtteile, keine Dörfer, deshalb sind die Stadtstaaten nicht im Dorfmodell.",
     "hint.namen": "Mehrere Namen auf einmal haben dieselben Bedingungen: so sieht man, wie vielfältig das Modell schreibt.",
+    "hint.surnames": "Nachnamen tragen in diesen Daten kaum ein regionales Signal; das Bundesland ändert bei ihnen wenig.",
+    "hint.period": "2010er und 2020er: fast nur Geburtsstatistiken von München (Bayern) und Köln/Bonn (Nordrhein-Westfalen).",
+    "city.muenchen": "München-Daten", "city.koeln": "Köln-Daten", "city.koeln_bonn": "Köln- und Bonn-Daten",
     count: "Anzahl",
-    "hint.tree": "Eine erfundene Familie über drei Generationen: ein Nachname, ein Bundesland, jede Person mit Vornamen aus ihrem eigenen Jahrzehnt.",
+    "hint.tree": "Eine erfundene Familie über drei Generationen: ein Nachname, ein Bundesland, jede Person mit einem Vornamen aus ihrem eigenen Jahrzehnt. Die Personen sind erfunden, die einzelnen Namen oft echt.",
     "task.tree": "Stammbaum",
     "tree.grand.f": "Großmutter", "tree.grand.m": "Großvater", "tree.parent.f": "Mutter", "tree.parent.m": "Vater",
     "tree.child.f": "Tochter", "tree.child.m": "Sohn",
     "tree.fallback": "Für {a} gibt es in diesen Jahrzehnten zu wenige Vornamen in den Daten; die Familie stammt deshalb aus {b}.",
     "label.where": "Woher kommt dieser Ort?", "placeholder.where": "z. B. Kleinottweiler",
-    "hint.where": "Familiennamen sind in Deutschland weit verbreitet; keine verlässliche Regionsschätzung. Deshalb gibt es hier nur Ortsnamen.",
+    "hint.where": "Für Familiennamen findet das Modell in diesen Daten kaum ein regionales Signal (kaum besser als Raten). Deshalb gibt es hier nur Ortsnamen.",
     temperature: "Wie ausgefallen?", "temp.low": "gewöhnlich", "temp.high": "ausgefallen",
+    "temp.desc": "Kleinere Werte: gewöhnlichere Namen; größere Werte: ausgefallenere Namen.",
     history: "Bisher", "history.empty": "Noch nichts erzeugt.", "history.more": "und {n} weitere",
     "card.born": "Geboren", "card.place": "Geburtsort",
     "about.title": "Was das ist",
-    "about.p1": "Kleine neuronale Netze, die Buchstabe für Buchstabe neue Namen schreiben. Sie laufen vollständig in deinem Browser; nichts wird gesendet.",
+    "about.p1": "Kleine neuronale Netze, die Buchstabe für Buchstabe Namen schreiben. Sie laufen vollständig in deinem Browser; nichts wird gesendet.",
     "about.p2": "Die Modelle geben die Verteilung der Namen in den Daten wieder; sie sagen nichts darüber, wer deutsch ist oder woher ein Name ursprünglich stammt.",
-    "about.p3": "Generierte Namen sind fiktiv; manche gibt es trotzdem wirklich.",
+    "about.p3": "Generierte Namen sind oft neu, oft aber auch echte Namen aus den Daten: bei Temperatur 1 etwa 57 % der Vornamen, 41 % der Nachnamen und 13 % der Ortsnamen.",
     "limits.title": "Grenzen der Daten",
     "limits.1": "Ältere Vornamen stammen aus Wikidata: vor allem bekannte Personen, überwiegend Männer.",
-    "limits.2": "Vornamen der 2010er und 2020er Jahre stammen nur aus den Geburtsstatistiken von München, Köln und Bonn.",
+    "limits.2": "Vornamen der 2010er und 2020er Jahre stammen fast nur aus den Geburtsstatistiken von München (Bayern) sowie Köln und Bonn (Nordrhein-Westfalen); für andere Bundesländer extrapoliert das Modell.",
     "limits.3": "Ortsnamen aus GeoNames: Dörfer, Weiler, Kleinstädte und einige Stadtteile. Stadtstaaten (Berlin, Hamburg, Bremen) sind bei den Ortsnamen nicht enthalten: ihre Orte sind Stadtteile.",
     "limits.4": "Für ein Bundesland aus Vor- oder Nachnamen gibt es keine verlässliche Schätzung; deshalb bietet die Seite sie nicht an.",
     "sources.title": "Quellen und Lizenzen",
@@ -40,7 +44,7 @@ const STRINGS = {
     "sources.2": 'Vornamen München: Statistisches Amt München, Vornamen von Neugeborenen, <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>.',
     "sources.3": "Bevölkerung der Bundesländer: © Statistisches Bundesamt (Destatis), 2025 (Stand 31.12.2024, Basis Zensus 2022).",
     "sources.4": "Außerdem: Wikidata (CC0), Stadt Köln (dl-de/zero-2-0), Bundesstadt Bonn (CC0).",
-    "sources.5": "Schriften: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch (SIL Open Font License). Zeichnungen mit Rough.js (MIT).",
+    "sources.5": "Schriften: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch, Big Shoulders Display, IM Fell English (SIL Open Font License). Zeichnungen mit Rough.js (MIT).",
     "sources.6": 'Code und Modelle: © 2026 Furkan Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.',
     // results
     "task.first_names": "Vorname", "task.surnames": "Nachname", "task.persons": "Vor- und Nachname", "task.villages": "Dorf",
@@ -51,6 +55,7 @@ const STRINGS = {
     timesTypical: "typischer als im Durchschnitt",
     bornIn: "in",
     "err.empty": "Bitte einen Namen eingeben.",
+    "err.place": "Bitte einen Ortsnamen eingeben.",
     "err.chars": "Unbekannte Zeichen:",
     "bars.where": "Wahrscheinlichkeit je Bundesland",
     "how.title": "Wie funktioniert das?",
@@ -70,7 +75,7 @@ const STRINGS = {
     "demo.title": "Selbst ausprobieren: ein Name, Zeichen für Zeichen",
     "demo.block": "Das Modell sieht immer nur die letzten 5 Zeichen (Blockgröße 5, umrandet); was davor steht, hat keinen Einfluss mehr.",
     "demo.next": "Nächstes Zeichen", "demo.auto": "Automatisch", "demo.stop": "Anhalten", "demo.reset": "Neu",
-    "demo.temp": "Die Temperatur kommt vom Regler „Wie ausgefallen?“ oben.",
+    "demo.temp": "Die Temperatur kommt vom Regler „Wie ausgefallen?“ oben (bei den Tabs Namen, Dorf und Stammbaum).",
     "demo.bars": "Die 5 wahrscheinlichsten nächsten Zeichen",
     "demo.start": "Noch kein Zeichen: Der Kontext besteht nur aus Startzeichen.",
     "demo.drawn": "Gezogen: „{c}“ mit {p}",
@@ -79,7 +84,7 @@ const STRINGS = {
     "lang.aria": "Sprache",
   },
   en: {
-    dek: "Made-up first names, surnames and villages, learned from real name lists – by federal state, decade and gender.",
+    dek: "First names, surnames and villages, generated letter by letter from real name lists – by federal state, decade and gender. Many are new, many exist.",
     "status.loading": "Loading the models …",
     "status.error": "The models could not be loaded",
     "scene.aria": "Drawn landscape matching the federal state of the result",
@@ -91,26 +96,30 @@ const STRINGS = {
     state: "Federal state", "state.random": "All of Germany (random)",
     "btn.names": "Generate names", "btn.village": "Generate village", "btn.tree": "Draw a family tree",
     "btn.where": "Guess the region",
-    "hint.dorf": "Berlin, Hamburg and Bremen are city states with hardly any villages; in the village model they belong to Brandenburg, Schleswig-Holstein and Niedersachsen.",
+    "hint.dorf": "Berlin, Hamburg and Bremen are missing here: their places in GeoNames are city districts, not villages, so the city states are not part of the village model.",
     "hint.namen": "Several names at once share the same conditions: this shows how varied the model writes.",
+    "hint.surnames": "Surnames carry almost no regional signal in this data; the state changes little for them.",
+    "hint.period": "2010s and 2020s: almost only birth statistics of Munich (Bayern) and Cologne/Bonn (Nordrhein-Westfalen).",
+    "city.muenchen": "Munich data", "city.koeln": "Cologne data", "city.koeln_bonn": "Cologne and Bonn data",
     count: "How many",
-    "hint.tree": "A made-up family over three generations: one surname, one state, every person with a first name from their own decade.",
+    "hint.tree": "A made-up family over three generations: one surname, one state, every person with a first name from their own decade. The people are made up; the single names are often real.",
     "task.tree": "Family tree",
     "tree.grand.f": "Grandmother", "tree.grand.m": "Grandfather", "tree.parent.f": "Mother", "tree.parent.m": "Father",
     "tree.child.f": "Daughter", "tree.child.m": "Son",
     "tree.fallback": "The data has too few first names for {a} in these decades, so the family comes from {b}.",
     "label.where": "Where is this place from?", "placeholder.where": "e.g. Kleinottweiler",
-    "hint.where": "Surnames are spread all over Germany; there is no reliable regional estimate for them. That is why only place names are accepted here.",
+    "hint.where": "For surnames the model finds almost no regional signal in this data (hardly better than guessing). That is why only place names are accepted here.",
     temperature: "How unusual?", "temp.low": "common", "temp.high": "unusual",
+    "temp.desc": "Lower values: more common names; higher values: more unusual names.",
     history: "So far", "history.empty": "Nothing generated yet.", "history.more": "and {n} more",
     "card.born": "Born", "card.place": "Birthplace",
     "about.title": "What this is",
-    "about.p1": "Small neural networks that write new names letter by letter. They run entirely in your browser; nothing is sent anywhere.",
+    "about.p1": "Small neural networks that write names letter by letter. They run entirely in your browser; nothing is sent anywhere.",
     "about.p2": "The models reflect the distribution of names in the data; they say nothing about who is German or where a name originally comes from.",
-    "about.p3": "Generated names are fictional; some of them exist anyway.",
+    "about.p3": "Generated names are often new, but often also real names from the data: at temperature 1 about 57% of the first names, 41% of the surnames and 13% of the place names.",
     "limits.title": "Limits of the data",
     "limits.1": "Older first names come from Wikidata: mostly well-known people, mostly men.",
-    "limits.2": "First names of the 2010s and 2020s come only from the birth statistics of Munich, Cologne and Bonn.",
+    "limits.2": "First names of the 2010s and 2020s come almost only from the birth statistics of Munich (Bayern) and Cologne and Bonn (Nordrhein-Westfalen); for other states the model extrapolates.",
     "limits.3": "Place names from GeoNames: villages, hamlets, small towns and some city districts. The city states (Berlin, Hamburg, Bremen) are not part of the place names: their places are city districts.",
     "limits.4": "There is no reliable estimate of the federal state from first names or surnames, so the site does not offer one.",
     "sources.title": "Sources and licenses",
@@ -118,7 +127,7 @@ const STRINGS = {
     "sources.2": 'First names Munich: Statistisches Amt München, Vornamen von Neugeborenen, <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>.',
     "sources.3": "Population of the federal states: © Statistisches Bundesamt (Destatis), 2025 (as of 31 Dec 2024, based on the 2022 census).",
     "sources.4": "Also: Wikidata (CC0), Stadt Köln (dl-de/zero-2-0), Bundesstadt Bonn (CC0).",
-    "sources.5": "Fonts: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch (SIL Open Font License). Drawings with Rough.js (MIT).",
+    "sources.5": "Fonts: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch, Big Shoulders Display, IM Fell English (SIL Open Font License). Drawings with Rough.js (MIT).",
     "sources.6": 'Code and models: © 2026 Furkan Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.',
     "task.first_names": "First name", "task.surnames": "Surname", "task.persons": "First name and surname", "task.villages": "Village",
     sampled: "drawn at random",
@@ -128,6 +137,7 @@ const STRINGS = {
     timesTypical: "more typical than average",
     bornIn: "in",
     "err.empty": "Please enter a name.",
+    "err.place": "Please enter a place name.",
     "err.chars": "Unknown characters:",
     "bars.where": "Probability per federal state",
     "how.title": "How does it work?",
@@ -147,7 +157,7 @@ const STRINGS = {
     "demo.title": "Try it: one name, character by character",
     "demo.block": "The model only ever sees the last 5 characters (block size 5, outlined); anything before them no longer matters.",
     "demo.next": "Next character", "demo.auto": "Automatic", "demo.stop": "Stop", "demo.reset": "Restart",
-    "demo.temp": "The temperature comes from the “How unusual?” slider above.",
+    "demo.temp": "The temperature comes from the “How unusual?” slider above (shown with the Names, Village and Family tree tabs).",
     "demo.bars": "The 5 most likely next characters",
     "demo.start": "No character yet: the context holds only start characters.",
     "demo.drawn": "Drawn: “{c}” with {p}",
@@ -157,9 +167,10 @@ const STRINGS = {
   },
 };
 
+const known = (value) => Object.hasOwn(STRINGS, value ?? "");
 const stored = () => { try { return localStorage.getItem("lang"); } catch { return null; } };
-let lang = new URLSearchParams(location.search).get("lang") ?? stored() ?? "de";
-if (!STRINGS[lang]) lang = "de";
+// ?lang= wins over the stored choice, but only if it names a known language: ?lang=fr keeps a stored "en".
+let lang = [new URLSearchParams(location.search).get("lang"), stored(), "de"].find(known);
 const listeners = [];
 
 export const getLang = () => lang;
@@ -172,10 +183,11 @@ export function periodLabel(period) {
   return period.replace("vor 1900", "before 1900").replaceAll(/(\d{4})er/g, "$1s");
 }
 
-// api.js throws German messages; only the two known ones are translated.
+// api.js throws German messages; only the two known ones are translated. The only input is the place
+// name of "Woher?", so the empty-input message names a place.
 export function errorText(message) {
+  if (message === STRINGS.de["err.empty"]) return t("err.place");
   if (lang === "de") return message;
-  if (message === STRINGS.de["err.empty"]) return t("err.empty");
   if (message.startsWith(STRINGS.de["err.chars"])) return message.replace(STRINGS.de["err.chars"], t("err.chars"));
   return message;
 }
@@ -183,9 +195,13 @@ export function errorText(message) {
 export function onLangChange(fn) { listeners.push(fn); }
 
 export function setLang(next) {
-  if (!STRINGS[next] || next === lang) return;
+  if (!known(next) || next === lang) return;
   lang = next;
   try { localStorage.setItem("lang", lang); } catch { /* private mode */ }
+  // keep a shared link in the language that is shown (and drop a stale ?lang=)
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(history.state, "", url);
   apply();
   listeners.forEach((fn) => fn(lang));
 }

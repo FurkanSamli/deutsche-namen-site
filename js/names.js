@@ -27,8 +27,18 @@ function supportedName(task, conditions, temperature) {
   return result;
 }
 
+// First names of the 2010er and 2020er come almost only from city birth registers (München; Köln, and
+// from 2021 Bonn), so such a result names the city data next to the state instead of implying all of Bayern/NRW.
+const CITY_DATA = {
+  "2010er|Bayern": "city.muenchen", "2020er|Bayern": "city.muenchen",
+  "2010er|Nordrhein-Westfalen": "city.koeln", "2020er|Nordrhein-Westfalen": "city.koeln_bonn",
+};
+const cityData = (period, state) => CITY_DATA[`${period}|${state}`];
+const stateText = (state, notes) => (notes.some(Boolean) ? `${state} (${notes.filter(Boolean).join(", ")})` : state);
+
 export function nameList(task, conditions, count, temperature) {
   const person = task === "first_names" || task === "persons";
+  const source = (c) => (person && cityData(c.period, c.state) ? t(cityData(c.period, c.state)) : null);
   const results = Array.from({ length: count }, () => (person ? supportedName(task, conditions, temperature)
     : generateNames(task, conditions, 1, temperature)[0]));
   const fixed = (key) => conditions[key] !== RANDOM;
@@ -41,7 +51,7 @@ export function nameList(task, conditions, count, temperature) {
       describe: () => {
         const head = [t(`task.${task}`)];
         if (person) head.push(t(`gender.${c.gender}`), periodLabel(c.period));
-        head.push(chosen ? c.state : `${c.state} (${t("sampled")})`);
+        head.push(stateText(c.state, [source(c), !chosen && t("sampled")]));
         return { detail: head.join(" · "), note: enoughData ? null : t("fewData") };
       },
     };
@@ -53,12 +63,15 @@ export function nameList(task, conditions, count, temperature) {
       const head = [t(`task.${task}`)];
       if (person && fixed("gender")) head.push(t(`gender.${conditions.gender}`));
       if (person && fixed("period")) head.push(periodLabel(conditions.period));
-      head.push(chosen ?? t("state.random"));
+      // with a fixed decade and state the data note belongs to the heading, otherwise to each row
+      const headSource = person && fixed("period") && chosen ? source({ period: conditions.period, state: chosen }) : null;
+      head.push(chosen ? stateText(chosen, [headSource]) : t("state.random"));
       const list = results.map(({ name, conditions: c }) => {
         const meta = [];
         if (person && !fixed("gender")) meta.push(t(`gender.${c.gender}`));
         if (person && !fixed("period")) meta.push(periodLabel(c.period));
-        if (!chosen) meta.push(c.state);
+        if (!chosen) meta.push(stateText(c.state, [source(c)]));
+        else if (!headSource && source(c)) meta.push(source(c));
         return { word: name, meta: meta.join(" · ") };
       });
       return { detail: head.join(" · "), list, note: results.every((r) => r.enoughData) ? null : t("fewData") };

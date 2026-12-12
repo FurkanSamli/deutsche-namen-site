@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deutsche Namen</title>
-  <meta name="description" content="Erfundene deutsche Vornamen, Nachnamen und Dorfnamen nach Bundesland, Jahrzehnt und Geschlecht – berechnet von kleinen neuronalen Netzen direkt im Browser.">
+  <meta name="description" content="Generierte Vornamen, Nachnamen und Dorfnamen, wie sie in Deutschland vorkommen – nach Bundesland, Jahrzehnt und Geschlecht, teils neu, teils echt; berechnet von kleinen neuronalen Netzen direkt im Browser.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/alegreya-sans/AlegreyaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya/Alegreya-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
       <button type="button" data-lang="de" aria-pressed="true">DE</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <p class="dek" data-i18n="dek">Erfundene Vornamen, Nachnamen und Dörfer, gelernt aus echten Namenslisten – nach Bundesland, Jahrzehnt und Geschlecht.</p>
+    <p class="dek" data-i18n="dek">Vornamen, Nachnamen und Dörfer, Buchstabe für Buchstabe generiert aus echten Namenslisten – nach Bundesland, Jahrzehnt und Geschlecht. Viele sind neu, viele gibt es wirklich.</p>
   </header>
 
   <main class="page">
@@ -72,12 +72,14 @@
             <option value="random" data-i18n="period.random">Zufällig (1900er–1990er)</option>
           </select>
         </div>
+        <p class="hint" id="period-hint" data-i18n="hint.period" hidden>2010er und 2020er: fast nur Geburtsstatistiken von München (Bayern) und Köln/Bonn (Nordrhein-Westfalen).</p>
         <div class="field">
           <label for="namen-land" data-i18n="state">Bundesland</label>
           <select id="namen-land" name="state">
             <option value="random" data-i18n="state.random">Ganz Deutschland (zufällig)</option>
           </select>
         </div>
+        <p class="hint" data-surname-hint data-i18n="hint.surnames" hidden>Nachnamen tragen in diesen Daten kaum ein regionales Signal; das Bundesland ändert bei ihnen wenig.</p>
         <fieldset class="field count">
           <legend data-i18n="count">Anzahl</legend>
           <div class="choices">
@@ -105,7 +107,7 @@
             <label><input type="radio" name="count" value="10"> 10</label>
           </div>
         </fieldset>
-        <p class="hint" data-i18n="hint.dorf">Berlin, Hamburg und Bremen sind Stadtstaaten mit kaum Dörfern; im Dorfmodell gehören sie zu Brandenburg, Schleswig-Holstein und Niedersachsen.</p>
+        <p class="hint" data-i18n="hint.dorf">Berlin, Hamburg und Bremen fehlen hier: Ihre Orte in GeoNames sind Stadtteile, keine Dörfer, deshalb sind die Stadtstaaten nicht im Dorfmodell.</p>
         <button class="go" type="submit" disabled data-i18n="btn.village">Dorf generieren</button>
       </form>
 
@@ -116,16 +118,16 @@
             <option value="random" data-i18n="state.random">Ganz Deutschland (zufällig)</option>
           </select>
         </div>
-        <p class="hint" data-i18n="hint.tree">Eine erfundene Familie über drei Generationen: ein Nachname, ein Bundesland, jede Person mit Vornamen aus ihrem eigenen Jahrzehnt.</p>
+        <p class="hint" data-i18n="hint.tree">Eine erfundene Familie über drei Generationen: ein Nachname, ein Bundesland, jede Person mit einem Vornamen aus ihrem eigenen Jahrzehnt. Die Personen sind erfunden, die einzelnen Namen oft echt.</p>
         <button class="go" type="submit" disabled data-i18n="btn.tree">Stammbaum zeichnen</button>
       </form>
 
-      <form class="panel" id="panel-woher" role="tabpanel" aria-labelledby="tab-woher" hidden>
+      <form class="panel" id="panel-woher" role="tabpanel" aria-labelledby="tab-woher" novalidate hidden>
         <div class="field">
           <label for="woher-ort" data-i18n="label.where">Woher kommt dieser Ort?</label>
           <input id="woher-ort" name="place" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="placeholder.where" placeholder="z. B. Kleinottweiler" required>
         </div>
-        <p class="hint" data-i18n="hint.where">Familiennamen sind in Deutschland weit verbreitet; keine verlässliche Regionsschätzung. Deshalb gibt es hier nur Ortsnamen.</p>
+        <p class="hint" data-i18n="hint.where">Für Familiennamen findet das Modell in diesen Daten kaum ein regionales Signal (kaum besser als Raten). Deshalb gibt es hier nur Ortsnamen.</p>
         <p class="error" id="woher-error" role="alert"></p>
         <button class="go" type="submit" disabled data-i18n="btn.where">Herkunft schätzen</button>
       </form>
@@ -133,10 +135,11 @@
       <div class="field temperature" id="temperature-field">
         <label for="temperature" data-i18n="temperature">Wie ausgefallen?</label>
         <div class="range">
-          <span data-i18n="temp.low">gewöhnlich</span>
-          <input id="temperature" type="range" min="0.5" max="1.2" step="0.1" value="1">
-          <span data-i18n="temp.high">ausgefallen</span>
+          <span data-i18n="temp.low" aria-hidden="true">gewöhnlich</span>
+          <input id="temperature" type="range" min="0.5" max="1.2" step="0.1" value="1" aria-describedby="temp-desc">
+          <span data-i18n="temp.high" aria-hidden="true">ausgefallen</span>
         </div>
+        <p class="visually-hidden" id="temp-desc" data-i18n="temp.desc">Kleinere Werte: gewöhnlichere Namen; größere Werte: ausgefallenere Namen.</p>
       </div>
 
       <section class="history" aria-labelledby="history-title">
@@ -187,28 +190,28 @@
           <button type="button" class="ghost" id="demo-auto" disabled data-i18n="demo.auto">Automatisch</button>
           <button type="button" class="ghost" id="demo-reset" disabled data-i18n="demo.reset">Neu</button>
         </div>
-        <p class="hint" data-i18n="demo.temp">Die Temperatur kommt vom Regler „Wie ausgefallen?“ oben.</p>
+        <p class="hint" data-i18n="demo.temp">Die Temperatur kommt vom Regler „Wie ausgefallen?“ oben (bei den Tabs Namen, Dorf und Stammbaum).</p>
       </section>
     </div>
     <div class="how-parts">
-      <div class="table-wrap" lang="de" data-only-lang="de"><table class="how-table num"><caption>Test-NLL in Nats pro Zeichen, ungewichtet (kleiner ist besser)</caption><thead><tr><th scope="col">Aufgabe</th><th scope="col">Bigramm (interpoliert)</th><th scope="col">MLP mit Bedingungen</th></tr></thead><tbody><tr><th scope="row">Vornamen</th><td>2,505</td><td><strong>2,157</strong></td></tr><tr><th scope="row">Nachnamen</th><td>2,482</td><td><strong>2,008</strong></td></tr><tr><th scope="row">Ortsnamen</th><td>2,368</td><td><strong>1,630</strong></td></tr></tbody></table></div><div class="table-wrap" lang="en" data-only-lang="en" hidden><table class="how-table num"><caption>Test NLL in nats per character, unweighted (lower is better)</caption><thead><tr><th scope="col">Task</th><th scope="col">Bigram (interpolated)</th><th scope="col">MLP with conditions</th></tr></thead><tbody><tr><th scope="row">First names</th><td>2.505</td><td><strong>2.157</strong></td></tr><tr><th scope="row">Surnames</th><td>2.482</td><td><strong>2.008</strong></td></tr><tr><th scope="row">Place names</th><td>2.368</td><td><strong>1.630</strong></td></tr></tbody></table></div>
+      <div class="table-wrap" lang="de" data-only-lang="de"><table class="how-table num"><caption>Test-NLL in Nats pro Zeichen, ungewichtet (kleiner ist besser)</caption><thead><tr><th scope="col">Aufgabe</th><th scope="col">Bigramm (interpoliert)</th><th scope="col">MLP mit Bedingungen</th></tr></thead><tbody><tr><th scope="row">Vornamen</th><td>2,505</td><td><strong>2,152</strong></td></tr><tr><th scope="row">Nachnamen</th><td>2,482</td><td><strong>2,015</strong></td></tr><tr><th scope="row">Ortsnamen</th><td>2,368</td><td><strong>1,630</strong></td></tr></tbody></table><p class="how-note">Gemessen auf Test-Namen, die die Modelle nie gesehen haben. Die Seite nutzt dieselben Modelle, mit denselben Einstellungen neu trainiert auf allen Daten.</p></div><div class="table-wrap" lang="en" data-only-lang="en" hidden><table class="how-table num"><caption>Test NLL in nats per character, unweighted (lower is better)</caption><thead><tr><th scope="col">Task</th><th scope="col">Bigram (interpolated)</th><th scope="col">MLP with conditions</th></tr></thead><tbody><tr><th scope="row">First names</th><td>2.505</td><td><strong>2.152</strong></td></tr><tr><th scope="row">Surnames</th><td>2.482</td><td><strong>2.015</strong></td></tr><tr><th scope="row">Place names</th><td>2.368</td><td><strong>1.630</strong></td></tr></tbody></table><p class="how-note">Measured on test names the models never saw. The site uses the same models, retrained on all data with the same settings.</p></div>
       <p class="how-note" lang="de" data-only-lang="de">Grenze von „Woher?“: Das Ortsnamen-Modell sieht nur den Namen – keine Karte, keine Geschichte. Es lernt regionale Muster wie -ing, -itz oder -weiler, aber jedes Bundesland hat viele Ausnahmen; deshalb zeigt die Seite alle Wahrscheinlichkeiten.</p><p class="how-note" lang="en" data-only-lang="en" hidden>Limit of “Where?”: the place-name model only sees the name – no map, no history. It learns regional patterns such as -ing, -itz or -weiler, but every state has many exceptions, so the site shows all probabilities.</p>
-      <p class="how-link" lang="de" data-only-lang="de">Daten, Training, Auswahl und Auswertung im Detail: <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/README.md">README</a> · Notebooks <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/01_data.ipynb">01 Daten</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/02_models.ipynb">02 Modelle</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/03_samples_quality.ipynb">03 Namen und Qualität</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/04_reverse_and_inside.ipynb">04 Rückwärts und Innenleben</a></p><p class="how-link" lang="en" data-only-lang="en" hidden>Data, training, selection and evaluation in detail: <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/README.md">README</a> · notebooks <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/01_data.ipynb">01 data</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/02_models.ipynb">02 models</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/03_samples_quality.ipynb">03 samples and quality</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.1/notebooks/04_reverse_and_inside.ipynb">04 reverse and inside</a></p>
+      <p class="how-link" lang="de" data-only-lang="de">Daten, Training, Auswahl und Auswertung im Detail: <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/README.md">README</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/docs/DETAILS.md">alle Methoden und Ergebnisse</a> · Notebooks <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/01_data.ipynb">01 Daten</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/02_models.ipynb">02 Modelle</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/03_samples_quality.ipynb">03 Namen und Qualität</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/04_reverse_and_inside.ipynb">04 Rückwärts und Innenleben</a></p><p class="how-link" lang="en" data-only-lang="en" hidden>Data, training, selection and evaluation in detail: <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/README.md">README</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/docs/DETAILS.md">full method and all results</a> · notebooks <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/01_data.ipynb">01 data</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/02_models.ipynb">02 models</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/03_samples_quality.ipynb">03 samples and quality</a> · <a href="https://github.com/FurkanSamli/deutsche-namen/blob/v1.2/notebooks/04_reverse_and_inside.ipynb">04 reverse and inside</a></p>
     </div>
   </section>
 
   <footer class="notes">
     <section>
       <h2 data-i18n="about.title">Was das ist</h2>
-      <p data-i18n="about.p1">Kleine neuronale Netze, die Buchstabe für Buchstabe neue Namen schreiben. Sie laufen vollständig in deinem Browser; nichts wird gesendet.</p>
+      <p data-i18n="about.p1">Kleine neuronale Netze, die Buchstabe für Buchstabe Namen schreiben. Sie laufen vollständig in deinem Browser; nichts wird gesendet.</p>
       <p data-i18n="about.p2">Die Modelle geben die Verteilung der Namen in den Daten wieder; sie sagen nichts darüber, wer deutsch ist oder woher ein Name ursprünglich stammt.</p>
-      <p data-i18n="about.p3">Generierte Namen sind fiktiv; manche gibt es trotzdem wirklich.</p>
+      <p data-i18n="about.p3">Generierte Namen sind oft neu, oft aber auch echte Namen aus den Daten: bei Temperatur 1 etwa 57 % der Vornamen, 41 % der Nachnamen und 13 % der Ortsnamen.</p>
     </section>
     <section>
       <h2 data-i18n="limits.title">Grenzen der Daten</h2>
       <ul>
         <li data-i18n="limits.1">Ältere Vornamen stammen aus Wikidata: vor allem bekannte Personen, überwiegend Männer.</li>
-        <li data-i18n="limits.2">Vornamen der 2010er und 2020er Jahre stammen nur aus den Geburtsstatistiken von München, Köln und Bonn.</li>
+        <li data-i18n="limits.2">Vornamen der 2010er und 2020er Jahre stammen fast nur aus den Geburtsstatistiken von München (Bayern) sowie Köln und Bonn (Nordrhein-Westfalen); für andere Bundesländer extrapoliert das Modell.</li>
         <li data-i18n="limits.3">Ortsnamen aus GeoNames: Dörfer, Weiler, Kleinstädte und einige Stadtteile. Stadtstaaten (Berlin, Hamburg, Bremen) sind bei den Ortsnamen nicht enthalten: ihre Orte sind Stadtteile.</li>
         <li data-i18n="limits.4">Für ein Bundesland aus Vor- oder Nachnamen gibt es keine verlässliche Schätzung; deshalb bietet die Seite sie nicht an.</li>
       </ul>
@@ -220,7 +223,7 @@
         <li data-i18n-html="sources.2">Vornamen München: Statistisches Amt München, Vornamen von Neugeborenen, <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>.</li>
         <li data-i18n="sources.3">Bevölkerung der Bundesländer: © Statistisches Bundesamt (Destatis), 2025 (Stand 31.12.2024, Basis Zensus 2022).</li>
         <li data-i18n="sources.4">Außerdem: Wikidata (CC0), Stadt Köln (dl-de/zero-2-0), Bundesstadt Bonn (CC0).</li>
-        <li data-i18n="sources.5">Schriften: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch (SIL Open Font License). Zeichnungen mit Rough.js (MIT).</li>
+        <li data-i18n="sources.5">Schriften: Alegreya, Alegreya Sans, Shantell Sans, Grenze Gotisch, Big Shoulders Display, IM Fell English (SIL Open Font License). Zeichnungen mit Rough.js (MIT).</li>
         <li data-i18n-html="sources.6">Code und Modelle: © 2026 Furkan Samli, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>.</li>
       </ul>
     </section>
