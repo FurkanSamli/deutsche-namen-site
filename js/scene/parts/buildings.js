@@ -1,5 +1,5 @@
 // Building parts; at = [x, z] is the front-left corner of the footprint.
-import { G, P, smoothPath } from "../geo.js?v=202612121417";
+import { G, P } from "../geo.js?v=202612121417";
 import { around, rect, slots, solid, tag } from "../layout.js?v=202612121417";
 
 function boxFaces(x0, x1, z0, z1, h, y0 = 0) {
@@ -343,78 +343,14 @@ function crenels(x0, x1, y, z, n = 7, depth = 6) {
   return pts;
 }
 
-// Ground and top outline of the castle hill: a superellipse (exponent 4), a rounded rectangle that
-// still contains the castle's corners when its radii are 1.2 × the half sizes.
-function hillRing(cx, cz, rx, rz, n = 48) {
-  const f = (v) => Math.sign(v) * Math.sqrt(Math.abs(v));
-  return Array.from({ length: n }, (_, i) => {
-    const t = (2 * Math.PI * i) / n;
-    return [cx + rx * f(Math.cos(t)), cz + rz * f(Math.sin(t)), Math.sin(t)];
-  });
-}
-
-export function hillShape({ at: [x0, z0], w, d, hill: { pad = 20, height = 50 } }) {
-  const top = { cx: x0 + w / 2, cz: z0 + d / 2, rx: w * 0.6 + 4, rz: d * 0.6 + 4 };
-  return { ...top, height, brx: top.rx + pad, brz: top.rz + pad * 0.8 };
-}
-
-// The hill is a truncated cone: a rounded foot on the ground and a smaller flat top, joined by the convex
-// outline of both. Slope strokes run between matching points of the two rings, so they always stay on
-// the hill, and the foot's front arc sits visibly on the tile.
-function hillBody(sk, pal, h) {
-  const foot = hillRing(h.cx, h.cz, h.brx, h.brz);
-  const top = hillRing(h.cx, h.cz, h.rx, h.rz);
-  const footPts = foot.map(([x, z]) => P(x, 0, z));
-  const topPts = top.map(([x, z]) => P(x, h.height, z));
-  const shapes = [
-    sk.polygon(convexHull([...footPts, ...topPts]), { fill: pal.moundGrass ?? pal.grass, wash: pal.moundGrass ?? pal.grass, gap: 5, angle: 75, washOpacity: 0.6 }),
-    sk.polygon(topPts, { wash: pal.grass, washOpacity: 0.55, width: 1.2 }),
-  ];
-  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  // Front half only (sin < 0 = facing the viewer); every other point, alternating length.
-  foot.forEach(([, , sin], i) => {
-    if (sin > -0.15 || i % 2) return;
-    const [a, b] = [topPts[i], footPts[i]];
-    shapes.push(sk.line(lerp(a, b, 0.1), lerp(a, b, i % 4 ? 0.62 : 0.82), { width: 1.1 }));
-  });
-  return shapes;
-}
-
-function convexHull(points) {
-  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-  const half = (list) => {
-    const out = [];
-    for (const q of list) {
-      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop();
-      out.push(q);
-    }
-    out.pop();
-    return out;
-  };
-  return [...half(p), ...half(p.reverse())];
-}
-
-// Castle: crenellated front wall, keep, and a hall behind the wall; hill = {pad, height} puts it on a hill
-// with a path up to the gate (elev raises it without a hill, for the card stamp).
-export function castle(sk, { at: [x0, z0], w = 120, d = 70, h = 34, elev = 0, keep = { tw: 30, th: 96, roof: "pointed" }, hall = "stone", hill = null }, pal) {
+// Castle: crenellated front wall, keep, and a hall behind the wall; elev raises it (card stamp).
+export function castle(sk, { at: [x0, z0], w = 120, d = 70, h = 34, elev = 0, keep = { tw: 30, th: 96, roof: "pointed" }, hall = "stone" }, pal) {
   const x1 = x0 + w;
   const z1 = z0 + d;
-  const e = hill ? hill.height : elev;
+  const e = elev;
   const stone = { fill: pal.stoneShade ?? pal.wallShade, wash: pal.stone ?? pal.wall, gap: 5, angle: 40 };
   const shapes = [];
   const gx = x0 + w * 0.45;
-  if (hill) {
-    const h = hillShape({ at: [x0, z0], w, d, hill });
-    shapes.push(...hillBody(sk, pal, h));
-    // A path zigzags up the front slope to the gate.
-    const zFoot = h.cz - h.brz + 2;
-    const zTop = h.cz - h.rz + 2;
-    const climb = [0, 0.25, 0.5, 0.75, 1].map((t, k) => [gx + 9 + (k === 1 || k === 3 ? (k === 1 ? -14 : 14) : 0), e * t, zFoot + (zTop - zFoot) * t]);
-    const left = climb.map(([x, y, z]) => P(x - 5, y, z));
-    const right = climb.map(([x, y, z]) => P(x + 5, y, z)).reverse();
-    shapes.push(sk.path(`${smoothPath(left)} ${smoothPath(right).replace(/^M/, "L")} Z`, { wash: pal.road, washOpacity: 0.9, width: 1.1 }));
-  }
   // keep (back left)
   const kx = x0 + 12;
   const kz = z0 + d * 0.4;
@@ -623,11 +559,7 @@ solid(onionChurch, ({ at: [x, z], w = 92, d = 46, tw = 30 }) => rect(x, z, tw - 
 solid(halfTimbered, ({ at: [x, z], w = 58, d = 50 }) => rect(x, z, w, d), B);
 solid(brickGable, ({ at: [x, z], w = 56, d = 44 }) => rect(x, z, w, d), B);
 solid(brickRow, ({ at: [x, z], d = 44, gables }) => rect(x, z, gables.reduce((sum, g) => sum + (g.w ?? 56), 0), d), B);
-solid(castle, ({ at: [x, z], w = 120, d = 70, hill }) => {
-  if (!hill) return rect(x, z, w, d);
-  const h = hillShape({ at: [x, z], w, d, hill });
-  return { rects: [[h.cx - h.brx, h.cz - h.brz, h.cx + h.brx, h.cz + h.brz]] };
-}, B);
+solid(castle, ({ at: [x, z], w = 120, d = 70 }) => rect(x, z, w, d), B);
 solid(cathedral, ({ at: [x, z], w = 100, d = 48, tw = 26 }) => rect(x, z, 2 * tw + 2 + w, Math.max(tw, d + 6)), B);
 solid(windmill, ({ at: [x, z], size = 1 }) => around(x, z + 12 * size, 40 * size, 24 * size), B);
 solid(headframe, ({ at: [x, z] }) => rect(x - 22, z, 84, 14));
