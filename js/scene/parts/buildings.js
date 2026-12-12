@@ -343,33 +343,40 @@ function crenels(x0, x1, y, z, n = 7, depth = 6) {
   return pts;
 }
 
-// The castle hill is a solid body standing on the tile: the outline of its base and its flat top together,
-// rounded, so its foot is a straight line on the ground instead of a free-floating triangle.
-function hillBody(sk, pal, [bx0, bz0, bx1, bz1], [px0, pz0, px1, pz1], height) {
-  const lower = [[bx0, bz0], [bx1, bz0], [bx1, bz1]].map(([x, z]) => P(x, 0, z));
-  const top = [[px1, pz1], [px0, pz1], [px0, pz0], [px1, pz0]].map(([x, z]) => P(x, height, z));
-  const hull = convexHull([...lower, ...top, P(bx0, 0, bz1)]);
-  const [fl, fr] = [P(bx0, 0, bz0), P(bx1, 0, bz0)];
-  // Points along the foot keep the smoothed outline flat where it meets the ground.
-  const foot = [0.2, 0.4, 0.6, 0.8].map((t) => [fl[0] + (fr[0] - fl[0]) * t, fl[1]]);
-  const i = hull.findIndex(([x, y]) => x === fl[0] && y === fl[1]);
-  const ring = [...hull.slice(i), ...hull.slice(0, i)];
-  const outline = [ring[0], ...foot, ...ring.slice(1)];
-  const plateau = [P(px0, height, pz0), P(px1, height, pz0), P(px1, height, pz1), P(px0, height, pz1)];
+// Ground and top outline of the castle hill: a superellipse (exponent 4), a rounded rectangle that
+// still contains the castle's corners when its radii are 1.2 × the half sizes.
+function hillRing(cx, cz, rx, rz, n = 48) {
+  const f = (v) => Math.sign(v) * Math.sqrt(Math.abs(v));
+  return Array.from({ length: n }, (_, i) => {
+    const t = (2 * Math.PI * i) / n;
+    return [cx + rx * f(Math.cos(t)), cz + rz * f(Math.sin(t)), Math.sin(t)];
+  });
+}
+
+export function hillShape({ at: [x0, z0], w, d, hill: { pad = 20, height = 50 } }) {
+  const top = { cx: x0 + w / 2, cz: z0 + d / 2, rx: w * 0.6 + 4, rz: d * 0.6 + 4 };
+  return { ...top, height, brx: top.rx + pad, brz: top.rz + pad * 0.8 };
+}
+
+// The hill is a truncated cone: a rounded foot on the ground and a smaller flat top, joined by the convex
+// outline of both. Slope strokes run between matching points of the two rings, so they always stay on
+// the hill, and the foot's front arc sits visibly on the tile.
+function hillBody(sk, pal, h) {
+  const foot = hillRing(h.cx, h.cz, h.brx, h.brz);
+  const top = hillRing(h.cx, h.cz, h.rx, h.rz);
+  const footPts = foot.map(([x, z]) => P(x, 0, z));
+  const topPts = top.map(([x, z]) => P(x, h.height, z));
   const shapes = [
-    sk.path(smoothPath(outline, true), { fill: pal.moundGrass ?? pal.grass, wash: pal.moundGrass ?? pal.grass, gap: 5, angle: 75, washOpacity: 0.6 }),
-    sk.polygon(plateau, { wash: pal.grass, washOpacity: 0.45, width: 1.1 }),
+    sk.polygon(convexHull([...footPts, ...topPts]), { fill: pal.moundGrass ?? pal.grass, wash: pal.moundGrass ?? pal.grass, gap: 5, angle: 75, washOpacity: 0.6 }),
+    sk.polygon(topPts, { wash: pal.grass, washOpacity: 0.55, width: 1.2 }),
   ];
-  // Hachures from the rim down the slopes, as on old maps: they make the hill read as a body.
   const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  const slope = (top, foot, n) => {
-    for (let i = 1; i < n; i++) {
-      const [a, b] = [lerp(top[0], top[1], i / n), lerp(foot[0], foot[1], i / n)];
-      shapes.push(sk.line(lerp(a, b, 0.12), lerp(a, b, 0.7 + 0.15 * (i % 2)), { width: 1.1, stroke: pal.ink }));
-    }
-  };
-  slope([P(px0, height, pz0), P(px1, height, pz0)], [P(bx0, 0, bz0), P(bx1, 0, bz0)], 9);
-  slope([P(px1, height, pz0), P(px1, height, pz1)], [P(bx1, 0, bz0), P(bx1, 0, bz1)], 4);
+  // Front half only (sin < 0 = facing the viewer); every other point, alternating length.
+  foot.forEach(([, , sin], i) => {
+    if (sin > -0.15 || i % 2) return;
+    const [a, b] = [topPts[i], footPts[i]];
+    shapes.push(sk.line(lerp(a, b, 0.1), lerp(a, b, i % 4 ? 0.62 : 0.82), { width: 1.1 }));
+  });
   return shapes;
 }
 
@@ -398,14 +405,12 @@ export function castle(sk, { at: [x0, z0], w = 120, d = 70, h = 34, elev = 0, ke
   const shapes = [];
   const gx = x0 + w * 0.45;
   if (hill) {
-    const { pad = 26 } = hill;
-    const base = [x0 - pad, z0 - pad, x1 + pad * 0.6, z1 + pad * 0.3];
-    shapes.push(...hillBody(sk, pal, base, [x0 - 6, z0 - 8, x1 + 6, z1 + 2], e));
-    const climb = [0, 0.25, 0.5, 0.75, 1].map((t, k) => {
-      const z = base[1] + (z0 - 8 - base[1]) * t;
-      const x = gx + 9 + (k % 2 ? -1 : 1) * (k === 0 || k === 4 ? 0 : 16);
-      return [x, e * t, z];
-    });
+    const h = hillShape({ at: [x0, z0], w, d, hill });
+    shapes.push(...hillBody(sk, pal, h));
+    // A path zigzags up the front slope to the gate.
+    const zFoot = h.cz - h.brz + 2;
+    const zTop = h.cz - h.rz + 2;
+    const climb = [0, 0.25, 0.5, 0.75, 1].map((t, k) => [gx + 9 + (k === 1 || k === 3 ? (k === 1 ? -14 : 14) : 0), e * t, zFoot + (zTop - zFoot) * t]);
     const left = climb.map(([x, y, z]) => P(x - 5, y, z));
     const right = climb.map(([x, y, z]) => P(x + 5, y, z)).reverse();
     shapes.push(sk.path(`${smoothPath(left)} ${smoothPath(right).replace(/^M/, "L")} Z`, { wash: pal.road, washOpacity: 0.9, width: 1.1 }));
@@ -618,9 +623,11 @@ solid(onionChurch, ({ at: [x, z], w = 92, d = 46, tw = 30 }) => rect(x, z, tw - 
 solid(halfTimbered, ({ at: [x, z], w = 58, d = 50 }) => rect(x, z, w, d), B);
 solid(brickGable, ({ at: [x, z], w = 56, d = 44 }) => rect(x, z, w, d), B);
 solid(brickRow, ({ at: [x, z], d = 44, gables }) => rect(x, z, gables.reduce((sum, g) => sum + (g.w ?? 56), 0), d), B);
-solid(castle, ({ at: [x, z], w = 120, d = 70, hill }) => (hill
-  ? rect(x - (hill.pad ?? 26), z - (hill.pad ?? 26), w + 1.6 * (hill.pad ?? 26), d + 1.3 * (hill.pad ?? 26))
-  : rect(x, z, w, d)), B);
+solid(castle, ({ at: [x, z], w = 120, d = 70, hill }) => {
+  if (!hill) return rect(x, z, w, d);
+  const h = hillShape({ at: [x, z], w, d, hill });
+  return { rects: [[h.cx - h.brx, h.cz - h.brz, h.cx + h.brx, h.cz + h.brz]] };
+}, B);
 solid(cathedral, ({ at: [x, z], w = 100, d = 48, tw = 26 }) => rect(x, z, 2 * tw + 2 + w, Math.max(tw, d + 6)), B);
 solid(windmill, ({ at: [x, z], size = 1 }) => around(x, z + 12 * size, 40 * size, 24 * size), B);
 solid(headframe, ({ at: [x, z] }) => rect(x - 22, z, 84, 14));
